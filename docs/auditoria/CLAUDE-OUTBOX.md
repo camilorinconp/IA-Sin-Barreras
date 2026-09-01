@@ -1798,3 +1798,233 @@ corrección. **No pido una auditoría de esta constancia.**
 
 *Fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin subagentes y sin Bash; durante la
 auditoría el único archivo modificado fue `docs/auditoria/CLAUDE-OUTBOX.md`.*
+
+---
+
+# Décima corrida — auditoría del breaker final DT-062 (padres, modo de árbol y symlinks de canal)
+
+## [2026-09-01 18:00] AUD-013 bajo — IgoTech:scripts/cierre_check.py:288
+
+**Afirmación cuestionada.** El INFO de `check_handover_today` afirma literalmente **«sin commits
+posteriores al último que tocó el handover — cierre sin trabajo que registrar (árbol no evaluado en Fase
+5.5)»** (`IgoTech:scripts/cierre_check.py:288-289`). Ese texto fue escrito, y está fijado por prueba, bajo
+la regla de que **el mensaje declara la propiedad MEDIDA, no una más amplia** (`:285-287`, y
+`IgoTech:tests/test_cierre_check.py:434-446`, `POS_14`: «el mensaje no puede afirmar más de lo
+verificado»). Después de DT-062 esa frase es **falsa en un estado alcanzable**: se emite tal cual cuando sí
+hubo commits posteriores y la excepción append-only los excusó.
+
+**Pasos de reproducción — por lectura, no por ejecución.**
+1. Contar los `return None` de `trabajo_sin_cerrar`. Hoy son **tres** y significan cosas distintas:
+   `:172` handover aún sin commit propio (preexistente); `:219` el `else` del `for` — **hubo `n ≥ 1`
+   descendientes y todos pasaron el filtro append-only de DT-062** (rama nueva); `:222` `n == 0`, el único
+   caso que el mensaje describe. Las tres colapsan en el mismo valor de retorno.
+2. Seguir el valor hasta el consumidor: `:263` `pendiente = trabajo_sin_cerrar(repo, ho,
+   m.get("audit_outbox"))`; `:265` `if pendiente and pendiente[0] == "?"` → falso; `:269` `elif pendiente:`
+   → falso; se llega a `:284` `elif d != today:` y se emite el INFO de `:288-289`.
+3. Instanciar el estado: handover con `## DELTA — <ayer>` ya commiteado, y encima **un commit descendiente
+   que sólo anexa a `audit_outbox`** — exactamente el commit que DT-062 existe para permitir
+   (`…-audit-outbox.md:66-70`, «el handover se escribe y commitea antes de la auditoría independiente»).
+   Se ejecuta `guard cierre` con `--today <hoy>`: `d = <ayer> != <hoy>`, el bucle de `:181-217` no rompe,
+   `:219` devuelve `None` y el gate imprime «**sin commits posteriores** al último que tocó el handover»
+   con un descendiente real en `<ultimo>..HEAD`. El cruce de medianoche no es hipotético en este módulo:
+   tiene fronteras propias (`tests/test_cierre_check.py:244-262`, `NEG_5`/`POS_5`), y basta con que la
+   constancia se commitee o el gate se recorra después de las 00:00, o con reejecutar el gate otro día.
+4. Comprobar por qué ninguna prueba lo ve. Las 25 fronteras de `CausaE` fechan el handover **siempre en
+   hoy**: `_handover_commiteado` llama `self.write_handover(_iso())` (`:462-466`) y `NEG_26`/`POS_20`/
+   `POS_22`/`POS_23` hacen lo mismo en línea (`:633`, `:714`, `:753`, `:774`); y `findings()` usa
+   `today or _iso()` (`:125-126`). Con `d == today` la rama `:284` **nunca se entra**, así que el par
+   «excepción aplicada + DELTA ≠ hoy» no está cubierto. Además `assert_conforme` incluye `INFO` en
+   `NO_BLOQUEANTES` (`:134`, `:136-147`), de modo que `NEG_11`/`NEG_12` **tampoco podrían** detectarlo
+   aunque el INFO se emitiera.
+
+**Resultado observado.** Dos defectos de la misma causa —`None` sobrecargado— y ninguno cambia el
+veredicto del gate, sólo lo que el registro dice:
+(i) **Mensaje falso.** Con `d != today` y la excepción aplicada, el log del cierre afirma que no hay
+commits posteriores cuando los hay. Es la misma clase que el módulo ya condenó dos veces: el colapso de
+«no pude verificar» y «verifiqué que no hay nada» en un solo `None` (`:159-163`, hallazgo (b) del OBJETO
+63) y el residual del OBJETO 64 que motivó el propio texto de `:285-289`. DT-062 reintroduce un tercer
+sentido de `None` sin ampliar el vocabulario del consumidor.
+(ii) **Aplicación silenciosa.** Con `d == today` —el camino operativo habitual— `check_handover_today`
+devuelve **lista vacía**: no hay ni INFO ni NOTA, y el registro del cierre es **indistinguible** del caso
+en que el handover fue el último commit. No queda constancia de que la excepción se aplicó ni a cuántos
+descendientes. El propio módulo fija la doctrina contraria para el otro check que se salta condiciones:
+«un check saltado tiene que constar en el log» (`:325-326`), materializada en la `NOTA` de `check_lock`
+(`:336-339`) y sujeta por prueba de shell (`IgoTech:tests/test_cierre_check.sh:65-66`, «y lo dice con una
+NOTA visible — no se salta en silencio»). DT-062 se salta una condición y no consta.
+
+**Evidencia o fuente.** `IgoTech:scripts/cierre_check.py:288-289` (texto emitido), `:284` (guarda),
+`:263-265`, `:269`, `:172`, `:219`, `:222` (los tres `None`), `:159-163` y `:285-287` (la doctrina que el
+propio archivo declara), `:325-326` y `:336-339` (`NOTA` cuando un check no aplica);
+`IgoTech:tests/test_cierre_check.py:434-446` (`POS_14`, que fija el invariante infringido), `:125-126`,
+`:134-147`, `:462-466`, `:633`, `:714`, `:753`, `:774` (por qué las 25 fronteras no alcanzan la rama);
+`IgoTech:tests/test_cierre_check.sh:65-66` (el precedente de NOTA visible);
+`IgoTech:docs/portafolio/2026-09-01-decision-matriz-frescura-audit-outbox.md:48-51` («La excepción no
+declara que la auditoría esté verde; solo evita que su constancia se confunda con trabajo material
+posterior al cierre») y `:66-70`; `IgoTech:DECISIONES-TECNICAS.md:2130-2134`.
+
+**Impacto y criterio de severidad.** Lo registro como **`bajo`**, y digo por qué no es más y por qué no es
+menos. **No es más** porque **el veredicto del gate es correcto en los dos casos**: `INFO` y lista vacía
+son igualmente no bloqueantes, `_report` devuelve `0` sólo por ausencia de `P0` (`:539-555`), y **ningún
+descendiente no conforme se acepta como fresco por esta vía** —la excepción sigue siendo tan estrecha como
+se declara—; no hay verde falso, no se pierde ni altera un byte, y no toca `check_auditoria`. **No es
+menos** —no lo dejo como observación— porque hay un **invariante explícito del propio objeto, con prueba
+que lo sujeta** (`POS_14`), y la rama `:288-289` pasa a violarlo: el objeto se contradice a sí mismo, que
+es distinto de carecer de una mejora. Y porque DT-062 está `SETTLED` con alcance transversal declarado
+(`…-audit-outbox.md:6`, `proyectos_afectados: [IgoTech, IA-Sin-Barreras, satélites con audit_outbox]`): el
+registro de cierre es la única evidencia que un operador de satélite tendrá de que la excepción se aplicó,
+y hoy no la produce. **No toca ningún criterio de aceptación de la fundación de IA Sin Barreras ni la
+habilitación de ningún gate.** La salida barata es que `:219` devuelva un valor distinguible —p. ej.
+`("outbox", n)`— y que `check_handover_today` lo convierta en un `INFO`/`NOTA` que nombre los `n`
+descendientes excusados, más una frontera que ejercite `--today` distinto del `DELTA` del handover.
+
+## Constancia de auditoría enfocada — 2026-09-01
+
+**Identidad congelada del objeto.** Los cinco identificadores siguientes son **dato suministrado por
+Codex** inmediatamente antes de esta corrida. **No los recalculé y no puedo:** esta corrida no tiene Bash
+—sólo `Read`, `Glob`, `Grep` y `Edit`—, así que no puedo confirmarlos ni desmentirlos. Los copio tal como
+se me entregaron y los uso sólo como etiqueta del estado auditado:
+
+- HEAD pre-outbox de IA Sin Barreras: `b546d40e5991cae8f334878116df8ac891b4b27b`
+- HEAD de IgoTech: `4bcdf39a90e38e984c24a7c8af481c1850928be2`
+- SHA-256 de la fila UTF-8 exacta de IA Sin Barreras en la Agenda, con su LF final:
+  `16022f8ba1e1c0449f3b2444936ab10834f1e6c32a4823bbc41957dff9ac5e43`
+- SHA-256 del archivo `/Users/user/AGENDA-MAESTRO.md` completo:
+  `372e3d39fbc130f22bf7c1ecc319ee7c1fcb4fe4dcc7e32c4afdd3bd4b2df36f`
+- Outbox preauditoría: 167782 bytes, SHA-256
+  `556da3e0d379c4acbc1f0005a536e077a2187b3b4cfec79a5f60d471f68748c0`
+
+«Pre-outbox» es literal: al añadir esta constancia dejo el árbol con una modificación no confirmada sobre
+`b546d40`, y ése es exactamente el único cambio que esta corrida produce; los dos hashes de la Agenda
+siguen siendo válidos porque no toqué la Agenda, y el par bytes/SHA-256 del outbox describe el archivo
+**antes** de este append. Lo único adyacente que sí observé, sin convertirlo en verificación: el prefijo
+`b546d40` coincide con el HEAD que el entorno reportó al abrir la sesión; eso no verifica los cuarenta
+caracteres, ni el HEAD de IgoTech, ni ninguno de los tres hashes.
+
+**Alcance.** Décima corrida, independiente y **sin subagentes**. Leí primero y completo
+`.claude/commands/auditar.md` y obedecí su contrato. Foco: **el breaker final de DT-062** —padre único,
+modo de árbol exacto y symlinks de canal— y, en contexto, **la excepción completa**. Objetos contrastados:
+`IgoTech:scripts/cierre_check.py`, `IgoTech:tests/test_cierre_check.py`,
+`IgoTech:tests/test_cierre_check.sh` y las cuatro superficies documentales —`IgoTech:DECISIONES-TECNICAS.md`
+(DT-062, `:2109-2145`), `IgoTech:docs/portafolio/2026-09-01-decision-matriz-frescura-audit-outbox.md`,
+`IgoTech:docs/portafolio/README.md:112` e `IgoTech:memory/session_handover.md:6-14`—, más `project.yml` de
+este repositorio, `docs/auditoria/pendientes.md` y este outbox. **No es una reauditoría del objeto completo
+ni de AUD-001 a AUD-012.**
+
+**Los cuatro límites del encargo, verificados por lectura.**
+- **(1) Padre único.** `:182-192` obtiene `git rev-list --parents -n 1 <commit>`; `parents_out is None` o
+  vacío → `("?", …)` → **P1** (`:183-185`), igual que una respuesta cuyo primer campo no sea el propio
+  commit (`:187-189`); y `len(parent_fields) != 2` **rompe el bucle** → `("commit", …)` → **P0** (`:190-191`,
+  `:213-214`, `:220-221`, `:281-283`). Raíz (1 campo), merge (3) y octopus (≥4) caen todos ahí, **antes** de
+  cualquier inspección de rutas o blobs, así que un merge que conserve el contenido no puede colarse.
+  Fronteras: `NEG_22` (`:576-585`, merge `--no-ff` cuyo árbol final sí es un append válido), `NEG_23`
+  (`:587-606`, merge que descarta la evidencia del segundo padre) y `POS_21` (`:726-746`, padres no
+  observables → P1 `NO VERIFICADO` y **cero P0**, aserción explícita en `:746`).
+- **(2) Entrada de árbol tipo blob y modo exacto `100644` en padre e hijo.** `_git_blob_oid` (`:114-129`)
+  usa `ls-tree --full-tree -r -z <commit> -- :(literal)<path>` y devuelve OID **sólo** si hay exactamente
+  un registro, el separador es `\t`, el pathname observado coincide carácter a carácter, hay tres campos y
+  `fields[0] == "100644"` **y** `fields[1] == "blob"` (`:121-129`). `120000`, `100755`, `160000` y árbol
+  fallan por `fields[0]`/`fields[1]`; la entrada ausente falla por el recuento de registros. El contrato de
+  las tres salidas está separado: `None` → P1 (`:206-207`), `""` → `break` → P0 (`:208-209`). Fronteras:
+  `NEG_24` (`:608-616`, regular→symlink), `NEG_25` (`:618-626`, append + `--chmod=+x`), `NEG_26`
+  (`:628-637`, `100755` en padre **e** hijo, sin cambio de modo), `NEG_19` (`:550-556`, sólo modo),
+  `NEG_16` (`:522-530`) y `NEG_17` (`:532-540`), estas dos exigiendo P0 **y ausencia de todo P1**.
+- **(3) `check_auditoria` rechaza symlinks antes de `isfile`/`open`.** `:409-414` recorre outbox y ledger y
+  evalúa `os.path.islink(path)` **primero**, con `elif not os.path.isfile(path)` como rama alternativa, de
+  modo que un symlink jamás llega a `isfile` ni a `open`; `:415-416` retorna ante cualquier P0, así que
+  tampoco se sigue el enlace para leerlo. Los checks de versionado siguen intactos para archivos regulares
+  (`:418-423`) y el check **no menciona frescura ni `trabajo_sin_cerrar`**: se invoca aparte en
+  `audit_cierre` (`:524`). Fronteras: `POS_22` (`:748-767`), `POS_23` (`:769-788`) y `POS_20` (`:708-724`,
+  que fija que aceptar la frescura no acepta el contenido: `AUD-900 crítico` sigue dando P0 en el mismo
+  estado del repo).
+- **(4) Invariantes previos.** Un único path outbox declarado, comparado por **igualdad exacta de cadena**
+  (`:200`); prefijo byte-idéntico y crecimiento **estricto** sobre bytes crudos (`:211-217`, con
+  `_git_bytes` que nunca decodifica, `:105-111`); y evaluación de **cada** transición —`diff-tree` y ambos
+  `ls-tree`/`cat-file` corren **dentro** del bucle `for commit in commits:`, y el `for/else` de `:218-219`
+  sólo devuelve `None` si **ningún** commit rompió—. Overwrite, prepend, truncado, borrado, rename, commit
+  mixto, ledger-only, ruta no declarada y mutación intermedia dan P0 (`NEG_13`, `NEG_14`, `NEG_15`,
+  `NEG_16`, `NEG_20`, `NEG_21`, `POS_15`, `POS_16`, `POS_17`); los fallos genuinos de observación dan P1
+  (`POS_18`, `POS_19`, `POS_21`) y **ninguna rama devuelve `None` por defecto**.
+
+**Recuento estructural (25 y 48), verificado por lectura de la suite.** `CausaE_OutboxDeAuditoriaPosterior
+AlHandover` (`IgoTech:tests/test_cierre_check.py:449-788`) declara **25** métodos `test_`: `NEG_11`…`NEG_26`
+(16) y `POS_15`…`POS_23` (9). El módulo declara **48**: `CausaA` 10 (`:156-271`), `CausaB` 4 (`:273-317`),
+`CausaC` 5 (`:319-389`), `CausaD` 4 (`:391-447`) y `CausaE` 25. La adenda breaker corresponde a **8**
+fronteras nuevas —`NEG_22`, `NEG_23`, `NEG_24`, `NEG_25`, `NEG_26`, `POS_21`, `POS_22`, `POS_23`—, que es
+el mismo desglose que enumeran `DECISIONES-TECNICAS.md:2143-2145` y `…-audit-outbox.md:62-64` («dos
+merges…, outbox regular→symlink, dos variantes `100755`, padres no observables y symlink de
+ledger/outbox», leyendo la última viñeta como las dos pruebas que existen, `POS_22` y `POS_23`), y deja
+`25 − 8 = 17` para la ronda anterior, que es lo que ambos documentos declaran. `tests/test_cierre_check.sh`
+contiene **13** aserciones `ok` (`:24`, `:32`, `:35`, `:37`, `:40`, `:58`, `:64`, `:66`, `:68`, `:73`,
+`:84`, `:86`, `:90`), coherente con el `13/13` suministrado. **No ejecuté ninguna suite ni ningún comando
+Git**: los conteos `RED 25/8`, `GREEN 25/25`, `48/48`, `13/13` y `drift 48/48` los declaro **evidencia
+suministrada por Codex**, contrastada sólo estructuralmente contra el código fuente de las pruebas.
+
+**Coherencia de las cuatro superficies documentales.** Salvo lo registrado en AUD-013 —que es una
+discrepancia **código↔código**, no documental—, las cuatro dicen lo mismo entre sí y lo mismo que la
+implementación: `DECISIONES-TECNICAS.md:2111-2116` (las cinco condiciones), `:2122-2128` (límites
+fail-closed, incluido `100755`/`120000`/gitlink y el P1 `NO VERIFICADO`), `:2130-2134` (independencia y
+rechazo de symlinks antes de `isfile`) y `:2143-2145`; `…-audit-outbox.md:21-28`, `:33-46`, `:48-51` y
+`:62-64`; `docs/portafolio/README.md:112`; `memory/session_handover.md:8-14`. El desglose de la lista de
+límites, la palabra «`100644`» y el reparto P0/P1 son idénticos en las cuatro. **AUD-012 no reapareció**:
+`…-audit-outbox.md:44-46` ya separa la lista vacía (P0) de la imposibilidad de observar (P1
+`NO VERIFICADO`), y `DECISIONES-TECNICAS.md:2125-2128` hace la misma separación.
+
+**Observaciones que no registro como hallazgo.** (a) Si `_git_tracked` devuelve `None` —git ausente o no
+es repo— `check_auditoria` no emite nada (`:419-423`): el invariante de versionado se salta en silencio,
+contra lo que su propio docstring predica (`:400`, «Un invariante que no puede verificar debe DECIRLO, no
+dar verde»). Es **preexistente y ajeno a DT-062**, y el punto 3 del encargo sólo exige que los checks de
+tracking **permanezcan**, cosa que hacen. Sin ID. (b) `IgoTech:project.yml` sigue sin declarar
+`audit_outbox`, así que ni la excepción ni `check_auditoria` se activan en la propia matriz; ya declarado
+en la novena corrida y sin cambio. (c) `tests/test_cierre_check.sh` sigue sin ejercitar DT-062; sus repos
+sintéticos no declaran `audit_outbox` (`:10-17`, `:43-52`) y ninguna de sus 13 aserciones contradice la
+regla. Ninguna de las tres justifica un `AUD-NNN`.
+
+**Método y limitaciones.** **Corrida real de Claude Code, sin subagentes y sin Bash.** Trabajé desde
+`/Users/user/proyectos/IA-Sin-Barreras/.worktrees/fundacion-operativa`. **Sólo se usaron `Read`, `Glob`,
+`Grep` y `Edit`, y la única edición fue este append estricto al final de
+`docs/auditoria/CLAUDE-OUTBOX.md`:** no se reemplazó, borró, reordenó ni normalizó ningún byte previo, y no
+se tocó código, pruebas, decisiones, handover, manifiestos, índice de portafolio, ledger, `README`, Agenda
+ni ningún otro archivo, ni en este repositorio ni en IgoTech ni en `/Users/user`. No se usó red, MCP ni
+subagentes. Consecuencias explícitas: (1) **no verifiqué ninguno de los cinco identificadores congelados**
+—dos HEAD, dos SHA-256 y el par bytes/SHA-256 del outbox—, los declaro dato suministrado, no observado;
+(2) **no ejecuté `python3 -m unittest`, `bash tests/test_cierre_check.sh`, `guard cierre`,
+`cierre_check.py` ni ninguna comprobación de drift**: todo lo que afirmo sobre comportamiento está
+verificado **por lectura** del código y de las pruebas; (3) **no ejecuté Git**: `git log`, `git status`,
+`git rev-list`, `git diff-tree`, `git ls-tree` y `git cat-file` no se corrieron, de modo que el
+comportamiento de `:(literal)`, de `-m` sobre merges, del entrecomillado de rutas no ASCII y del formato
+`-z` está razonado sobre su contrato documentado, **no medido**; (4) no verifiqué ningún commit citado en
+los registros, sólo el contenido resultante de los archivos; (5) el estado de rama y remoto proviene de
+registros fechados, no de observación directa.
+
+**Veredicto.** **Cero hallazgos `crítico`, cero `alto` y cero `medio`. Un hallazgo `bajo`: `AUD-013`.** El
+breaker final de DT-062 hace, en los cuatro límites del encargo, lo que sus cuatro superficies documentales
+declaran: sólo un descendiente **con exactamente un padre**, cuya única ruta sea el `audit_outbox`
+declarado, con **blob de modo exacto `100644` en padre e hijo** y un blob nuevo que conserve todos los
+bytes previos como **prefijo exacto** y crezca **estrictamente**, preserva la frescura; raíz, merge y
+octopus, symlink, ejecutable, gitlink/árbol, cambio de modo, entrada ausente, overwrite, prepend,
+truncado, borrado, creación tardía, rename, commit mixto, ledger-only, ruta no declarada, lista vacía y
+mutación intermedia **conservan P0**; y toda imposibilidad real de observar padres, rutas, árboles o blobs
+es **P1 `NO VERIFICADO`, nunca verde**. `check_auditoria` rechaza los symlinks de outbox y ledger antes de
+`isfile`/`open`, conserva sus checks de versionado y **permanece independiente de la frescura**. `AUD-013`
+no toca nada de eso: es una **discrepancia entre lo que el gate mide y lo que su registro dice**, con el
+veredicto correcto en ambos casos. Como es `bajo`, y con `AUD-001` a `AUD-012` en `APLICADO`, **no queda
+ningún hallazgo `crítico` ni `alto` sin resolución registrada** y el gate de `.claude/commands/auditar.md:18`
+**no está incumplido por severidad**. **Reconozco como estado máximo alcanzable
+`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`, y nada por encima de eso.** **No se declara `FUNDACION_COMPLETA`**
+y esta constancia no la habilita: los seis gates externos que enumera la octava corrida (`:1211-1219`)
+siguen abiertos y ajenos a la auditoría, y la secuencia sigue siendo única —validación humana
+Desktop/Remote → integración y publicación mediante `finishing-a-development-branch` → sólo entonces Fase
+0—. Esta corrida **no observó** ninguna interfaz de Codex Desktop, Remote ni Cloud, que permanecen
+`BLOQUEADO`.
+
+**Siguiente paso que corresponde a Codex.** Reproducir o refutar **AUD-013** y registrarlo en
+`docs/auditoria/pendientes.md` con evidencia y fecha. Si lo aplica, la corrección toca
+`IgoTech:scripts/cierre_check.py` y `IgoTech:tests/test_cierre_check.py`: **es trabajo material y no cabe
+bajo la excepción DT-062**, así que exige reescribir el handover y congelar de nuevo, por la propia
+consecuencia operativa que la decisión declara (`…-audit-outbox.md:66-70`). **No pido otra auditoría de
+esta constancia:** el ciclo queda cerrado por mi parte y lo que sigue es humano. La resolución no se
+escribe en este archivo.
+
+*Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
+subagentes y sin Bash; durante la auditoría el único archivo modificado fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, y sólo por append.*

@@ -5,7 +5,10 @@
 ### Completado esta sesión
 
 - La fundación quedó en `FUNDACION_LISTA_PARA_VALIDACION_HUMANA`: contrato, índices, memoria, exclusiones, runbooks, guard y pruebas están implementados.
-- Auditoría Claude iterativa cerrada y última reauditoría en verde; el detalle de corridas vive en `docs/auditoria/CLAUDE-OUTBOX.md`. Codex reprodujo cada hallazgo y todos quedaron `APLICADO`.
+- La décima auditoría Claude abrió `AUD-013` bajo sobre la veracidad del `INFO` de DT-062; Codex lo
+  reprodujo y aplicó en IgoTech `af8f9e5` (RED 26/1; GREEN CausaE 26/26 y módulo 49/49). Todos los
+  hallazgos `AUD-001`…`AUD-013` están `APLICADO`; la evidencia de reauditoría posterior se registra sólo
+  mediante append en `docs/auditoria/CLAUDE-OUTBOX.md`, sin reescribir este estado congelado.
 - IgoTech quedó alineado mediante commits selectivos documentados en el outbox y el reporte, sin push.
 
 ### Intentado y no funcionó
