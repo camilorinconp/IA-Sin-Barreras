@@ -63,7 +63,44 @@ expect_status() {
   }
 }
 
+require_file_contains() {
+  local path="$1"
+  local expected="$2"
+
+  [[ -f "$path" ]] || fail "required audit artifact is missing: $path"
+  rg -Fq -- "$expected" "$path" ||
+    fail "required audit convention is missing from $path: $expected"
+}
+
 [[ -f "$SOURCE_SCRIPT" ]] || fail "scripts/check_foundation.sh does not exist yet"
+
+require_file_contains \
+  "$REPO_ROOT/docs/auditoria/README.md" \
+  'BORRADOR → EN_AUDITORIA → CORREGIDO | REFUTADO_CON_EVIDENCIA → APROBADO'
+require_file_contains \
+  "$REPO_ROOT/docs/auditoria/README.md" \
+  'Codex mantiene `docs/auditoria/pendientes.md`'
+require_file_contains \
+  "$REPO_ROOT/docs/auditoria/README.md" \
+  'Claude solo escribe en `docs/auditoria/CLAUDE-OUTBOX.md`'
+require_file_contains \
+  "$REPO_ROOT/docs/auditoria/README.md" \
+  'sin registrar la resolución y su evidencia'
+require_file_contains \
+  "$REPO_ROOT/docs/auditoria/CLAUDE-OUTBOX.md" \
+  '## [YYYY-MM-DD HH:MM] AUD-001 alto — ruta/archivo.md:línea'
+require_file_contains \
+  "$REPO_ROOT/docs/auditoria/pendientes.md" \
+  '| ID | severidad | estado | resolución | evidencia | fecha |'
+for resolution_state in APLICADO DESCARTADO AGENDADO; do
+  require_file_contains "$REPO_ROOT/docs/auditoria/pendientes.md" "$resolution_state"
+done
+require_file_contains \
+  "$REPO_ROOT/.claude/commands/auditar.md" \
+  'solo en `docs/auditoria/CLAUDE-OUTBOX.md`'
+require_file_contains \
+  "$REPO_ROOT/.claude/commands/auditar.md" \
+  'no marcar `APROBADO`'
 
 complete_fixture="$TEMP_ROOT/complete"
 seed_fixture "$complete_fixture"
@@ -87,5 +124,22 @@ mv \
   "$missing_outbox_fixture/docs/auditoria/CLAUDE-OUTBOX.md" \
   "$missing_outbox_fixture/docs/auditoria/CLAUDE-OUTBOX.md.absent"
 expect_status 1 "$missing_outbox_fixture"
+
+two_failures_fixture="$TEMP_ROOT/two-failures"
+seed_fixture "$two_failures_fixture"
+mv "$two_failures_fixture/AGENTS.md" "$two_failures_fixture/AGENTS.md.absent"
+printf '%s\n' \
+  'data/raw/' \
+  'data/transcripts/' > "$two_failures_fixture/.gitignore"
+if bash "$two_failures_fixture/scripts/check_foundation.sh" >"$two_failures_fixture/output" 2>&1; then
+  fail 'expected two simultaneous foundation violations to exit 1'
+else
+  status=$?
+fi
+[[ "$status" -eq 1 ]] || fail "expected exit 1 for simultaneous violations, got $status"
+rg -Fq 'missing required file: AGENTS.md' "$two_failures_fixture/output" ||
+  fail 'simultaneous violations did not report the missing AGENTS.md diagnostic'
+rg -Fq 'path must be ignored: .env' "$two_failures_fixture/output" ||
+  fail 'simultaneous violations did not report the .env ignore diagnostic'
 
 printf 'test_foundation: OK\n'
