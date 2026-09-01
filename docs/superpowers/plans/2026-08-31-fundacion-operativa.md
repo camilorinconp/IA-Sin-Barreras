@@ -475,7 +475,10 @@ Expected: árbol limpio antes de nuevos cambios o únicamente los archivos de ci
 
 - [ ] **Step 4: Actualizar memoria y agenda**
 
-`project_estado_real.md` distingue lo verificado de lo bloqueado. `session_handover.md` fija como siguiente acción: ejecutar `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`, empezando por el cierre de cambios preexistentes de `youtube-analyzer`. Agenda recibe 3–4 líneas máximo.
+`project_estado_real.md` distingue lo verificado de lo bloqueado. `session_handover.md` fija como
+siguiente acción: no iniciar Fase 0; primero validar Desktop/Remote y luego integrar y decidir
+publicación mediante `finishing-a-development-branch`. Sólo después se ejecuta
+`docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`. Agenda recibe 3–4 líneas máximo.
 
 - [ ] **Step 5: Commit selectivo y gate externo de integración**
 

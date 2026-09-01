@@ -335,3 +335,411 @@ este archivo.
 
 *Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
 subagentes y sin shell.*
+
+---
+
+# Cuarta corrida — revalidación enfocada de las seis correcciones de Task 6 (review R1)
+
+## [2026-09-01 14:00] AUD-011 bajo — docs/superpowers/plans/2026-08-31-fundacion-operativa.md:478
+
+**Afirmación cuestionada.** La corrección de secuencia única —«no iniciar Fase 0; primero validación
+humana Desktop/Remote, después `finishing-a-development-branch`, sólo entonces Fase 0»— se aplicó a los
+cuatro archivos de estado, pero el Step 4 del Task 6 del plan canónico conserva la instrucción anterior:
+sigue ordenando que el handover fije como siguiente acción **ejecutar el plan de Fase 0**.
+
+**Pasos de reproducción.**
+1. Leer `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:476-478` (Task 6, Step 4).
+2. Leer, dos pasos más abajo, `:487-493` (Step 5), que sí lleva la secuencia corregida.
+3. Leer lo que el handover dice realmente: `memory/session_handover.md:24`.
+4. Contrastar con `README.md:13`, `memory/project_estado_real.md:6`, `:11` y
+   `.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-report.md:163-167`.
+
+**Resultado observado.** `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:478` dice literalmente:
+«`session_handover.md` fija como siguiente acción: ejecutar
+`docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`, empezando por el cierre de cambios
+preexistentes de `youtube-analyzer`». El handover implementado dice lo contrario:
+«**No iniciar Fase 0 todavía.** Primero validar Desktop y Remote con evidencia de interfaz; después
+integrar la feature y decidir su publicación mediante `finishing-a-development-branch`»
+(`memory/session_handover.md:24`). El Step 5 del mismo Task 6 ya es correcto —«Después de la validación
+humana, ejecutar `superpowers:finishing-a-development-branch`… y sólo entonces decidir si se publica»
+(`:488-491`)—, de modo que el conflicto es interno al propio Task 6: su criterio de aceptación del Step 4
+pide un handover que su Step 5 contradice. Verifiqué que es la única ocurrencia: `Fase 0`/`fase-0` en ese
+plan aparece en `:11`, `:305`, `:320`, `:432`, `:451` y `:478`, y sólo `:478` fija una siguiente acción.
+
+**Evidencia o fuente.** `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:478`, `:487-493`,
+`:451`; `memory/session_handover.md:24`, `:32`; `memory/project_estado_real.md:6`, `:11`; `README.md:13`;
+`.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-report.md:163-167`.
+
+**Impacto y criterio de severidad.** Lo registro como `bajo`, no como `medio`: los cuatro archivos de
+estado llevan la secuencia correcta, el Step 5 del mismo task la repite, no hay ningún comando ejecutable
+asociado a `:478` y Task 6 ya está cerrado, así que nadie lo ejecuta por continuidad. Lo registro —y no lo
+dejo como observación— porque es un criterio de aceptación vigente en el plan que `README.md:19`,
+`AGENTS.md` y la cabecera `SUPERSEDIDO` del brief designan como fuente canónica: una sesión que reabra
+Task 6 Step 4 y «corrija» el handover para cumplirlo reintroduce exactamente el orden que estas seis
+correcciones retiraron, y lo haría creyendo que obedece al plan. Es la misma firma de AUD-009 y AUD-010
+—corrección aplicada en el sitio observado y no en el que la ordena—, una vuelta más adentro.
+
+---
+
+## Constancia de auditoría enfocada — 2026-09-01
+
+**Alcance.** Cuarta corrida, independiente. Se limita a las seis correcciones de Task 6 review R1, más la
+confirmación de Desktop/Remote/Cloud, la ausencia de declaración `FUNDACION_COMPLETA` y la ausencia de
+merge/push. No es una reauditoría del objeto completo ni de AUD-001 a AUD-010; esas resoluciones se
+verificaron en la segunda y tercera corridas y no se reexaminaron aquí salvo donde las seis correcciones
+las tocan. Objetos leídos: `.claude/commands/auditar.md` (primero y completo),
+`.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-brief.md`, `…/task-6-report.md`, `…/progress.md`,
+`README.md`, `memory/session_handover.md`, `memory/project_estado_real.md`, `docs/auditoria/pendientes.md`,
+`docs/superpowers/plans/2026-08-31-fundacion-operativa.md`,
+`docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md`, `docs/operaciones/codex-desktop-mobile.md`,
+`.gitignore`, `/Users/user/AGENDA-MAESTRO.md`, `/Users/user/IgoTech/memory/session_handover.md`,
+`/Users/user/IgoTech/docs/portafolio/README.md` y, como contraste cross-repo,
+`/Users/user/IgoTech/DECISIONES-TECNICAS.md`, `/Users/user/IgoTech/CLAUDE.md`,
+`/Users/user/IgoTech/README.md`, `/Users/user/IgoTech/docs/portafolio/guard/projects.yml`.
+
+**Resultado por punto.**
+
+- **(1) Brief histórico neutralizado — sostenido.**
+  `.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-brief.md:1` abre, antes del título y en la
+  primera línea del archivo, con «SUPERSEDIDO — NO EJECUTAR — plan canónico corregido:
+  `docs/superpowers/plans/2026-08-31-fundacion-operativa.md`». El contenido histórico sigue abajo sin
+  reescribir, que es lo correcto para un artefacto de ejecución: `:13` conserva «Produces: estado
+  `FUNDACION_COMPLETA`» y `:42-50` conserva «Step 5: Commit y push» con `git push origin main`. Ninguno de
+  los dos es ya una instrucción vigente: el remitente apunta a un plan cuyo Step 5 homólogo dice «Task 6 no
+  hace merge ni push» (`plan:487`) y cuyo `Produces` dice `FUNDACION_LISTA_PARA_VALIDACION_HUMANA` con
+  `FUNDACION_COMPLETA` condicionada (`plan:451`). Verifiqué que el destino del remitente es efectivamente
+  la versión corregida, no otra copia.
+- **(2) IgoTech declara el estado correcto — sostenido.**
+  `/Users/user/IgoTech/memory/session_handover.md:8-9` declara «IA Sin Barreras quedó en
+  `FUNDACION_LISTA_PARA_VALIDACION_HUMANA`: tres constancias reales de auditoría y reauditoría final en
+  verde, sin trabajo de auditoría pendiente», y `:12-13` fija la secuencia única «validación humana
+  Desktop/Remote → integración/publicación mediante `finishing-a-development-branch` → Fase 0». El bloque
+  que `/inicio` lee primero lo repite: `:127-130`. `:49-50` lo reitera en el registro de handoffs.
+  `/Users/user/IgoTech/docs/portafolio/README.md:70` declara «🟡 `FUNDACION_LISTA_PARA_VALIDACION_HUMANA`;
+  reauditoría final verde, sin auditoría pendiente; Desktop/Remote e integración/publicación pendientes».
+  Los tres elementos exigidos —estado, reauditoría final verde y cero auditoría pendiente— están en ambos
+  archivos.
+- **(3) IgoTech no afirma publicación — sostenido.**
+  Busqué `IA Sin Barreras`/`IA-Sin-Barreras`/`iasinbarreras` en todo `/Users/user/IgoTech`: nueve archivos.
+  Ninguno afirma que el proyecto esté publicado. Los que hablan del remoto lo niegan explícitamente:
+  `/Users/user/IgoTech/memory/session_handover.md:138-139` («IA Sin Barreras conserva la feature y el `main`
+  local **sin publicar** hasta cerrar sus gates humanos y de integración»), `:46-47` («`main` está **ahead
+  2**; la integración/publicación queda pendiente bajo gate externo, sin ejecución asignada a **Task 6**»),
+  `/Users/user/IgoTech/docs/portafolio/README.md:98` («⚠️ `main` ahead 2; integración/publicación pendiente
+  bajo gate externo») y `:101-104`, que trata la publicación como condición futura del ancla canónica. Los
+  cuatro registros restantes son de identidad, no de estado —`DECISIONES-TECNICAS.md:2038-2048` (DT-061),
+  `CLAUDE.md:22`, `README.md:25`, `docs/portafolio/guard/projects.yml:45-49`— y ninguno menciona push,
+  despliegue ni URL viva. Dejo dicho, para que no se lea mal en una búsqueda futura: «laboratorio
+  **público**» es el posicionamiento de marca (DT-061), no una afirmación de sitio publicado.
+- **(4) Agenda honesta sobre las constancias — sostenido, con la salvedad temporal declarada abajo.**
+  `/Users/user/AGENDA-MAESTRO.md:14` dice «`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`: cuatro constancias
+  Claude reales; reauditoría final enfocada en verde; AUD-001..AUD-010 `APLICADO`», con bloqueos
+  «Desktop, Remote móvil, Cloud e integración/publicación de `feature/fundacion-operativa`; Task 6 no hace
+  merge ni push» y la secuencia «validar Desktop/Remote → integrar y decidir publicación con
+  `finishing-a-development-branch` → sólo entonces ejecutar Fase 0». Es una sola fila, dentro del límite de
+  3–4 líneas, y no declara completitud. **La salvedad, que declaro porque es verificable y me incumbe:**
+  antes de esta constancia el outbox contenía **tres** constancias (`:146`, `:202`, `:236`), no cuatro; la
+  afirmación de la Agenda era anticipatoria y **es esta cuarta constancia la que la vuelve cierta**. Al
+  escribirla queda satisfecha. No puedo verificar la intención con la que se escribió, sólo el estado
+  resultante.
+- **(5) Secuencia única en los cuatro archivos — sostenido en los cuatro, con residuo en el plan
+  (AUD-011).** `README.md:13`: «La secuencia es: validar Desktop/Remote, integrar y decidir publicación
+  con `finishing-a-development-branch`, y sólo entonces iniciar **Fase 0**». `memory/session_handover.md:24`
+  y `:32`: «No iniciar Fase 0 todavía… Sólo después se habilita el plan de Fase 0; sin merge ni push
+  implícitos». `memory/project_estado_real.md:6` («Esperar validación Desktop/Remote e
+  integración/publicación gobernada; sólo después ejecutar Fase 0») y `:11` («Después de validar
+  Desktop/Remote, usar `finishing-a-development-branch`, repetir gates desde la ruta canónica y decidir
+  publicación; sólo entonces iniciar Fase 0»).
+  `.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-report.md:163-167`: «no iniciar Fase 0 todavía.
+  Primero validar Desktop/Remote con evidencia de interfaz; después integrar la feature y decidir
+  publicación mediante `finishing-a-development-branch`… Sólo entonces ejecutar
+  `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`». Los cuatro coinciden en los tres tramos y
+  en su orden; ninguno ofrece una segunda ruta. **Cloud permanece `BLOQUEADO` y marcado opcional**:
+  `memory/project_estado_real.md:10` lo rotula «Codex Cloud (opcional) | `BLOQUEADO`», y `README.md:13`,
+  `memory/session_handover.md:17` y `task-6-report.md:159` lo listan entre los bloqueos sin convertirlo en
+  precondición de la secuencia. El residuo que sí encontré no está en estos cuatro archivos sino en el
+  plan que los gobierna: `plan:478`, registrado como **AUD-011**.
+- **(6) Evidencia cross-repo portable — sostenido.**
+  `docs/auditoria/pendientes.md` usa el prefijo `IgoTech:<ruta>` en las tres filas con evidencia
+  cross-repo: `:19` («`IgoTech:memory/session_handover.md` delta 2026-09-01»), `:24`
+  («`IgoTech:docs/portafolio/README.md`») y `:28` («`IgoTech:memory/session_handover.md`,
+  `IgoTech:docs/portafolio/README.md`»). Búsqueda de control por `/Users/user/IgoTech` sobre el archivo
+  completo: **cero coincidencias**. No queda ninguna ruta absoluta dependiente del `$HOME` de esta máquina
+  en el ledger.
+
+**Desktop, Remote y Cloud.** Siguen **BLOQUEADO**, y así consta con evidencia y acción de cierre en
+`docs/operaciones/codex-desktop-mobile.md:90` (Desktop), `:91` (Remote móvil) y `:92` (Cloud), y en
+`memory/project_estado_real.md:8-10`. Esta corrida no observó la interfaz de Codex Desktop, no observó
+`Settings → Connections → Control this Mac or PC`, no observó emparejamiento por QR y no observó ninguna
+lectura ejecutada desde el móvil. Sin esa evidencia de interfaz no procede `VERIFICADO` ni
+`NO_DISPONIBLE_POR_ROLLOUT`, conforme al criterio de la spec (`:489-492`).
+
+**Ausencia de declaración `FUNDACION_COMPLETA`.** Confirmada. Todas las ocurrencias vivas son negaciones o
+condicionales: `README.md:13` («por eso no se declara `FUNDACION_COMPLETA`»),
+`memory/session_handover.md:17`, `memory/project_estado_real.md:16`,
+`docs/superpowers/plans/2026-08-31-fundacion-operativa.md:451` («exige además Desktop/Remote verificados e
+integración aprobada») y `task-6-report.md:8` («No se declara `FUNDACION_COMPLETA`»). La única ocurrencia
+afirmativa del término está en `task-6-brief.md:13`, dentro del documento marcado `SUPERSEDIDO — NO
+EJECUTAR` en su línea 1. Ningún archivo declara el estado alcanzado. **Corrección de método sobre mi
+tercera constancia:** allí dije «búsqueda sobre el repositorio, excluyendo `node_modules/`». Esa búsqueda
+no cubría rutas ocultas ni ignoradas por Git —`.superpowers/`, `.claude/`, `.github/`—, como comprobé en
+esta corrida al ver que una búsqueda equivalente no devolvía `task-6-brief.md:13`, que sí contiene el
+término. El alcance real de aquella búsqueda era menor que el declarado; la conclusión no cambia, porque
+ahora leí esos archivos directamente, pero el alcance quedaba sobredeclarado y lo dejo dicho.
+
+**Ausencia de merge/push — lo que puedo y lo que no puedo afirmar.** No verifiqué la ausencia de un merge o
+un push: eso exige `git log`, `git ls-remote` o `git status`, y esta corrida no usó shell. Lo que sí
+verifiqué es que **ningún documento vigente ordena, autoriza ni declara ejecutado** un merge o un push:
+`plan:487-493` («Task 6 no hace merge ni push»),
+`docs/superpowers/plans/2026-08-31-fase-0-investigacion.md` sin `push origin` (verificado en la tercera
+corrida), `task-6-report.md:9` («No se ejecutaron merge ni push») y `:159-161`,
+`memory/project_estado_real.md:11`, `:16`, y los dos registros de IgoTech citados en el punto (3), que
+siguen describiendo `main` **ahead 2 sin publicar**. La única constancia de que no se ejecutaron es la
+declaración del propio ejecutor en el reporte, no una observación mía.
+
+**Observaciones que no registro como hallazgo.**
+(a) `.superpowers/sdd/2026-08-31-fundacion-operativa/progress.md:29` conserva la atribución histórica
+«deferred to Task 6, whose Step 5 explicitly owns `git push origin main`», que el plan corregido niega
+(`plan:487`). No le asigno ID: es una entrada fechada y cronológica de un ledger de ejecución —no un
+imperativo—, el propio archivo ya registra en `:18` que «push is an external side effect and remains
+separately gated at execution time», y el directorio está fuera del índice de Git (`progress.md:37` lo
+describe como «this plan's ignored `.superpowers/sdd/` ledger», y las búsquedas por defecto no lo
+alcanzan), de modo que no viaja a un clon. Si Codex prefiere uniformidad con el trato dado al brief, la
+salida barata es la misma cabecera de una línea.
+(b) `plan:305` pide que `README.md` muestre «estado actual `Fundación`, siguiente gate `Fase 0`»;
+`README.md:13` muestra `FUNDACION_LISTA_PARA_VALIDACION_HUMANA` y coloca Fase 0 después de dos gates. Lo
+leo como refinamiento posterior, no como contradicción: Fase 0 sigue siendo el gate siguiente del proyecto.
+(c) `/Users/user/IgoTech/memory/session_handover.md:8` dice «tres constancias» y
+`/Users/user/AGENDA-MAESTRO.md:14` dice «cuatro». Ambas eran ciertas en su instante de escritura y, con
+esta constancia, la de la Agenda queda exacta y la de IgoTech desfasada en una. No le asigno ID: es un
+recuento de un hecho en curso, sin efecto sobre ninguna decisión, instrucción ni gate.
+(d) `docs/operaciones/codex-desktop-mobile.md:88` cita el HEAD `7e57569`, anterior al HEAD actual de la
+rama; está correctamente encabezado como «Registro de comprobación — 2026-08-31» y su acción de cierre
+manda repetirlo desde la ruta canónica. Es un registro fechado, no una afirmación de estado presente.
+Ninguna de las cuatro justifica un `AUD-NNN`.
+
+**Método y limitaciones.** **Corrida real de Claude Code, sin subagentes y sin shell.** Leí primero y
+completo `.claude/commands/auditar.md` y seguí su procedimiento: sólo se usaron lectura, glob, búsqueda y
+la edición de este archivo, que es el único que Claude puede escribir; no se tocó el objeto auditado,
+`pendientes.md`, `_objetos-cerrados.md` ni ningún archivo de IgoTech. No se usó red, MCP ni herramientas
+fuera de Read/Glob/Grep/Edit. No se ejecutaron `bash tests/test_foundation.sh`,
+`bash scripts/check_foundation.sh`, `npm run build`, `cierre_check.py`, `agenda_row.py --verify-sections`,
+`git check-ignore`, `git log`, `git diff`, `git status` ni `git ls-remote`. Consecuencias explícitas, en
+orden de importancia: (1) **no verifiqué la ausencia de merge/push** (arriba); (2) no verifiqué ninguna de
+las salidas de verificación fresca que `task-6-report.md:120-153` transcribe —tests, build, `cierre_check`,
+`git ls-files`, la ausencia de `/Users/user/proyectoslovable/IA-Sin-Barreras` y el `main...HEAD = 0 6`—:
+leí su transcripción, no la reproduje; (3) tampoco verifiqué las cifras de coste, `session_id`,
+`permission_denials` ni `subagent_stats` que ese reporte atribuye a las corridas CLI (`:50-72`), ni los
+commits de IgoTech `b193e6a`, `75bf70e`, `dda761f`, `cee3507` (`:99-102`), sólo el contenido resultante de
+los archivos; (4) el estado de rama y remoto proviene de registros fechados del objeto y de la matriz, no
+de observación directa; (5) mis búsquedas por defecto no alcanzan rutas ocultas ni ignoradas por Git, por
+lo que los archivos bajo `.superpowers/` los leí uno a uno en vez de buscarlos. No se abrió ninguna
+interfaz ni se contactó ningún servicio externo.
+
+**Veredicto.** Las **seis correcciones se sostienen** en el árbol, y con ellas Desktop/Remote/Cloud
+`BLOQUEADO`, la ausencia de declaración `FUNDACION_COMPLETA` y la ausencia de instrucción vigente de
+merge/push. **No puedo declarar cero hallazgos nuevos:** aparece **uno**, **AUD-011** (`bajo`), reproducido
+en `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:478`. No es `crítico` ni `alto`, no invalida
+ninguna de las seis correcciones —los cuatro archivos de estado llevan la secuencia única correcta— y no
+toca un criterio de aceptación de fundación, de modo que el gate de `.claude/commands/auditar.md:18` no
+queda incumplido por severidad. Reconozco como estado máximo alcanzable
+**`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`**.
+
+**No se declara `FUNDACION_COMPLETA`**, y esta constancia no la habilita. **Gates externos que faltan**,
+todos ajenos a la auditoría: (1) proyecto visible en Codex Desktop con evidencia de interfaz; (2)
+disponibilidad de Remote móvil comprobada en pantalla, o rollout ausente registrado con evidencia; (3)
+Cloud —opcional— conectado o su bloqueo cerrado explícitamente; (4) validación humana de la fundación; (5)
+integración de `feature/fundacion-operativa` a `main` vía `superpowers:finishing-a-development-branch`,
+repitiendo los gates desde `/Users/user/proyectos/IA-Sin-Barreras`; (6) decisión explícita de publicación,
+sabiendo que el push a `main` dispara el workflow de GitHub Pages. Merge y push siguen fuera del alcance de
+Codex en este plan.
+
+**Siguiente paso que corresponde a Codex.** Reproducir o refutar **AUD-011** y registrarlo en el ledger con
+evidencia y fecha; si lo aplica, la corrección es una frase en `plan:478`. Lo demás que sigue es humano
+—los seis gates de arriba—, y su resolución no se escribe en este archivo.
+
+*Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
+subagentes y sin shell.*
+
+---
+
+# Quinta corrida — revalidación final independiente de AUD-011
+
+## Constancia de auditoría enfocada — 2026-09-01
+
+**Alcance.** Quinta corrida, independiente. Se limita a cinco puntos: (a) secuencia única en Task 6
+Step 4 y Step 5 del plan, `README.md`, `memory/session_handover.md`, `memory/project_estado_real.md` y el
+reporte ignorado; (b) registro de **AUD-011** en el ledger; (c) estado del handover de IgoTech; (d)
+honestidad de la fila de la Agenda; (e) vigencia del `SUPERSEDIDO` del brief. Más las tres
+confirmaciones de cierre: Desktop/Remote/Cloud `BLOQUEADO`, ausencia de declaración
+`FUNDACION_COMPLETA` y ausencia de instrucción vigente de merge/push. **No es una reauditoría del objeto
+completo ni de AUD-001 a AUD-010**; esas resoluciones se verificaron en la segunda, tercera y cuarta
+corridas y no se reexaminaron aquí. Leí primero y completo `.claude/commands/auditar.md` y seguí su
+procedimiento. Objetos leídos: `docs/superpowers/plans/2026-08-31-fundacion-operativa.md`,
+`docs/auditoria/pendientes.md`, `README.md`, `memory/session_handover.md`,
+`memory/project_estado_real.md`, `.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-report.md`,
+`…/task-6-brief.md`, `…/progress.md`, `docs/operaciones/codex-desktop-mobile.md`,
+`/Users/user/IgoTech/memory/session_handover.md` y `/Users/user/AGENDA-MAESTRO.md`.
+
+**Resultado por punto.**
+
+- **(a) Secuencia única en los cinco objetos — sostenida, y el residuo de AUD-011 desapareció.** El Step 4
+  del plan ya no ordena el orden anterior: `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:478-481`
+  dice ahora «`session_handover.md` fija como siguiente acción: no iniciar Fase 0; primero validar
+  Desktop/Remote y luego integrar y decidir publicación mediante `finishing-a-development-branch`. Sólo
+  después se ejecuta `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`». Es exactamente lo que
+  AUD-011 pedía y ya no contradice a su propio Step 5, que conserva «Task 6 no hace merge ni push…
+  Después de la validación humana, ejecutar `superpowers:finishing-a-development-branch`: integrar la
+  feature a `main`, repetir los gates desde `/Users/user/proyectos/IA-Sin-Barreras` y sólo entonces
+  decidir si se publica» (`:490-496`), con la advertencia de Pages en `:494-496`. Los otros cuatro
+  objetos coinciden en los tres tramos y en su orden, sin ofrecer una segunda ruta: `README.md:13`
+  («validar Desktop/Remote, integrar y decidir publicación con `finishing-a-development-branch`, y sólo
+  entonces iniciar **Fase 0**»); `memory/session_handover.md:24` («No iniciar Fase 0 todavía…») y `:32`
+  («Sólo después se habilita el plan de Fase 0; sin merge ni push implícitos»);
+  `memory/project_estado_real.md:6` y `:11`; y el reporte ignorado
+  `.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-report.md:163-167` («no iniciar Fase 0 todavía…
+  Sólo entonces ejecutar `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`… No hacer merge ni
+  push implícito»). **Los cinco dicen lo mismo y el plan ya no es la excepción.** Verificación de
+  control: `Fase 0`/`fase-0` en el plan aparece en `:11`, `:305`, `:320`, `:432`, `:451`, `:478` y `:480`,
+  y ninguna de esas ocurrencias fija ya una siguiente acción que anteponga Fase 0.
+- **(b) AUD-011 registrado con evidencia — sostenido.** `docs/auditoria/pendientes.md:29` añade la fila
+  `| AUD-011 | bajo | APLICADO | El Step 4 del plan ya exige la misma secuencia que memoria y Step 5:
+  Desktop/Remote, integración/publicación gobernada y sólo después Fase 0. |
+  docs/superpowers/plans/2026-08-31-fundacion-operativa.md, Task 6 Step 4. | 2026-09-01 |`. La
+  evidencia citada apunta al sitio exacto donde reproduje la corrección (`plan:478-481`), el estado es
+  uno de los tres válidos (`pendientes.md:9-11`) y el ID es monotónico y único: el ledger va de `:19` a
+  `:29` sin repeticiones ni huecos. La evidencia usa ruta relativa del propio repo, sin `$HOME`,
+  coherente con la convención `IgoTech:<ruta>` que el ledger aplica a lo cross-repo.
+- **(c) Handover de IgoTech — sostenido en los tres extremos exigidos.**
+  `/Users/user/IgoTech/memory/session_handover.md:8-9` dice ahora «IA Sin Barreras quedó en
+  `FUNDACION_LISTA_PARA_VALIDACION_HUMANA`: constancias reales de auditoría registradas y reauditoría
+  final en verde, sin trabajo de auditoría pendiente». **El conteo efímero desapareció**: ya no dice
+  «tres constancias» ni ninguna otra cifra que caduque al escribirse la siguiente; búsqueda de control
+  por `constancia` sobre el archivo completo devuelve esa única línea más una ocurrencia ajena
+  (`:334`, sobre `HO-062`). Declara reauditoría final verde (`:9`) y cero auditoría pendiente (`:9`,
+  reiterado en el bloque que `/inicio` lee primero, `:127-130`: «Su fundación está en
+  `FUNDACION_LISTA_PARA_VALIDACION_HUMANA`, sin trabajo de auditoría pendiente»). La secuencia única
+  también consta (`:12-13`, `:128-130`) y `:130` mantiene «La matriz no debe hacer merge ni push por
+  cuenta del satélite».
+- **(d) Agenda honesta — sostenida, con la salvedad temporal que declaro abajo.**
+  `/Users/user/AGENDA-MAESTRO.md:14` dice «`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`: **cinco constancias
+  Claude reales**; reauditoría final enfocada en verde; **AUD-001..AUD-011 `APLICADO`**», con bloqueos
+  «Desktop, Remote móvil, Cloud e integración/publicación de `feature/fundacion-operativa`; Task 6 no
+  hace merge ni push» y la secuencia «validar Desktop/Remote → integrar y decidir publicación con
+  `finishing-a-development-branch` → sólo entonces ejecutar Fase 0». Es una sola fila, dentro del límite
+  de 3–4 líneas, no declara completitud y el rango `AUD-001..AUD-011` coincide exactamente con las once
+  filas del ledger. **La salvedad, que declaro porque me incumbe y es verificable:** al leer la Agenda,
+  el outbox contenía **cuatro** constancias (`:146`, `:202`, `:236`, `:384`), no cinco; la afirmación era
+  anticipatoria y **es esta quinta constancia la que la vuelve exacta**. Al escribirla queda satisfecha.
+  Es la misma mecánica que declaré en mi cuarta constancia sobre «cuatro»; no puedo verificar la
+  intención con que se escribió, sólo el estado resultante.
+- **(e) Brief ignorado neutralizado — sostenido.**
+  `.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-brief.md:1` sigue abriendo, antes del título y
+  en la primera línea del archivo, con «SUPERSEDIDO — NO EJECUTAR — plan canónico corregido:
+  `docs/superpowers/plans/2026-08-31-fundacion-operativa.md`». El contenido histórico permanece sin
+  reescribir, que es lo correcto para un artefacto de ejecución fechado: `:13` conserva «Produces: estado
+  `FUNDACION_COMPLETA`», `:40` conserva el Step 4 con la secuencia vieja —«fija como siguiente acción:
+  ejecutar `…fase-0-investigacion.md`»— y `:42-48` conserva «Step 5: Commit y push» con
+  `git push origin main`. Ninguno de los tres es ya instrucción vigente: el remitente apunta a un plan
+  cuyo Step 4 homólogo ordena la secuencia corregida (`plan:478-481`), cuyo Step 5 dice «Task 6 no hace
+  merge ni push» (`plan:490`) y cuyo `Produces` condiciona `FUNDACION_COMPLETA` (`plan:451`). Verifiqué
+  que el destino del remitente es la versión corregida, no otra copia.
+
+**Desktop, Remote y Cloud.** Siguen **BLOQUEADO**, con evidencia y acción de cierre en
+`docs/operaciones/codex-desktop-mobile.md:90` (Desktop: «No se abrió la interfaz… ni se observó versión,
+ruta visible o lectura del commit»), `:91` (Remote móvil: «No se observó **Settings → Connections →
+Control this Mac or PC**, QR ni una lectura móvil… por eso no se puede afirmar rollout ausente») y `:92`
+(Cloud), y en `memory/project_estado_real.md:8-10`, donde Cloud consta además como opcional. Esta corrida
+no observó la interfaz de Codex Desktop, no observó `Settings → Connections`, no observó emparejamiento
+por QR y no observó ninguna lectura ejecutada desde el móvil. Sin esa evidencia de interfaz no procede
+`VERIFICADO` ni `NO_DISPONIBLE_POR_ROLLOUT`.
+
+**Ausencia de declaración `FUNDACION_COMPLETA`.** Confirmada. Fuera de este outbox, todas las
+ocurrencias vivas son negaciones o condicionales: `README.md:13`, `memory/session_handover.md:17`,
+`memory/project_estado_real.md:16`, `plan:451` («exige además Desktop/Remote verificados e integración
+aprobada») y `task-6-report.md:8` («No se declara `FUNDACION_COMPLETA`»). La única ocurrencia afirmativa
+sigue siendo `task-6-brief.md:13`, dentro del documento marcado `SUPERSEDIDO — NO EJECUTAR` en su
+línea 1. **Ningún archivo declara el estado alcanzado.** Nota de método, por si esta constancia se
+reutiliza: mis búsquedas por defecto **no alcanzan rutas ocultas ni ignoradas por Git** —`.superpowers/`,
+`.claude/`, `.github/`—, de modo que la ocurrencia del brief no aparece en un `grep` de repositorio; la
+obtuve leyendo esos archivos uno a uno, que es como debe hacerse.
+
+**Ausencia de instrucción vigente de merge/push — lo que puedo y lo que no puedo afirmar.** No verifiqué
+la ausencia de un merge o un push **ejecutado**: eso exige `git log`, `git status` o `git ls-remote`, y
+esta corrida no usó shell. Lo que sí verifiqué es que **ningún documento vigente ordena, autoriza ni
+declara ejecutado** un merge o un push. Búsqueda de `push origin`, `git push` y `git merge` sobre el
+repositorio excluyendo `node_modules/`: las únicas coincidencias son citas históricas dentro de este
+outbox; ningún plan, runbook, índice ni archivo de memoria contiene una. Fuera del alcance de esa
+búsqueda quedan las rutas ocultas, que leí directamente: el `git push origin main` de
+`task-6-brief.md:47` está bajo la cabecera `SUPERSEDIDO — NO EJECUTAR`, y
+`.superpowers/sdd/2026-08-31-fundacion-operativa/progress.md:29` conserva la atribución histórica
+«deferred to Task 6, whose Step 5 explicitly owns `git push origin main`» dentro de una entrada fechada
+del ledger de ejecución, no como imperativo. En positivo: `plan:490-496`, `task-6-report.md:9` («No se
+ejecutaron merge ni push») y `:160-161`, `memory/project_estado_real.md:11` y `:16`, y los registros de
+IgoTech (`memory/session_handover.md:46-47`, `:130`, `:138-139`, que sigue describiendo `main` **ahead 2
+sin publicar**) dicen todos lo mismo. **La única constancia de que no se ejecutaron sigue siendo la
+declaración del propio ejecutor, no una observación mía.**
+
+**Observaciones que no registro como hallazgo.**
+(a) **Desfase de recuento entre la Agenda y los registros de memoria.** `/Users/user/AGENDA-MAESTRO.md:14`
+dice `AUD-001..AUD-011` y «cinco constancias»; en cambio `/Users/user/IgoTech/memory/session_handover.md:10`
+dice «`AUD-001` a `AUD-010` están `APLICADO`», `memory/session_handover.md:8` dice «tres constancias
+reales… Codex reprodujo AUD-001..AUD-010» y `memory/project_estado_real.md:5` dice «tres corridas de
+auditoría Claude; AUD-001..AUD-010 `APLICADO`». Con `pendientes.md:29` en el ledger, los tres se quedaron
+cortos por un ID y por una o dos constancias. **No le asigno `AUD-NNN`, por tres razones concretas:**
+subdeclaran en vez de sobredeclarar —nadie deduce de ahí una autorización que no tiene—; ninguno ordena
+una acción ni condiciona un gate; y los tres viven en bloques fechados (`## DELTA — 2026-09-01`) o en la
+columna de evidencia de una tabla de estado, no en una instrucción. Es la misma clase que ya declaré como
+observación en mi cuarta constancia. Si Codex quiere uniformidad, la salida barata es la que ya aplicó al
+handover de IgoTech: quitar la cifra en vez de actualizarla, porque un recuento de constancias caduca cada
+vez que se escribe una. Lo mismo vale para `task-6-report.md:52` («cuatro ejecuciones CLI y tres
+constancias») y su tabla `:82-91`, que llega hasta AUD-010: es un reporte de cierre fechado, correcto en su
+instante.
+(b) `progress.md:29`, ya declarada en mi cuarta constancia, sigue igual: entrada fechada de un ledger de
+ejecución fuera del índice de Git, con `:18` registrando que «push is an external side effect and remains
+separately gated at execution time». Sin ID, por lo mismo de entonces.
+(c) `docs/operaciones/codex-desktop-mobile.md:88` sigue citando el HEAD `7e57569`, anterior al HEAD actual;
+está encabezado como «Registro de comprobación — 2026-08-31» y su acción de cierre manda repetirlo desde la
+ruta canónica. Registro fechado, no afirmación de estado presente.
+Ninguna de las tres justifica un `AUD-NNN`.
+
+**Método y limitaciones.** **Corrida real de Claude Code, sin subagentes y sin shell.** Leí primero y
+completo `.claude/commands/auditar.md` y seguí su procedimiento: sólo se usaron `Read`, `Glob`, `Grep` y
+la edición de este archivo, que es el único que Claude puede escribir. **No se tocó el objeto auditado,
+`pendientes.md`, `_objetos-cerrados.md` ni ningún archivo de IgoTech o de la Agenda.** No se usó red, MCP
+ni herramientas fuera de esas cuatro. No se ejecutaron `bash tests/test_foundation.sh`,
+`bash scripts/check_foundation.sh`, `npm run build`, `cierre_check.py`, `agenda_row.py`,
+`git check-ignore`, `git log`, `git diff`, `git status` ni `git ls-remote`. Consecuencias explícitas, en
+orden de importancia: (1) **no verifiqué la ausencia de merge/push ejecutado** (arriba); (2) no reproduje
+ninguna de las salidas de verificación fresca que `task-6-report.md:120-153` transcribe —tests, build,
+`cierre_check`, `git ls-files`, el `main...HEAD = 0 6`—: leí su transcripción; (3) no verifiqué los
+commits de IgoTech ni el commit `318355e` que el reporte atribuye a Task 6, sólo el contenido resultante
+de los archivos; (4) el estado de rama y remoto proviene de registros fechados del objeto y de la matriz,
+no de observación directa; (5) mis búsquedas por defecto no alcanzan rutas ocultas ni ignoradas por Git,
+por lo que `.superpowers/` lo leí archivo por archivo. No se abrió ninguna interfaz ni se contactó ningún
+servicio externo.
+
+**Veredicto. Cero hallazgos nuevos.** Lo declaro explícitamente: **no se asigna ningún `AUD-NNN` en esta
+corrida y el último ID sigue siendo `AUD-011`**. La resolución de AUD-011 **se sostiene** en el árbol; los
+cinco objetos llevan una única secuencia y el plan dejó de ser la excepción; el ledger la registra con
+evidencia verificable; el handover de IgoTech y la fila de la Agenda declaran el estado sin conteos
+caducos ni completitud; y el brief sigue neutralizado. Con AUD-001 a AUD-010 verificados en las corridas
+segunda, tercera y cuarta, **no queda hallazgo `crítico` ni `alto` sin resolución registrada**, de modo
+que el gate de `.claude/commands/auditar.md:18` no está incumplido por severidad. Reconozco como estado
+máximo alcanzable **`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`**, y nada por encima de eso.
+
+**No se declara `FUNDACION_COMPLETA`**, y esta constancia no la habilita. **Gates externos que faltan**,
+todos ajenos a la auditoría: (1) proyecto visible en Codex Desktop con evidencia de interfaz; (2)
+disponibilidad de Remote móvil comprobada en pantalla, o rollout ausente registrado con evidencia; (3)
+Cloud —opcional— conectado o su bloqueo cerrado explícitamente; (4) validación humana de la fundación;
+(5) integración de `feature/fundacion-operativa` a `main` vía
+`superpowers:finishing-a-development-branch`, repitiendo los gates desde
+`/Users/user/proyectos/IA-Sin-Barreras`; (6) decisión explícita de publicación, sabiendo que el push a
+`main` dispara el workflow de GitHub Pages. Merge y push siguen fuera del alcance de Codex en este plan.
+
+**Siguiente paso que corresponde a Codex.** Ninguno derivado de esta corrida: no hay hallazgo nuevo que
+reproducir ni refutar. Lo que sigue es humano —los seis gates de arriba—, y su resolución no se escribe en
+este archivo.
+
+*Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
+subagentes y sin shell.*
