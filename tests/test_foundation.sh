@@ -63,6 +63,23 @@ expect_status() {
   }
 }
 
+audit_findings() {
+  local fixture="$1"
+
+  python3 -c '
+import importlib.util
+import sys
+
+spec = importlib.util.spec_from_file_location(
+    "cierre_check", "/Users/user/IgoTech/scripts/cierre_check.py"
+)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+manifest = module.load_manifest(sys.argv[1])
+print(module.check_auditoria(sys.argv[1], manifest))
+' "$fixture"
+}
+
 require_file_contains() {
   local path="$1"
   local expected="$2"
@@ -87,6 +104,9 @@ require_file_contains \
   "$REPO_ROOT/docs/auditoria/README.md" \
   'sin registrar la resolución y su evidencia'
 require_file_contains \
+  "$REPO_ROOT/docs/auditoria/README.md" \
+  'AGENDADO satisface el registro del guard central, pero no autoriza `APROBADO`'
+require_file_contains \
   "$REPO_ROOT/docs/auditoria/CLAUDE-OUTBOX.md" \
   '## [YYYY-MM-DD HH:MM] AUD-001 alto — ruta/archivo.md:línea'
 require_file_contains \
@@ -95,6 +115,9 @@ require_file_contains \
 for resolution_state in APLICADO DESCARTADO AGENDADO; do
   require_file_contains "$REPO_ROOT/docs/auditoria/pendientes.md" "$resolution_state"
 done
+require_file_contains \
+  "$REPO_ROOT/docs/auditoria/pendientes.md" \
+  'AGENDADO no autoriza `APROBADO` cuando el riesgo no resuelto invalida un criterio de aceptación'
 require_file_contains \
   "$REPO_ROOT/.claude/commands/auditar.md" \
   'solo en `docs/auditoria/CLAUDE-OUTBOX.md`'
@@ -141,5 +164,46 @@ rg -Fq 'missing required file: AGENTS.md' "$two_failures_fixture/output" ||
   fail 'simultaneous violations did not report the missing AGENTS.md diagnostic'
 rg -Fq 'path must be ignored: .env' "$two_failures_fixture/output" ||
   fail 'simultaneous violations did not report the .env ignore diagnostic'
+
+duplicate_audit_id_fixture="$TEMP_ROOT/duplicate-audit-id"
+seed_fixture "$duplicate_audit_id_fixture"
+printf '%s\n' \
+  '## [2026-08-31 10:00] AUD-001 alto — docs/a.md:1' \
+  '## [2026-08-31 10:01] AUD-001 medio — docs/b.md:2' \
+  > "$duplicate_audit_id_fixture/docs/auditoria/CLAUDE-OUTBOX.md"
+expect_status 1 "$duplicate_audit_id_fixture"
+rg -Fq 'duplicate audit ID: AUD-001' "$duplicate_audit_id_fixture/output" ||
+  fail 'duplicate audit IDs did not produce a readable diagnostic'
+
+out_of_order_audit_id_fixture="$TEMP_ROOT/out-of-order-audit-id"
+seed_fixture "$out_of_order_audit_id_fixture"
+printf '%s\n' \
+  '## [2026-08-31 10:00] AUD-002 alto — docs/a.md:1' \
+  '## [2026-08-31 10:01] AUD-001 medio — docs/b.md:2' \
+  > "$out_of_order_audit_id_fixture/docs/auditoria/CLAUDE-OUTBOX.md"
+expect_status 1 "$out_of_order_audit_id_fixture"
+rg -Fq 'audit IDs must increase: AUD-002 before AUD-001' \
+  "$out_of_order_audit_id_fixture/output" ||
+  fail 'out-of-order audit IDs did not produce a readable diagnostic'
+
+high_audit_fixture="$TEMP_ROOT/high-audit"
+seed_fixture "$high_audit_fixture"
+printf '%s\n' \
+  'audit_outbox: docs/auditoria/CLAUDE-OUTBOX.md' \
+  'audit_ledger: docs/auditoria/pendientes.md' \
+  > "$high_audit_fixture/project.yml"
+printf '%s\n' \
+  '## [2026-08-31 10:00] AUD-001 alto — docs/a.md:1' \
+  > "$high_audit_fixture/docs/auditoria/CLAUDE-OUTBOX.md"
+git -C "$high_audit_fixture" add project.yml docs/auditoria
+high_findings="$(audit_findings "$high_audit_fixture")"
+[[ "$high_findings" == *'AUD-001 (alto) sin resolución registrada'* ]] ||
+  fail 'an actual high finding without ledger resolution was not reported by cierre_check'
+printf '%s\n' \
+  '| AUD-001 | alto | APLICADO | corregido | prueba | 2026-08-31 |' \
+  > "$high_audit_fixture/docs/auditoria/pendientes.md"
+resolved_high_findings="$(audit_findings "$high_audit_fixture")"
+[[ "$resolved_high_findings" == '[]' ]] ||
+  fail 'a ledger row with APLICADO did not resolve the actual high finding'
 
 printf 'test_foundation: OK\n'

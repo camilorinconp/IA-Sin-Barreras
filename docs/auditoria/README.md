@@ -10,7 +10,7 @@ Canal versionado para auditar de forma independiente los artefactos que Codex pr
 
 Codex abre el objeto en `EN_AUDITORIA` con sus fuentes y evidencia mínima. Claude verifica las afirmaciones, registra hallazgos y devuelve el objeto a Codex. Codex reproduce cada hallazgo, corrige o refuta con evidencia y actualiza el ledger. Camilo da la aprobación estratégica final cuando corresponda.
 
-Un hallazgo crítico o alto bloquea `APROBADO` hasta que su fila del ledger tenga estado `APLICADO`, `DESCARTADO` o `AGENDADO`. Una refutación conserva la reproducción fallida o la fuente que la demuestra. Está prohibido cerrar o eliminar un hallazgo válido sin registrar la resolución y su evidencia.
+Un hallazgo crítico o alto bloquea `APROBADO` hasta que su fila del ledger tenga estado `APLICADO`, `DESCARTADO` o `AGENDADO`. AGENDADO satisface el registro del guard central, pero no autoriza `APROBADO` cuando el riesgo no resuelto invalida un criterio de aceptación: el objeto permanece en `EN_AUDITORIA` o `CORREGIDO` hasta que el riesgo cese o la evidencia lo refute. Una refutación conserva la reproducción fallida o la fuente que la demuestra. Está prohibido cerrar o eliminar un hallazgo válido sin registrar la resolución y su evidencia.
 
 ## Propiedad de archivos
 
