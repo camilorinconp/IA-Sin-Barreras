@@ -40,6 +40,7 @@ seed_fixture() {
     "$fixture/.Codex/commands/cierre.md"
   printf '%s\n' \
     '.env' \
+    '.Codex/config.toml' \
     'data/raw/' \
     'data/transcripts/' > "$fixture/.gitignore"
   git -C "$fixture" init -q
@@ -137,9 +138,18 @@ expect_status 1 "$missing_agents_fixture"
 unignored_env_fixture="$TEMP_ROOT/unignored-env"
 seed_fixture "$unignored_env_fixture"
 printf '%s\n' \
+  '.Codex/config.toml' \
   'data/raw/' \
   'data/transcripts/' > "$unignored_env_fixture/.gitignore"
 expect_status 1 "$unignored_env_fixture"
+
+unignored_codex_config_fixture="$TEMP_ROOT/unignored-codex-config"
+seed_fixture "$unignored_codex_config_fixture"
+printf '%s\n' \
+  '.env' \
+  'data/raw/' \
+  'data/transcripts/' > "$unignored_codex_config_fixture/.gitignore"
+expect_status 1 "$unignored_codex_config_fixture"
 
 missing_outbox_fixture="$TEMP_ROOT/missing-outbox"
 seed_fixture "$missing_outbox_fixture"
@@ -152,6 +162,7 @@ two_failures_fixture="$TEMP_ROOT/two-failures"
 seed_fixture "$two_failures_fixture"
 mv "$two_failures_fixture/AGENTS.md" "$two_failures_fixture/AGENTS.md.absent"
 printf '%s\n' \
+  '.Codex/config.toml' \
   'data/raw/' \
   'data/transcripts/' > "$two_failures_fixture/.gitignore"
 if bash "$two_failures_fixture/scripts/check_foundation.sh" >"$two_failures_fixture/output" 2>&1; then

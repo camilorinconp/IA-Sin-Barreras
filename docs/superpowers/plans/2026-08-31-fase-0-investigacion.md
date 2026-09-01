@@ -820,14 +820,17 @@ git status --short
 
 Expected: gates verdes y cambios de cierre identificados.
 
-- [ ] **Step 6: Actualizar memoria, agenda, commit y push**
+- [ ] **Step 6: Actualizar memoria, agenda y commits selectivos; aplicar gate externo de integración**
 
 ```bash
 git -C /Users/user/proyectos/IA-Sin-Barreras add \
   docs/auditoria memory/project_estado_real.md memory/session_handover.md
 git -C /Users/user/proyectos/IA-Sin-Barreras commit -m "docs: close phase zero research"
-git -C /Users/user/proyectos/IA-Sin-Barreras push origin main
-git -C /Users/user/proyectos/youtube-analyzer push origin main
 ```
 
-Agenda conserva 3–4 líneas: estado real, decisión, bloqueo y siguiente paso. La Fase 1 solo empieza después de `FASE_0_APROBADA`.
+Este plan no autoriza `merge` ni `push`. Tras `FASE_0_APROBADA`, la integración se decide con
+`superpowers:finishing-a-development-branch`: confirmar qué rama contiene el trabajo de cada repo,
+repetir sus gates desde la ruta canónica y elegir explícitamente la opción de integración. Antes de
+publicar `main` de IA Sin Barreras, confirmar además el efecto de `.github/workflows/deploy.yml`, porque
+ese push dispara GitHub Pages. Agenda conserva 3–4 líneas: estado real, decisión, bloqueo y siguiente
+paso. La Fase 1 solo empieza después de `FASE_0_APROBADA`.

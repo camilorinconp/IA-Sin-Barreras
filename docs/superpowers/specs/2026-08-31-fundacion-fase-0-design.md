@@ -142,13 +142,23 @@ no seguir aceptando trabajo de manera silenciosa.
 
 ```text
 IA-Sin-Barreras/
+├── .gitignore
+├── project.yml
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── README.md
+├── READMEPROYECT.md              # insumo histórico no vigente
 ├── DECISIONES-TECNICAS.md
 ├── .env.example
+├── .github/
+│   └── workflows/deploy.yml       # push a main tiene efecto externo heredado
+├── .claude/commands/
+│   └── auditar.md
 ├── docs/
 │   ├── estrategia/
+│   ├── operaciones/
+│   │   ├── web-local.md
+│   │   └── codex-desktop-mobile.md
 │   ├── fase-0/
 │   │   ├── 00-metodologia.md
 │   │   ├── 01-longlist-referentes.md
@@ -173,6 +183,9 @@ IA-Sin-Barreras/
 │   ├── project_estado_real.md
 │   └── reference_stack.md
 ├── scripts/
+│   └── check_foundation.sh
+├── tests/
+│   └── test_foundation.sh
 ├── src/                         # web existente; no se mueve en Fase 0
 └── .Codex/commands/
     ├── inicio.md

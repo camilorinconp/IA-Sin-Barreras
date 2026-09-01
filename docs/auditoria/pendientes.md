@@ -16,5 +16,13 @@ Los hallazgos críticos y altos deben tener uno de estos tres estados para cerra
 
 | ID | severidad | estado | resolución | evidencia | fecha |
 | --- | --- | --- | --- | --- | --- |
-
-SIN_HALLAZGOS.
+| AUD-001 | alto | APLICADO | Se retiró del handover de IgoTech la orden de migrar un repositorio ya migrado y se fijó la integración como gate externo. | IgoTech `dda761f`; `memory/session_handover.md` delta 2026-09-01; cierre guard P0:0/P1:0. | 2026-09-01 |
+| AUD-002 | alto | APLICADO | El runbook documenta el workflow versionado de Pages, su disparo en push a main, la segunda ruta `gh-pages` y el gate previo a publicar. | `docs/operaciones/web-local.md`; `.github/workflows/deploy.yml`; sin push ejecutado. | 2026-09-01 |
+| AUD-003 | alto | APLICADO | Task 6 ya no ordena push de `main`; merge/push pasan al gate humano de `finishing-a-development-branch` con tests desde la ruta canónica. | `docs/superpowers/plans/2026-08-31-fundacion-operativa.md`, Task 6 Step 5; rama conservada `feature/fundacion-operativa`. | 2026-09-01 |
+| AUD-004 | medio | APLICADO | El documento alternativo quedó etiquetado como insumo histórico no vigente y enlaza la fuente estratégica actual. | `READMEPROYECT.md:1-7`. | 2026-09-01 |
+| AUD-005 | medio | APLICADO | Se añadió la exclusión exacta `.Codex/config.toml` y el guard la exige de forma portable. | RED: fixture `unignored-codex-config` salió 0 y falló la suite; GREEN: `test_foundation: OK`, `foundation: OK`; `.gitignore`, `tests/test_foundation.sh`, `scripts/check_foundation.sh`. | 2026-09-01 |
+| AUD-006 | medio | APLICADO | La matriz apunta a `proyectos/IA-Sin-Barreras/docs/` y declara fundación en auditoría con gates pendientes. | IgoTech `dda761f`; `docs/portafolio/README.md`. | 2026-09-01 |
+| AUD-007 | bajo | APLICADO | Los índices de Codex y Claude enlazan ambos runbooks y `project.yml` los incluye como documentos críticos. | `AGENTS.md`, `CLAUDE.md`, `project.yml`. | 2026-09-01 |
+| AUD-008 | bajo | APLICADO | El árbol objetivo incluye manifiesto, operaciones, auditor, CI heredado, guard, pruebas y el insumo histórico. | `docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md`, sección 5. | 2026-09-01 |
+| AUD-009 | medio | APLICADO | El cierre de Fase 0 ya no ordena pushes directos; delega integración y publicación al gate externo, con verificación de rama, rutas canónicas y efecto de Pages. | `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`, Step 6; sin merge/push ejecutado. | 2026-09-01 |
+| AUD-010 | bajo | APLICADO | IgoTech ya no asigna la publicación a Task 6 ni anuncia como pendiente una tarea documental ya cumplida. | IgoTech `memory/session_handover.md`, `docs/portafolio/README.md`; commit selectivo y guard indicados en el reporte. | 2026-09-01 |

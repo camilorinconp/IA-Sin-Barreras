@@ -438,7 +438,7 @@ git add docs/operaciones memory/project_estado_real.md README.md
 git commit -m "docs: definir operación Codex desktop y móvil"
 ```
 
-### Task 6: Cerrar la fundación y abrir formalmente la Fase 0
+### Task 6: Cerrar técnicamente la fundación y preparar la validación humana
 
 **Files:**
 - Modify: `/Users/user/proyectos/IA-Sin-Barreras/memory/session_handover.md`
@@ -448,7 +448,7 @@ git commit -m "docs: definir operación Codex desktop y móvil"
 
 **Interfaces:**
 - Consumes: Tasks 1–5 verificadas.
-- Produces: estado `FUNDACION_COMPLETA` o lista explícita de gates pendientes; entrada preparada para el plan de Fase 0.
+- Produces: estado `FUNDACION_LISTA_PARA_VALIDACION_HUMANA` o lista explícita de gates pendientes; entrada preparada para el plan de Fase 0. `FUNDACION_COMPLETA` exige además Desktop/Remote verificados e integración aprobada.
 
 - [ ] **Step 1: Solicitar auditoría de la fundación a Claude**
 
@@ -477,12 +477,17 @@ Expected: árbol limpio antes de nuevos cambios o únicamente los archivos de ci
 
 `project_estado_real.md` distingue lo verificado de lo bloqueado. `session_handover.md` fija como siguiente acción: ejecutar `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`, empezando por el cierre de cambios preexistentes de `youtube-analyzer`. Agenda recibe 3–4 líneas máximo.
 
-- [ ] **Step 5: Commit y push**
+- [ ] **Step 5: Commit selectivo y gate externo de integración**
 
 ```bash
 git add docs/auditoria memory/session_handover.md memory/project_estado_real.md
 git commit -m "docs: cerrar fundación y abrir fase 0"
-git push origin main
 ```
 
-No hacer push si el remoto o la rama no coinciden con los verificados en Task 2.
+Task 6 no hace merge ni push. Conservar `feature/fundacion-operativa` y el
+worktree para revisión. Después de la validación humana, ejecutar
+`superpowers:finishing-a-development-branch`: integrar la feature a `main`,
+repetir los gates desde `/Users/user/proyectos/IA-Sin-Barreras` y sólo entonces
+decidir si se publica. Antes de cualquier push a `main`, confirmar el efecto de
+`.github/workflows/deploy.yml`, porque esa acción dispara el workflow de GitHub
+Pages. Nunca empujar el `main` local suponiendo que contiene la feature.

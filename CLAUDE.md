@@ -11,6 +11,8 @@
 - [Estado real](memory/project_estado_real.md)
 - [Protocolo de auditoría](docs/auditoria/README.md)
 - [Ledger de pendientes](docs/auditoria/pendientes.md)
+- [Operación local de la web](docs/operaciones/web-local.md)
+- [Runbook Desktop, Remote y Cloud](docs/operaciones/codex-desktop-mobile.md)
 - [Operación de inicio](.Codex/commands/inicio.md)
 - [Operación de cierre](.Codex/commands/cierre.md)
 

@@ -2,12 +2,15 @@
 
 | Frente | Estado | Evidencia | Siguiente paso |
 |---|---|---|---|
-| Fundación operativa | Fundación | Contrato, memoria, auditoría y guard locales | Ejecutar Fase 0 |
-| Investigación de referentes | Pendiente | Sin longlist ni matriz aún | Definir metodología |
+| Fundación operativa | `FUNDACION_LISTA_PARA_VALIDACION_HUMANA` | Contrato, memoria, guard, pruebas y tres corridas de auditoría Claude; AUD-001..AUD-010 `APLICADO` y sin riesgo nuevo | Validar humanamente e integrar la feature con el gate externo |
+| Investigación de referentes | Pendiente | Plan de Fase 0 disponible; sin longlist ni matriz aún | Ejecutar el plan empezando por cerrar los cambios preexistentes de `youtube-analyzer` |
 | Web existente | Conservada | Aplicación Vite/React sin cambios de diseño; runbook local en `docs/operaciones/web-local.md` | Ejecutar Fase 0 sin rediseñar |
-| Codex Desktop y móvil | BLOQUEADO | Runbook y precondiciones Git documentados; no se observó Desktop, Settings/QR ni una lectura móvil | Abrir la ruta canónica en Desktop y completar la comprobación manual de Remote |
-| Codex Cloud (opcional) | BLOQUEADO | `origin` verificado; GitHub sólo expone `main`/`HEAD` en `898caa1`, no la rama de trabajo local | Conectar el repositorio GitHub desde Codex Cloud después de publicar la rama o commit elegido |
+| Codex Desktop | `BLOQUEADO` | No se observó la interfaz, versión, ruta visible ni lectura del commit desde la ruta canónica | Abrir `/Users/user/proyectos/IA-Sin-Barreras` en Desktop y registrar la evidencia |
+| Remote móvil | `BLOQUEADO` | No se observó Settings/Connections, QR ni una lectura móvil | Revisar la pantalla, emparejar si aparece y leer `README.md` y `git status --short` desde móvil |
+| Codex Cloud (opcional) | `BLOQUEADO` | `origin` verificado; GitHub sólo expone `main`/`HEAD` en `898caa1`, no la rama de trabajo local | Conectar el repositorio GitHub desde Codex Cloud después de publicar la rama o commit elegido |
+| Integración/publicación | `BLOQUEADO` | Fundación en `feature/fundacion-operativa`; Task 6 no hace merge ni push y `main` dispara el workflow de Pages | Validación humana, `finishing-a-development-branch`, gates desde la ruta canónica y decisión explícita de publicación |
 
 ## Bloqueos
 
 - Desktop, Remote móvil y Cloud no están verificados por observación humana. Ver el registro fechado y las acciones exactas en `docs/operaciones/codex-desktop-mobile.md`.
+- Merge y push están fuera de Task 6; no se declara `FUNDACION_COMPLETA` hasta cerrar los gates humanos y de integración.

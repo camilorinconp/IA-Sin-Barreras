@@ -28,8 +28,8 @@ npm run build
 ```
 
 El paquete también declara `npm run deploy`, que publica el directorio `dist`
-con `gh-pages`. No se ha verificado en esta sesión un destino de GitHub Pages ni
-se debe ejecutar ese comando sin confirmar el destino de publicación.
+con `gh-pages`. Es una ruta manual heredada y no debe ejecutarse sin confirmar
+el destino de publicación.
 
 ## Instrucciones heredadas de edición
 
@@ -54,16 +54,30 @@ reproducibles. Como alternativas de edición, la guía heredada indica editar y
 confirmar archivos directamente en GitHub, o crear un Codespace desde
 `Code → Codespaces → New codespace` y después hacer commit y push.
 
-## Despliegue y dominio heredados
+## Despliegue versionado y rutas heredadas
+
+El repositorio contiene `.github/workflows/deploy.yml`. Ese workflow se dispara
+automáticamente con cada `push` a `main` y también permite ejecución manual;
+compila la aplicación y entrega `dist/` a GitHub Pages mediante
+`actions/deploy-pages`. Por tanto, un push a `main` es una operación con posible
+efecto de publicación, no sólo sincronización Git. Antes de hacerlo hay que
+confirmar en GitHub el estado de Pages, la URL esperada y que la rama integrada
+es la correcta. Este runbook no ejecutó ni verificó un despliegue remoto.
+
+El workflow usa hoy `npm install`, mientras la verificación local usa `npm ci`.
+Esa diferencia queda declarada como deuda heredada; no se cambió el workflow en
+la fundación para evitar alterar la ruta de publicación sin un gate externo.
 
 - La guía heredada de Lovable indica `Share → Publish` para publicar.
 - Para un dominio personalizado, indica `Project → Settings → Domains → Connect
   Domain` en Lovable.
-- El script de repositorio disponible hoy es `npm run deploy` (`gh-pages -d
-  dist`).
+- El script manual heredado es `npm run deploy` (`gh-pages -d dist`), una segunda
+  ruta distinta del workflow de Pages.
 
-No hay evidencia en este runbook de que Lovable, GitHub Pages o un dominio estén
-activos. Confirmar el proveedor y el destino antes de publicar.
+La automatización de GitHub Pages sí está versionada; lo que no se verificó es
+si Pages está habilitado en el remoto, cuál URL sirve hoy o si Lovable y un
+dominio personalizado siguen activos. Confirmar proveedor y destino antes de
+publicar.
 
 ## Stack conservado
 

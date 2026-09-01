@@ -19,6 +19,8 @@
 - [Canal de auditoría](docs/auditoria/README.md)
 - [Pendientes y resoluciones](docs/auditoria/pendientes.md)
 - [Outbox exclusivo de Claude](docs/auditoria/CLAUDE-OUTBOX.md)
+- [Operación local de la web](docs/operaciones/web-local.md)
+- [Runbook Desktop, Remote y Cloud](docs/operaciones/codex-desktop-mobile.md)
 - [Inicio de sesión](.Codex/commands/inicio.md)
 - [Cierre de sesión](.Codex/commands/cierre.md)
 

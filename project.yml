@@ -21,6 +21,8 @@ critical_docs:
   - docs/auditoria/README.md
   - docs/auditoria/pendientes.md
   - docs/auditoria/CLAUDE-OUTBOX.md
+  - docs/operaciones/web-local.md
+  - docs/operaciones/codex-desktop-mobile.md
 gates:
   - bash scripts/check_foundation.sh
   - npm run build

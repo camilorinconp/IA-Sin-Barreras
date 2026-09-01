@@ -1,4 +1,10 @@
 Red-IA Sin Barreras: Hoja de Ruta para la Articulación de la Inteligencia Artificial en la Educación Básica y Media
+
+> **Estado: INSUMO HISTÓRICO NO VIGENTE.** Esta propuesta heredada no define el
+> posicionamiento, alcance ni roadmap actuales de IA Sin Barreras. La fuente de
+> verdad vigente es `docs/estrategia/posicionamiento.md` y su especificación de
+> fundación. Se conserva como antecedente; no autoriza un programa nacional,
+> compromisos con entidades públicas ni ejecución de sus fases.
 Introducción:Una Transformación Centrada en el Estudiante
 Este documento presenta una hoja de ruta estratégica para la integración de la Inteligencia Artificial (IA) en el sistema educativo de Colombia, la transformación tecnológica del sector educativo debe ser un proceso centrado en el estudiante, priorizando la consolidación de las capacidades y la articulación de los colegios de educación básica y media como el núcleo fundamental de la estrategia. Este enfoque, denominado "IA Sin Barreras", es un imperativo estratégico diseñado para garantizar la equidad, la sostenibilidad y el impacto a largo plazo de la IA en la formación de las futuras generaciones de colombianos.
 Al construir una base sólida y resiliente a nivel de la educación básica y media, Colombia puede asegurar que las integraciones posteriores con actores cruciales como las universidades y la industria tecnológica sean sinérgicas y constructivas, en lugar de disruptivas o desiguales. Este modelo de implementación por fases busca maximizar el beneficio nacional, evitando los escollos de una coordinación prematura y compleja entre sectores con incentivos y lenguajes dispares. La integración de la IA en la educación se enmarca, por tanto, como un componente crítico para el desarrollo nacional, alineado directamente con la ambición de posicionar a Colombia como una "Potencia Digital" y de catalizar la profunda transformación social y económica que se articula en las políticas públicas más importantes del país.Esta hoja de ruta, denominada
@@ -165,7 +171,6 @@ Fase II: Integración del Ecosistema Extendido
 6-7
 - Consolidación de los modelos de colaboración universidad-colegio e industria-colegio. - Evaluación de impacto a gran escala de la estrategia Red-IA Sin Barreras. - Planificación de la siguiente fase de innovación (ej. IA Generativa en el aula).
 - Aumento medible en el número de estudiantes que eligen carreras STEM en la educación superior. - Reducción de la brecha de talento en IA reportada por la industria. 
-
 
 
 

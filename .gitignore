@@ -31,6 +31,7 @@ dist-ssr
 .env.*
 !.env.example
 .codex/config.toml
+.Codex/config.toml
 data/raw/
 data/audio/
 data/video/

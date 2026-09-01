@@ -10,7 +10,7 @@ Laboratorio público que demuestra cómo la inteligencia artificial puede resolv
 
 ## Estado actual
 
-**Fundación** — el contrato documental, la memoria, el canal de auditoría y el verificador local están en creación. El siguiente gate es **Fase 0**: investigación profesional de referentes antes de cualquier rediseño web.
+**`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`** — contrato, memoria, auditoría independiente y gates técnicos están listos. Siguen bloqueados Desktop, Remote móvil, Cloud y la integración/publicación; por eso no se declara `FUNDACION_COMPLETA`. Después de la validación humana, el siguiente frente es **Fase 0**: investigación profesional de referentes antes de cualquier rediseño web.
 
 ## Documentos y operación
 
