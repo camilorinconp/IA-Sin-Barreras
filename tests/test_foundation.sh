@@ -42,6 +42,7 @@ seed_fixture() {
     '.env' \
     '.env.*' \
     '*.local' \
+    '.venv/' \
     '.Codex/config.toml' \
     '.codex/config.toml' \
     'data/raw/' \
@@ -159,6 +160,7 @@ assert_unignored_sensitive_path_fails() {
 # Each sensitive exclusion must fail independently if its own ignore rule disappears.
 assert_unignored_sensitive_path_fails unignored-env '.env' '.env'
 assert_unignored_sensitive_path_fails unignored-env-pattern '.env.*' '.env.production'
+assert_unignored_sensitive_path_fails unignored-python-venv '.venv/' '.venv/bin/python'
 assert_unignored_sensitive_path_fails unignored-codex-config '.Codex/config.toml' '.Codex/config.toml'
 assert_unignored_sensitive_path_fails unignored-lowercase-codex-config '.codex/config.toml' '.codex/config.toml'
 assert_unignored_sensitive_path_fails unignored-raw 'data/raw/' 'data/raw/example.json'

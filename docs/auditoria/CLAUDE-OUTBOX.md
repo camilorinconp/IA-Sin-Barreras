@@ -2756,3 +2756,268 @@ resolución no se escribe en este archivo.
 *Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
 subagentes y sin Bash; el único archivo modificado durante esta auditoría fue
 `docs/auditoria/CLAUDE-OUTBOX.md`, y sólo por append al final.*
+
+---
+
+# Decimoquinta corrida — auditoría final del cierre de integración local (`d46e407`)
+
+## [2026-09-01 22:00] AUD-017 bajo — memory/session_handover.md:25
+
+**Afirmación cuestionada.** Los cuatro registros de estado del cierre declaran que `main` local quedó en
+`b863363`. En el árbol auditado `main` no apunta a `b863363` sino a `d46e407`, el propio commit de cierre
+que escribió esas líneas. La formulación más literal —«`main` local apunta a `b863363`, el árbol está
+limpio y no hubo push» (`memory/session_handover.md:25`)— es falsa desde el instante en que ese commit
+existe.
+
+**Pasos de reproducción.**
+1. Leer las cuatro superficies: `README.md:13`, `memory/project_estado_real.md:5` y `:11`,
+   `memory/session_handover.md:7` y `:25`.
+2. Leer la referencia real de la rama: `.git/HEAD` (`ref: refs/heads/main`) y `.git/refs/heads/main`.
+3. Leer el reflog de la rama, `.git/logs/refs/heads/main`, líneas 12 y 13.
+4. Contrastar con la fila fechada del runbook, `docs/operaciones/codex-desktop-mobile.md:110`.
+
+**Resultado observado.** `.git/refs/heads/main` contiene `d46e407d1473188ed46dacaeebb9bf2919f83005`.
+`.git/logs/refs/heads/main:12` registra `e2326ad… → b863363…` con motivo
+`merge feature/fundacion-operativa: Fast-forward`, y `:13` registra `b863363… → d46e407…` con motivo
+`commit: docs: cerrar integración local y habilitar fase 0`. Es decir, `b863363` fue el HEAD de la
+integración y dejó de ser el HEAD de `main` 220 segundos después (1788269405 → 1788269625), por obra del
+commit que documenta el cierre. Ninguna de las cuatro superficies nombra `d46e407`: búsqueda de `d46e407`
+sobre el repositorio excluyendo `node_modules/` → **cero coincidencias**.
+
+**Lo que sí es exacto y no cuestiono.** `docs/operaciones/codex-desktop-mobile.md:110` dice
+«Fast-forward `e2326ad..b863363`», que es un rango de integración, no una afirmación sobre dónde apunta
+`main` hoy: coincide byte a byte con el reflog y es correcto. También son correctas las otras dos
+cláusulas de `:25`: el árbol está limpio y no hubo push (ver la constancia).
+
+**Evidencia o fuente.** `.git/refs/heads/main`; `.git/logs/refs/heads/main:12-13`; `.git/HEAD`;
+`memory/session_handover.md:7`, `:25`; `memory/project_estado_real.md:5`, `:11`; `README.md:13`;
+`docs/operaciones/codex-desktop-mobile.md:110`; `/Users/user/IgoTech/memory/session_handover.md:160`
+(la matriz replica el mismo `b863363`).
+
+**Impacto y criterio de severidad.** `bajo`, y explico por qué no lo subo ni lo bajo. No lo bajo porque
+el gate vivo que sigue es «aprobar el lote explícitamente» antes de publicar
+(`memory/project_estado_real.md:11`): quien lea que el lote es «la fundación integrada, `main` en
+`b863363`» está leyendo un lote que no incluye el commit de cierre ni ningún commit posterior, y el
+efecto de publicar es externo e irreversible (Pages). No lo subo porque la misma fila ordena inspeccionar
+`origin/main..main` antes de publicar, y esa inspección devuelve el delta real, incluido `d46e407`: el
+gate es autocorrectivo. Un commit no puede citar su propio hash, pero sí puede decir «`b863363` más el
+commit de cierre de esta sesión», que es la corrección barata. Sin ella, el defecto reaparece —y crece—
+en cada cierre siguiente.
+
+## [2026-09-01 22:05] AUD-018 bajo — .gitignore:10
+
+**Afirmación cuestionada.** El estándar de entornos aislados adoptado hoy exige, como paso 5 de su propio
+gate operativo, «confirmar que `.venv/` y `node_modules/` continúan ignorados». En este repositorio
+`node_modules` sí está ignorado; `.venv/` no está ignorado por ninguna regla, y el verificador de
+fundación tampoco lo sondea.
+
+**Pasos de reproducción.**
+1. Leer la regla adoptada: `DECISIONES-TECNICAS.md:9` («Cualquier script Python de Fase 0 debe ejecutarse
+   desde `.venv`»), `docs/operaciones/web-local.md:14-15` («crear primero `.venv` en la raíz y usar
+   exclusivamente sus binarios»), `memory/session_handover.md:13-14`.
+2. Leer el estándar transversal que las respalda:
+   `/Users/user/IgoTech/docs/portafolio/2026-09-01-estandar-entornos-aislados.md:15-16` y `:36`, indexado
+   en `/Users/user/IgoTech/docs/portafolio/README.md:112`, y `/Users/user/.Codex/AGENTS.md:64-72`.
+3. Leer `.gitignore` completo, sus 39 líneas, y buscar una regla que case `.venv`.
+4. Leer la lista de rutas que el guard exige ignoradas: `scripts/check_foundation.sh:19-28`, y el
+   `.gitignore` del fixture: `tests/test_foundation.sh:41-51`.
+
+**Resultado observado.** `.gitignore:10` ignora `node_modules` y `:27` ignora `.worktrees/`; **ninguna de
+las 39 líneas casa `.venv`**. Lo comprobé regla por regla: `.env` (`:30`) es coincidencia exacta;
+`.env.*` (`:31`) exige el prefijo literal `.env.`, que `.venv` no tiene; `*.local` (`:13`) exige sufijo
+`.local`; las reglas Vite de `:1-24`, las de datos crudos de `:35-39` y las de configuración de Codex de
+`:33-34` no lo alcanzan. El guard sondea nueve rutas (`scripts/check_foundation.sh:19-28`) y `.venv/` no
+está entre ellas; el fixture de prueba tampoco la contempla (`tests/test_foundation.sh:41-51`). No existe
+hoy un directorio `.venv/` en el árbol: la exposición es futura, no actual.
+
+**Evidencia o fuente.** `.gitignore:10`, `:13`, `:27`, `:30-34`; `scripts/check_foundation.sh:19-28`;
+`tests/test_foundation.sh:41-51`; `DECISIONES-TECNICAS.md:9`; `docs/operaciones/web-local.md:14-15`;
+`memory/session_handover.md:13-14`;
+`/Users/user/IgoTech/docs/portafolio/2026-09-01-estandar-entornos-aislados.md:15-16`, `:36`;
+`/Users/user/IgoTech/docs/portafolio/README.md:112`; `/Users/user/.Codex/AGENTS.md:70`.
+
+**Impacto y criterio de severidad.** `bajo`, y el criterio es doble. No es `medio` porque el trabajo
+Python de la Fase 0 aprobada vive en el repositorio motor, no aquí: el plan crea el entorno con
+`cd /Users/user/proyectos/youtube-analyzer` y `python3 -m venv .venv`
+(`docs/superpowers/plans/2026-08-31-fase-0-investigacion.md:121-124`, `:815-816`), y en este repositorio
+los gates de Fase 0 son documentales (`:804-809`). Tampoco hay contenido secreto en juego, a diferencia de
+`AUD-005`, `AUD-014` y `AUD-016`. No es «sin hallazgo» porque la regla que el proyecto acaba de adoptar
+—y que `web-local.md:14-15` instruye ejecutar *en la raíz de este repositorio* si aparece un script
+Python— tiene un paso de verificación que hoy fallaría aquí, y porque el mecanismo que el proyecto usa
+para que las exclusiones no dependan de la buena memoria —el sondeo del guard más su fixture negativo— es
+justamente el que no cubre esta ruta. La corrección es una línea en `.gitignore` y una entrada en la
+lista de `scripts/check_foundation.sh:19-28`, con el fixture negativo correspondiente.
+
+**Alcance no verificado.** No inspeccioné `/Users/user/proyectos/youtube-analyzer`: queda fuera de los
+directorios autorizados de esta corrida, así que **no afirmo nada** sobre si su `.gitignore` excluye
+`.venv/`. Esa comprobación pertenece a quien abra el repositorio motor.
+
+## [2026-09-01 22:10] AUD-019 bajo — docs/operaciones/codex-desktop-mobile.md:111
+
+**Afirmación cuestionada.** El registro de integración local añadido por el cierre usa el estado
+`NO_PUBLICAR_AUN`, que no pertenece al vocabulario cerrado que ese mismo archivo impone doce líneas más
+arriba de la tabla anterior.
+
+**Pasos de reproducción.**
+1. Leer `docs/operaciones/codex-desktop-mobile.md:9-24`: «Usar únicamente estos estados», seguido de
+   cuatro viñetas: `VERIFICADO`, `NO_DISPONIBLE_POR_ROLLOUT`, `BLOQUEADO` y `CONFIRMADO_POR_RESPONSABLE`.
+2. Leer la tabla nueva `:106-111` y su columna `Estado`.
+3. Contrastar con la resolución de `AUD-015` (`docs/auditoria/pendientes.md:33`), que cerró exactamente
+   este defecto para `CONFIRMADO_POR_RESPONSABLE` declarándolo en la lista de `:11`.
+
+**Resultado observado.** `docs/operaciones/codex-desktop-mobile.md:110` usa `VERIFICADO` —que sí está en
+la lista— y `:111` usa `NO_PUBLICAR_AUN`, que no aparece en `:11-24` ni en ninguna otra parte del
+repositorio fuera de esa celda. Es la misma figura que `AUD-015` registró en su segunda viñeta —un estado
+nuevo afirmado en una tabla sin declararlo en el vocabulario que el propio runbook fija— reintroducida por
+el commit que cierra la integración, en el archivo que se corrigió para cerrarla.
+
+**Evidencia o fuente.** `docs/operaciones/codex-desktop-mobile.md:11`, `:13-24`, `:110`, `:111`;
+`docs/auditoria/pendientes.md:33`; este outbox, `:2274-2277` (`AUD-015`) y `:2668-2681` (verificación de
+su resolución).
+
+**Impacto y criterio de severidad.** `bajo`, y no más. El significado de `NO_PUBLICAR_AUN` es unívoco y
+conservador —prohíbe publicar—, la celda de decisión adjunta lo explica sin ambigüedad y no hay ninguna
+acción que pueda ejecutarse mal por leerlo. Lo que se degrada es la propiedad que `AUD-015` compró: que
+la lista de `:11` sea la lista completa, de modo que un lector pueda tratar cualquier estado ausente como
+señal de registro sin gobernar. Se cierra declarando `NO_PUBLICAR_AUN` en `:11-24` con su regla de uso, o
+expresando la fila con los estados existentes.
+
+---
+
+## Constancia de auditoría final del cierre de integración local — 2026-09-01 22:15
+
+**Alcance.** Decimoquinta corrida, independiente. Objeto: el estado del repositorio tras `d46e407`
+(«docs: cerrar integración local y habilitar fase 0») y su relación con `b863363` («fix: cerrar revisión
+final de fundación»), contrastando `README.md`, `DECISIONES-TECNICAS.md`,
+`docs/operaciones/codex-desktop-mobile.md`, `docs/operaciones/web-local.md`,
+`memory/project_estado_real.md` y `memory/session_handover.md`, más los registros autorizados de la
+matriz: `/Users/user/IgoTech` en `6cef25a`, `docs/portafolio/README.md`,
+`docs/portafolio/2026-09-01-estandar-entornos-aislados.md`, `memory/session_handover.md`, y
+`/Users/user/.Codex/AGENTS.md`. Leí `.claude/commands/auditar.md` completo y antes que cualquier otra
+cosa. Como contraste adicional: `.gitignore`, `scripts/check_foundation.sh`, `tests/test_foundation.sh`,
+`project.yml`, `AGENTS.md`, `CLAUDE.md`, `memory/MEMORY.md`, `docs/auditoria/pendientes.md`,
+`.github/workflows/deploy.yml`, el plan de fundación, el plan de Fase 0 y los metadatos de Git del
+repositorio (`.git/HEAD`, `.git/refs/`, `.git/packed-refs`, `.git/logs/`).
+
+**Las seis afirmaciones sometidas a verificación, una por una.**
+
+1. **Integración fast-forward local — CONFIRMADA por observación directa de los metadatos de Git.**
+   `.git/logs/refs/heads/main:12` (y la línea equivalente de `.git/logs/HEAD`) registra
+   `e2326ade06c71498928659387157e41af9afec6e → b863363dd6ad54d0e76b2ba219e7be4ab3ecdca5` con motivo
+   literal `merge feature/fundacion-operativa: Fast-forward`. Coincide exactamente con lo que declara
+   `docs/operaciones/codex-desktop-mobile.md:110` («Fast-forward `e2326ad..b863363`»). No hubo commit de
+   merge: la transición es un avance de referencia.
+2. **Rama y worktree retirados — CONFIRMADO.** `.git/refs/heads/` contiene únicamente `main`;
+   `.git/packed-refs` contiene una sola línea, `refs/remotes/origin/main`; no existe `refs/heads/feature/…`
+   ni su reflog (`.git/logs/refs/heads/` sólo tiene `main`). No existe el directorio `.git/worktrees/`, de
+   modo que no queda ningún worktree registrado, y no existe `.worktrees/` en el árbol. Concuerda con
+   `memory/session_handover.md:7-8` y con `docs/operaciones/codex-desktop-mobile.md:110`.
+3. **No hubo push — CONFIRMADO en la medida en que este clon puede mostrarlo, y digo hasta dónde llega.**
+   `.git/refs/remotes/origin/main` sigue en `898caa1c47030f6d47e297bdb08c6396577ef8a9`, el mismo commit que
+   `docs/operaciones/codex-desktop-mobile.md:97` registró el 2026-08-31 como cabeza remota. El reflog de
+   esa referencia, `.git/logs/refs/remotes/origin/main`, tiene seis entradas y **la última es
+   `update by push` hacia `898caa1` con marca 1756867638**, anterior a todos los commits de la fundación
+   (el primero, 1788232892). No hay ninguna entrada posterior de push ni de fetch. **Límite declarado:**
+   esto prueba que desde este clon no se actualizó la referencia de seguimiento; no ejecuté `git ls-remote`
+   ni ninguna consulta de red, así que no puedo excluir por observación un push hecho desde otro clon o con
+   una refspec que no actualice `refs/remotes/origin/main`. **No declaro que haya habido push, y ningún
+   archivo del árbol lo declara.**
+4. **Fase 0 local habilitada — CONFIRMADA como habilitación, y sólo como eso.** `README.md:13`
+   («La **Fase 0 queda habilitada localmente**»), `memory/project_estado_real.md:6`
+   (`LISTA_PARA_INICIAR`, «sin longlist ni matriz aún») y `memory/session_handover.md:29-34` (siguiente
+   acción: Task 1 del plan de Fase 0) dicen lo mismo y no se contradicen. Búsqueda de control: la
+   instrucción anterior «No iniciar Fase 0 todavía» no sobrevive en ninguna superficie viva; sus únicas
+   ocurrencias son citas históricas dentro de este outbox. **No declaro que la Fase 0 se haya ejecutado**:
+   ningún archivo lo declara, no existe `docs/fase-0/`, y el propio estado real la deja por iniciar.
+5. **Publicación pendiente por GitHub Pages — CONFIRMADA y coherente en las seis superficies.**
+   `.github/workflows/deploy.yml:4-7` dispara en `push` a `main` más `workflow_dispatch`, y `:36-49`
+   corre `npm install`, `npm run build`, `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`
+   sobre `./dist` y `actions/deploy-pages@v4`. `docs/operaciones/web-local.md:60-72` lo describe sin
+   desviación, conserva la deuda `npm install` frente a `npm ci` y la segunda ruta `gh-pages` (`:74-78`),
+   y `:80-83` declara lo que no verificó —si Pages está habilitado en el remoto y qué URL sirve—, que es la
+   formulación correcta. `README.md:13`, `memory/project_estado_real.md:11`,
+   `docs/operaciones/codex-desktop-mobile.md:111`, `/Users/user/IgoTech/docs/portafolio/README.md:98` y
+   `:101-103` y `/Users/user/IgoTech/memory/session_handover.md:159-162` dicen lo mismo: no publicar hasta
+   inspeccionar `origin/main..main` y aprobar el lote. **Tampoco yo verifiqué el estado de Pages en el
+   remoto**, y no es verificable sin red.
+6. **Node aislado con `node_modules`/`npm ci` y Python futuro en `.venv` — CONFIRMADA la regla, con una
+   brecha de aplicación registrada como `AUD-018`.** La regla consta en `DECISIONES-TECNICAS.md:9`,
+   `docs/operaciones/web-local.md:14-15` y `:19-25`, `memory/session_handover.md:13-14`, y en la matriz en
+   `/Users/user/IgoTech/docs/portafolio/2026-09-01-estandar-entornos-aislados.md` (indexado en
+   `docs/portafolio/README.md:112`) y `/Users/user/.Codex/AGENTS.md:64-72`. `node_modules/` existe en la
+   ruta canónica —21.140 archivos alcanzables por glob— y está ignorado por `.gitignore:10`, coherente con
+   el `npm ci` que el handover narra (`:18-21`) y con el `vite: command not found` que lo motivó, relatado
+   igual en `/Users/user/IgoTech/docs/portafolio/2026-09-01-estandar-entornos-aislados.md:22-26`. Lo que
+   falta es la exclusión y el sondeo de `.venv/`: `AUD-018`.
+
+**Coherencia con la matriz.** `/Users/user/IgoTech/.git/refs/heads/main` está en
+`6cef25ab8a4df6086bf702763daca6f6a657d8e1` y su reflog registra ese commit como
+`docs: registrar cierre local y entornos aislados` (`.git/logs/refs/heads/main:355`), 3 segundos después
+de `d46e407` en el satélite. `/Users/user/IgoTech/docs/portafolio/README.md:70` describe el satélite como
+«🟢 fundación completa local; `main` integrado y verificado; Fase 0 habilitada; publicación remota
+pendiente por decisión» y `:98`, `:101-103` conservan `origin/main..main` como instrucción de inspección,
+sin reintroducir un conteo congelado. `/Users/user/IgoTech/memory/session_handover.md:19-26` y `:159-166`
+no ordenan push por cuenta del satélite ni reabren la migración. No hay dos registros en conflicto sobre
+quién publica.
+
+**Observaciones que no registro como hallazgo.** (a) `docs/auditoria/pendientes.md:21` conserva, en la
+columna de evidencia de `AUD-003`, «rama conservada `feature/fundacion-operativa`»: es un registro fechado
+de la resolución de aquel momento, cierto cuando se escribió; reescribirlo lo falsearía. (b)
+`docs/operaciones/codex-desktop-mobile.md:93` y `:97` conservan el HEAD y el estado remoto del 2026-08-31,
+también correctamente fechados. (c) `README.md:13` y `memory/project_estado_real.md:5` introducen la
+etiqueta `FUNDACION_COMPLETA_LOCAL` y `:11` la etiqueta `INTEGRADA_LOCAL_SIN_PUBLICAR`, que ningún
+documento define; no las registro porque esos archivos no declaran un vocabulario cerrado —a diferencia
+del runbook, que sí lo hace y da origen a `AUD-019`—, ambas son autoexplicativas y el `_LOCAL` es el
+calificador que impide leerlas como publicación. (d) `/Users/user/IgoTech/memory/session_handover.md:25-26`
+conserva «la secuencia vigente es única: integración/publicación mediante
+`finishing-a-development-branch` → Fase 0» mientras la Fase 0 ya está habilitada con la publicación
+diferida; lo verifiqué y no es contradicción: el gate se ejecutó y su decisión explícita fue no publicar
+todavía, que es una salida legítima del gate, no su omisión. Ninguna de las cuatro justifica un `AUD-NNN`.
+
+**Método y limitaciones.** **Corrida real de Claude Code, sin subagentes, sin Bash, sin red y sin MCP**,
+desde `/Users/user/proyectos/IA-Sin-Barreras`. Sólo se usaron `Read`, `Glob`, `Grep` y una única `Edit`.
+La única escritura fue este append estricto al final de `docs/auditoria/CLAUDE-OUTBOX.md`: no se
+reemplazó, borró, reordenó ni normalizó ningún byte previo, no se tocó `docs/auditoria/pendientes.md` ni
+`_objetos-cerrados.md`, y no se modificó ningún otro archivo de este repositorio, de IgoTech ni de
+`~/.Codex`. Consecuencias explícitas: **(1)** no ejecuté ningún comando Git; lo que afirmo sobre rama,
+worktree, integración y ausencia de push proviene de la **lectura directa de los metadatos del
+repositorio** —`.git/HEAD`, `.git/refs/`, `.git/packed-refs`, `.git/logs/`—, que es evidencia de primera
+mano pero no equivale a `git log`, `git status` ni `git ls-remote`. **(2)** No inspeccioné el diff de
+`d46e407` ni el de `b863363`: no puedo afirmar qué archivos tocó cada uno, sólo el estado resultante del
+árbol y el movimiento de las referencias. **(3)** No ejecuté `bash tests/test_foundation.sh`,
+`bash scripts/check_foundation.sh`, `npm ci`, `npm run build` ni `cierre_check.py`; los verdes que reportan
+`memory/session_handover.md:9-10` y `docs/operaciones/codex-desktop-mobile.md:110` **no los reproduje** y
+los tomo como declarados por Codex. Lo que sí verifiqué por lectura es la semántica del `.gitignore` y de
+la lista de sondeos del guard. **(4)** No observé ninguna interfaz de Codex Desktop, ninguna pantalla
+`Settings → Connections`, ningún QR ni ninguna lectura desde móvil, y no observé la confirmación del
+responsable. **(5)** No leí `/Users/user/AGENDA-MAESTRO.md` ni
+`/Users/user/proyectos/youtube-analyzer`: quedan fuera de los directorios autorizados, así que no sé si la
+Agenda quedó alineada ni cómo está el repositorio motor.
+
+**Estado de Desktop, Remote y Cloud.** Sin cambio y sin observación propia. En el árbol, Desktop y Remote
+móvil constan `CONFIRMADO_POR_RESPONSABLE` con fila fechada del 2026-09-01
+(`docs/operaciones/codex-desktop-mobile.md:103-104`, `memory/project_estado_real.md:8-9`) y Cloud sigue
+opcional `BLOQUEADO` (`docs/operaciones/codex-desktop-mobile.md:97`, `memory/project_estado_real.md:10`).
+Esta corrida no aporta evidencia de interfaz, así que no procede `VERIFICADO` ni
+`NO_DISPONIBLE_POR_ROLLOUT` para ninguno.
+
+**Veredicto. Tres hallazgos: cero `crítico`, cero `alto`, cero `medio`, tres `bajo`** —`AUD-017`,
+`AUD-018` y `AUD-019`—. El outbox pasa de `AUD-016` a `AUD-019`. El gate de
+`.claude/commands/auditar.md:18` **no queda incumplido por severidad**: `AUD-001`…`AUD-016` tienen
+resolución registrada en `docs/auditoria/pendientes.md:19-34` y los tres nuevos son `bajo`. Ninguno de los
+tres invalida las seis afirmaciones auditadas: la integración fue fast-forward y local, la rama y el
+worktree están retirados, no hubo push observable desde este clon, la Fase 0 quedó habilitada
+—habilitada, no ejecutada—, la publicación sigue pendiente por su efecto sobre GitHub Pages y la regla de
+entornos aislados está adoptada en los tres niveles. Reconozco como estado máximo verificable
+**`FUNDACION_COMPLETA_LOCAL` con publicación `PENDIENTE_DECISION_EXPLICITA`**, exactamente como lo declara
+`memory/project_estado_real.md:5` y `:11`, y **nada por encima**: no se declara `FUNDACION_COMPLETA`, no
+hubo push y la Fase 0 no ha sido ejecutada.
+
+**Siguiente paso que corresponde a Codex.** Reproducir o refutar `AUD-017`, `AUD-018` y `AUD-019` y
+registrarlos en el ledger. `AUD-017` conviene resolverlo antes de la próxima aprobación de lote, y
+`AUD-018` antes de que cualquier script Python se ejecute en la raíz de este repositorio. La resolución no
+se escribe en este archivo.
+
+*Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
+subagentes, sin Bash y sin red; el único archivo modificado durante esta auditoría fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, y sólo por append al final.*

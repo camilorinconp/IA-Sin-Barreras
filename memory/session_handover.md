@@ -4,8 +4,9 @@
 
 ### Completado esta sesión
 
-- La fundación fue integrada por fast-forward en `main` (`b863363`); se retiraron el worktree y la rama
-  `feature/fundacion-operativa` después de comprobar que no contenían cambios sin versionar.
+- La fundación fue integrada por fast-forward en `main`; `b863363` identifica el commit fundacional
+  integrado, no el HEAD mutable. Se retiraron el worktree y la rama `feature/fundacion-operativa`
+  después de comprobar que no contenían cambios sin versionar.
 - Desde `/Users/user/proyectos/IA-Sin-Barreras` pasaron `tests/test_foundation.sh`,
   `scripts/check_foundation.sh`, `npm run build` (1.736 módulos) y el Cierre Guard (`P0:0`, `P1:0`).
 - Se decidió **no hacer push todavía**. El checkout local está por delante de `origin/main` y el push a
@@ -22,7 +23,8 @@
 
 ### Estado del sistema al cerrar
 
-- `main` local apunta a `b863363`, el árbol está limpio y no hubo push. La web se conserva sin rediseño.
+- `main` local contiene `b863363` y los commits de cierre posteriores; el árbol está limpio y no hubo
+  push. La web se conserva sin rediseño.
 - Desktop/Remote están `CONFIRMADO_POR_RESPONSABLE`; Cloud sigue opcional `BLOQUEADO` y no impide Fase 0.
 - `youtube-analyzer` conserva sus cambios preexistentes y no fue modificado en este cierre.
 

@@ -22,6 +22,9 @@ Usar únicamente estos estados:
   sustituye `VERIFICADO` como evidencia reproducible ni autoriza merge, push,
   publicación o Fase 0; sólo satisface esa precondición del gate externo de
   integración/publicación.
+- `NO_PUBLICAR_AUN`: decisión humana explícita de mantener el resultado local;
+  conserva el gate de inspección antes de cualquier push y no equivale a falta
+  de verificación técnica.
 
 ## 1. Desktop local
 

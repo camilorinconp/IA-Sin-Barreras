@@ -19,6 +19,7 @@ done
 for ignored_path in \
   .env \
   .env.production \
+  .venv/bin/python \
   .Codex/config.toml \
   .codex/config.toml \
   data/raw/example.json \

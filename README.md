@@ -10,7 +10,7 @@ Laboratorio público que demuestra cómo la inteligencia artificial puede resolv
 
 ## Estado actual
 
-**`FUNDACION_COMPLETA_LOCAL`** — la fundación fue integrada por fast-forward en `main` (`b863363`) y verificada desde la ruta canónica: pruebas documentales, checker, build y cierre quedaron verdes. La decisión de publicación es **no hacer push todavía**; `main` local permanece por delante de `origin/main` y un push activaría GitHub Pages. Cloud sigue opcional `BLOQUEADO`. La **Fase 0 queda habilitada localmente**, antes de cualquier rediseño web.
+**`FUNDACION_COMPLETA_LOCAL`** — el commit fundacional `b863363` fue integrado por fast-forward en `main`; la rama incluye además los commits de cierre posteriores. Desde la ruta canónica quedaron verdes las pruebas documentales, el checker, el build y el cierre. La decisión de publicación es **no hacer push todavía**; `main` local permanece por delante de `origin/main` y un push activaría GitHub Pages. Cloud sigue opcional `BLOQUEADO`. La **Fase 0 queda habilitada localmente**, antes de cualquier rediseño web.
 
 ## Documentos y operación
 
