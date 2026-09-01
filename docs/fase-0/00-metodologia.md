@@ -41,8 +41,9 @@ los seis canales aprobados.
 | 4 | Capacidad fuerte, repetida y claramente transferible. |
 | 5 | Capacidad excepcional: referencia de estudio prioritario y evidencia pública específica. |
 
-Las celdas de 4 o 5 en la matriz tienen una nota de evidencia y un identificador de fuente. Un puntaje no
-es una medición de fama ni una recomendación comercial.
+Las celdas de 4 o 5 en la matriz tienen una fila de evidencia por criterio, con URL directa, tipo de
+evidencia, observación y fecha, en el [ledger de puntajes](03-ledger-evidencia-puntajes.md). Un puntaje
+no es una medición de fama ni una recomendación comercial.
 
 ## Criterios y fórmula reproducible
 
@@ -67,6 +68,23 @@ total = 3I + 3R + 2A + 2O + 2F + 2C + 2M + 2E + K + D
 
 Esto equivale a `Σ(puntaje_0_a_5 / 5 × peso_porcentual)`. La suma de los coeficientes es 20;
 por tanto el máximo posible es 100. Las sumas por fila y sus sustituciones aparecen en la matriz.
+
+## Regla de adaptación y descarte de tácticas comerciales
+
+El criterio `D` no premia que un creador venda formación, patrocinio, afiliación o consultoría. Puntúa la
+evidencia de que la enseñanza conserva un valor autónomo antes de la conversión. Al estudiar los canales,
+IA Sin Barreras clasifica cada táctica comercial así:
+
+| Tratamiento | Se puede estudiar | Se descarta |
+| --- | --- | --- |
+| **Adaptar** | Transparencia de fuentes/afiliados, relación de largo plazo con la audiencia, recursos abiertos y una escalera ética de servicios posterior al valor público. | — |
+| **Delimitar** | Arquitectura de newsletter, comunidad o producto sólo como caso de sostenibilidad y con la atribución comercial explícita. | No se convierte una táctica en recomendación sin evidencia de beneficio para el público local. |
+| **Descartar** | — | Ganchos de escasez, promesas de ingreso, ranking de herramientas por comisión, presión de compra, growth hacks y cualquier conversión que sustituya la medición de impacto en organizaciones o ciudadanía. |
+
+Por esta regla, Eloísa Wolf y The Futur quedan con `D=3`: hay evidencia de enseñanza/arquitectura útil,
+pero también una orientación comercial que se debe **delimitar**, no replicar. Las decisiones de
+monetización de IA Sin Barreras se evaluarán por impacto documentado y adecuación local, no por ingresos
+o visualizaciones.
 
 ## Cómo se toma la decisión
 

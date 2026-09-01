@@ -3271,3 +3271,329 @@ subagentes de escritura, sin red. La única escritura de esta corrida es este ap
 red); mi verificación de identidad se limita a la forma del `channel_id` y a que exista más de un enlace
 por candidato, no a que cada enlace resuelva hoy al canal correcto. No declaro selección estratégica de
 Camilo.
+
+## [2026-09-01 23:50] AUD-021 alto — docs/fase-0/03-ledger-evidencia-puntajes.md:51
+
+**Objeto auditado.** `fase-0/seleccion-referentes` (Task 7), ronda 2 tras `AUD-020`: `docs/fase-0/00-metodologia.md`,
+`01-longlist-referentes.md`, `02-matriz-seleccion.md`, `03-ledger-evidencia-puntajes.md` (nuevo desde
+`AUD-020`) y `evidencias/manifest.json`. Sesión: `CLAUDE_CODE_SESSION_ID=d9393f06-2cd5-45bd-9ebf-ca72b03c45b5`.
+
+**Alcance.** Verificación dirigida pedida para esta corrida: aritmética de las 12 filas, cobertura 6 ES + 6
+EN y propuesta 3+3, integridad de `sha256` del manifiesto, segunda fuente significativa distinta del propio
+canal para `es-cdeciencia`, `es-la-hiperactina`, `en-ai-explained` y `en-coldfusion`, aplicación de la regla
+comercial `D=3` a Eloísa Wolf/The Futur, y consistencia de `EN_AUDITORIA` / `human_selection_gate:
+PENDIENTE_CAMILO` entre los cuatro documentos. Incluye verificación web en vivo de los enlaces citados como
+evidencia crítica.
+
+**Comprobaciones que reproduje y sostienen el contenido (no son hallazgo).**
+1. **Aritmética.** Recalculé `3I+3R+2A+2O+2F+2C+2M+2E+K+D` para las 12 filas de `02-matriz-seleccion.md:18-29`
+   contra sus propias cadenas de sustitución: `es-eloisa-wolf`=82, `es-dotcsv`=78, `es-midudev`=83,
+   `es-cdeciencia`=70, `es-la-hiperactina`=72, `es-quantumfracture`=77, `en-ai-explained`=70,
+   `en-matt-wolfe`=78, `en-statquest`=80, `en-kurzgesagt`=89, `en-coldfusion`=72, `en-the-futur`=84. Los
+   doce totales y sustituciones coinciden byte a byte. Estos valores difieren de los que yo mismo recalculé
+   en `AUD-020` (p. ej. `es-eloisa-wolf` pasó de 90 a 82) porque la matriz fue recalibrada entre rondas,
+   consistente con la nota de `02-matriz-seleccion.md:33-35` sobre bajar a 3 las capacidades sin fuente
+   específica suficiente.
+2. **Cobertura de evidencia 4/5.** La matriz tiene 120 celdas (12 filas × 10 criterios); conté 78 con
+   puntaje ≥4 y verifiqué, celda por celda, que las 78 tienen su fila correspondiente en
+   `03-ledger-evidencia-puntajes.md` (que tiene exactamente 78 filas de datos, líneas 12–89) y que ninguna
+   fila del ledger corresponde a una celda ≤3.
+3. **6 ES + 6 EN y 3+3.** `01-longlist-referentes.md:13-24` mantiene 6 filas `Español` y 6 `Inglés`;
+   `02-matriz-seleccion.md:45-52` y `evidencias/manifest.json:35` (`proposed_selection`) proponen
+   exactamente `es-eloisa-wolf, es-dotcsv, es-midudev, en-kurzgesagt, en-the-futur, en-statquest` — 3 ES +
+   3 EN, sin filas repetidas ni un cuarto idioma.
+4. **Regla comercial `D=3`.** `00-metodologia.md:84-87` y `02-matriz-seleccion.md:36-38` declaran
+   explícitamente que `es-eloisa-wolf` y `en-the-futur` quedan en `D=3` por la regla de
+   adaptar/delimitar/descartar; `02-matriz-seleccion.md:18` y `:29` confirman `D=3` en ambas filas. Se
+   reproduce sin desviación.
+5. **Integridad `sha256`.** Recalculé `sha256` de los cuatro artefactos con `hashlib` (Python) y coincide
+   byte a byte, longitud 64, con `evidencias/manifest.json:15-18` en los cuatro casos.
+6. **`en-coldfusion` sí tiene segunda fuente independiente.** `03-ledger-evidencia-puntajes.md:77,79` usa
+   la ficha de Prime Video («Ficha de distribuidor») para `A=4` y `F=4`, distinta del perfil propio de
+   Patreon usado en las demás filas de este candidato. Confirmé por `WebFetch` que la ficha carga y
+   atribuye la serie a Dagogo Altraide como presentador («hosted by Dagogo Altraide»).
+7. **`es-cdeciencia` y `es-la-hiperactina` sí tienen segunda fuente independiente.** El ledger usa la
+   entrevista de 3Cat (medio público catalán) y Science Talks PUCP (universidad) para CdeCiencia
+   (`03-ledger-evidencia-puntajes.md:33-38`), y Telecinco e Innovadoras TIC (institucional) para La
+   Hiperactina (`03-ledger-evidencia-puntajes.md:39-43`). Confirmé por `WebFetch` que la entrevista de
+   3Cat carga bajo el dominio `3cat.cat`, con pie de página propio de ese medio, y menciona explícitamente
+   a «Martí Montferrer, un youtuber que utilitza el canal CdeCiencia».
+
+---
+
+**Hallazgo 1 — severidad alto — `en-ai-explained` no tiene ninguna fuente independiente del propio
+creador, pese a puntuar `R=5` (el criterio de mayor peso, 15 %) y `A=4`, y el ledger admite la falta de
+independencia sin bajar la nota.**
+
+*Afirmación cuestionada.* `03-ledger-evidencia-puntajes.md:51-53` puntúa `en-ai-explained` con `R=5`, `A=4`
+y `O=4` citando como única evidencia `lmcouncil.ai/benchmarks` y el perfil de Patreon del propio canal;
+`01-longlist-referentes.md:19` no ofrece ninguna otra fuente para este candidato.
+
+*Pasos de reproducción.*
+1. Leer `01-longlist-referentes.md:19`: las dos «Fuentes públicas directas» de `en-ai-explained` son
+   `lmcouncil.ai/benchmarks` y `patreon.com/AIExplained`.
+2. Leer `03-ledger-evidencia-puntajes.md:51`: tipo de evidencia «Producto oficial del creador» para `R=5`.
+3. Leer `03-ledger-evidencia-puntajes.md:52`: tipo «Perfil oficial» para `A=4`, con observación propia del
+   ledger: «evidencia autoría, no autoridad institucional independiente».
+4. `WebFetch` a `https://lmcouncil.ai/benchmarks`: la página se identifica como «curated by AI Explained,
+   author of SimpleBench»; confirma que es una propiedad curada por el mismo creador, no un agregador
+   independiente.
+5. `WebFetch` a `https://www.patreon.com/AIExplained/about?redirect=true`: el propio perfil declara que su
+   fundador es «Solo Founder of LM Council», cerrando el círculo: las dos fuentes citadas para `R`, `A` y
+   `O` pertenecen a la misma persona.
+
+*Resultado observado.* Ninguna de las evidencias 4/5 de `en-ai-explained` proviene de una fuente distinta
+del propio creador; el ledger reconoce esto explícitamente en la fila de `A` («no autoridad institucional
+independiente») y aun así asigna `4/5`, y `5/5` (el máximo, en el criterio de mayor peso) a «Relevancia»
+sin ninguna fuente ajena al canal. Esto contradice el estándar que el propio ledger declara en su cabecera
+(`03-ledger-evidencia-puntajes.md:8`): «Las fuentes de la propia persona o canal se etiquetan como tales y
+no se interpretan como validación independiente de resultados» — la etiqueta existe en el texto de la
+fila, pero la puntuación no refleja esa falta de validación independiente.
+
+*Por qué no lo descarto como cosmético.* Es el único de los cuatro candidatos señalados para esta
+verificación (`es-cdeciencia`, `es-la-hiperactina`, `en-ai-explained`, `en-coldfusion`) que no tiene ninguna
+fuente ajena al propio creador; los otros tres sí la usan en al menos un criterio 4/5. El patrón persiste
+en la matriz recalibrada de ronda 2, no es un artefacto de la ronda 1 ya cerrada en `AUD-020`.
+
+*Evidencia.* `01-longlist-referentes.md:19`; `03-ledger-evidencia-puntajes.md:51-53` y `:8`;
+`lmcouncil.ai/benchmarks` (vía `WebFetch`); `patreon.com/AIExplained/about` (vía `WebFetch`).
+
+---
+
+**Hallazgo 2 — severidad alto — `es-eloisa-wolf`, candidata propuesta en la selección 3+3, tiene el 67 %
+de su puntaje (`R+A+F+M+E` = 55 de 82 puntos) sustentado exclusivamente en fuentes autopublicadas por ella
+misma, sin ninguna fuente independiente en toda su fila del ledger.**
+
+*Afirmación cuestionada.* Las cinco filas de evidencia 4/5 de `es-eloisa-wolf` en
+`03-ledger-evidencia-puntajes.md:12-16` (`R=5`, `A=5`, `F=5`, `M=5`, `E=5`) citan como única fuente su
+propio Substack (×3), su propio Carrd y su propia publicación de LinkedIn.
+
+*Pasos de reproducción.*
+1. Leer `03-ledger-evidencia-puntajes.md:12-16`: los cinco «Tipo de evidencia» son «Publicación oficial de
+   la creadora» (×3), «Perfil oficial» y «Publicación profesional de la creadora» — los cinco
+   autopublicados por la propia candidata.
+2. Leer `01-longlist-referentes.md:13`: las dos «Fuentes públicas directas» listadas para este candidato
+   (`eloisawolf.substack.com`, `eloisawolf.carrd.co`) son también ambas propiedades de la propia Eloísa
+   Wolf; no hay una tercera fuente independiente en ningún documento de esta ronda para este candidato.
+3. `WebFetch` a `https://eloisawolf.substack.com/p/estrategia-youtube-monetizacion-alex-hormozi` (base de
+   `R=5` y `E=5`): confirma que es su propia newsletter en Substack, «no es un medio independiente».
+4. `WebFetch` a `https://eloisawolf.carrd.co/` (base de `A=5`): confirma texto en primera persona,
+   autodescrito, sin verificación externa de la trayectoria en Google/YouTube que reclama.
+5. `WebFetch` al post de LinkedIn citado en `03-ledger-evidencia-puntajes.md:15` (base de `M=5`): confirma
+   que es una publicación promocional propia que ofrece una auditoría gratuita de canal como imán de
+   leads («puede ahorrar años y dinero»), no evidencia de terceros sobre integración de marca.
+
+*Resultado observado.* A diferencia de `en-coldfusion`, `es-cdeciencia` y `es-la-hiperactina` (que sí usan
+una fuente ajena al canal en al menos un criterio 4/5, ver comprobaciones 6 y 7 arriba), la fila completa
+de `es-eloisa-wolf` no tiene ninguna. Es la candidata con más puntos (55 de 82, 67 %) dependientes en su
+totalidad de autopublicación, y es una de las tres propuestas en `es` para el gate de Camilo
+(`02-matriz-seleccion.md:74-75`). El mismo estándar de no interpretar autopublicación como validación
+independiente (`03-ledger-evidencia-puntajes.md:8`), que motivó bajar otras celdas a 3 en la recalibración
+de ronda 1 (`02-matriz-seleccion.md:33-35`), no se aplicó de forma visible a esta fila, pese a que es más
+extrema que la de `en-ai-explained` señalada en el Hallazgo 1.
+
+*Por qué no lo descarto como cosmético.* Esta fila alimenta directamente la decisión que se le pide a
+Camilo: si aprueba el paquete `es-eloisa-wolf, es-dotcsv, es-midudev, en-kurzgesagt, en-the-futur,
+en-statquest` tal como está redactado, aprobaría implícitamente que dos tercios del puntaje de una de las
+tres candidatas en español provienen sin excepción de material que la propia candidata escribió sobre sí
+misma, sin que el documento se lo señale en ningún punto de `00-metodologia.md`, `02-matriz-seleccion.md`
+ni `03-ledger-evidencia-puntajes.md`.
+
+*Evidencia.* `03-ledger-evidencia-puntajes.md:12-16` y `:8`; `01-longlist-referentes.md:13`;
+`02-matriz-seleccion.md:18,74-75`; `eloisawolf.substack.com/p/estrategia-youtube-monetizacion-alex-hormozi`,
+`eloisawolf.carrd.co`, y el post de LinkedIn citado en `03-ledger-evidencia-puntajes.md:15` (vía
+`WebFetch`).
+
+---
+
+**Hallazgo 3 — severidad medio — `03-ledger-evidencia-puntajes.md` no declara ningún estado de auditoría
+ni `human_selection_gate`, y `01-longlist-referentes.md` usa una etiqueta de estado distinta
+(`IDENTIDADES_CONFIRMADAS`) que nunca dice `EN_AUDITORIA`, pese a que el manifiesto atribuye
+`EN_AUDITORIA` a los cuatro artefactos por igual.**
+
+*Afirmación cuestionada.* `evidencias/manifest.json:14-19` fija `"status": "EN_AUDITORIA"` para las cuatro
+rutas de `artifacts`, incluidas `01-longlist-referentes.md` y `03-ledger-evidencia-puntajes.md`.
+
+*Pasos de reproducción.*
+1. `grep -n "Estado\|PENDIENTE_CAMILO\|EN_AUDITORIA\|APROBADO" docs/fase-0/03-ledger-evidencia-puntajes.md`
+   no devuelve ninguna coincidencia: el archivo no declara estado de auditoría ni gate en ningún punto de
+   su propio texto.
+2. Leer `01-longlist-referentes.md:4`: «**Estado:** `IDENTIDADES_CONFIRMADAS` · selección estratégica
+   `PENDIENTE_CAMILO`» — la cadena `EN_AUDITORIA` no aparece en todo el documento.
+3. Comparar con `00-metodologia.md:5-6` y `02-matriz-seleccion.md:5-6`, que sí declaran «Estado de
+   auditoría: `EN_AUDITORIA`» como campo explícito, separado del gate de Camilo.
+
+*Resultado observado.* Un lector que abra sólo `03-ledger-evidencia-puntajes.md` o sólo
+`01-longlist-referentes.md` no puede saber, a partir del propio texto del documento, que el objeto sigue
+`EN_AUDITORIA` con gate `PENDIENTE_CAMILO`; tiene que cruzar con `evidencias/manifest.json` o con los otros
+dos documentos del lote para reconstruirlo. No es la misma contradicción que cerró `AUD-020` (ningún campo
+dice aquí `APROBADO`), pero es el mismo tipo de inconsistencia de rótulos de estado entre los artefactos de
+un mismo lote que `AUD-020` ya identificó como relevante para un guard automatizado o un lector apresurado.
+
+*Evidencia.* `docs/fase-0/03-ledger-evidencia-puntajes.md` (ausencia de campo, verificada por `grep`);
+`docs/fase-0/01-longlist-referentes.md:4`; `docs/fase-0/00-metodologia.md:5-6`;
+`docs/fase-0/02-matriz-seleccion.md:5-6`; `docs/fase-0/evidencias/manifest.json:14-19`.
+
+---
+
+**Gate de aprobación (`.claude/commands/auditar.md:18`).** Este bloque registra dos hallazgos de severidad
+`alto` (Hallazgo 1 y Hallazgo 2) sin resolución registrada como `APLICADO`, `DESCARTADO` o `AGENDADO` en
+`docs/auditoria/pendientes.md`. Por regla del gate, **no marco ni recomiendo `APROBADO`** para
+`fase-0/seleccion-referentes` mientras estos dos hallazgos sigan abiertos.
+
+**Veredicto.** `EN_AUDITORIA`, no `APROBADO`. Los estados declarados en `00-metodologia.md`,
+`02-matriz-seleccion.md` y `evidencias/manifest.json` (`EN_AUDITORIA` / `human_selection_gate:
+PENDIENTE_CAMILO`) son correctos y coherentes entre sí; la aritmética de las 12 filas, la cobertura 6 ES +
+6 EN, la propuesta 3+3, la integridad de `sha256` y la regla comercial `D=3` de Eloísa Wolf/The Futur se
+reprodujeron sin desviación. Los dos hallazgos `alto` son de calidad de evidencia (independencia de
+fuente), no de identidad ni de aritmética, y no alteran ningún `channel_id` ni el conteo 3+3. **No declaro
+aprobación humana de Camilo**; el gate `PENDIENTE_CAMILO` de `02-matriz-seleccion.md:70-79` sigue siendo el
+único que autoriza Task 8. Recomiendo que, antes de que Camilo decida, se resuelvan o se registren como
+`AGENDADO` los Hallazgos 1 y 2, y se homologuen los rótulos de estado señalados en el Hallazgo 3.
+
+**Método y límites.** Corrida real de Claude Code con `Read`, `Bash` de solo lectura (incluye Python para
+`hashlib.sha256` y para recomputar las 12 sumas ponderadas) y `WebFetch` de solo lectura contra ocho URLs
+citadas como evidencia (`lmcouncil.ai/benchmarks`, Patreon de AI Explained, Carrd y Substack de Eloísa
+Wolf, el post de LinkedIn de Eloísa Wolf, la ficha de Prime Video de ColdFusion, la entrevista de 3Cat de
+CdeCiencia y `kurzgesagt.org/what-we-do`); las ocho cargaron y su contenido coincide con lo que el ledger
+les atribuye — no encontré enlaces rotos ni «no sustentables» entre los verificados. No verifiqué las URLs
+restantes del manifiesto (StatQuest, QuantumFracture, Telecinco, Innovadoras TIC, canal de Kurzgesagt,
+GitHub de midudev, entre otras) por límite de alcance de esta corrida; su forma (`channel_id` UC-24, ≥2 URL
+por candidato) ya fue verificada programáticamente en `AUD-020` y no cambió en esta ronda. Sin subagentes
+de escritura. La única escritura de esta corrida es este append estricto al final de
+`docs/auditoria/CLAUDE-OUTBOX.md`: no toqué `docs/fase-0/`, `docs/auditoria/pendientes.md` ni
+`_objetos-cerrados.md`. No declaro selección estratégica de Camilo.
+
+---
+
+## [2026-09-01 23:58] AUD-022 bajo — docs/fase-0/03-ledger-evidencia-puntajes.md:52
+
+**Objeto auditado.** `fase-0/seleccion-referentes` (Task 7), reauditoría dirigida a verificar la
+resolución documentada en `docs/auditoria/pendientes.md:39-41` (`AUD-021/H1`, `AUD-021/H2`, `AUD-021/H3`,
+las tres `APLICADO`, 2026-09-01) contra el estado actual de `00-metodologia.md`, `01-longlist-referentes.md`,
+`02-matriz-seleccion.md`, `03-ledger-evidencia-puntajes.md` y `evidencias/manifest.json`. Sesión:
+`CLAUDE_CODE_SESSION_ID=b9a6e361-2431-442f-8b40-8001e3605469`.
+
+**Comprobaciones que reproduje y sostienen el contenido (no son hallazgo).**
+
+1. **AUD-021/H1 resuelto — `en-ai-explained` ya tiene fuente ajena al propio creador para `R` y `A`.**
+   `03-ledger-evidencia-puntajes.md:52-53` cita `AI Futures Forum` (no `lmcouncil.ai` ni Patreon del propio
+   canal) para `R=5` y `A=4`; `01-longlist-referentes.md:20` añadió ese enlace a las fuentes públicas. Por
+   `WebFetch` a `https://aiforum.org.uk/links-and-tools/` confirmé que el pie de página atribuye el sitio a
+   `Treat Digital Limited`, una entidad distinta de AI Explained, y que el propio autor se describe en
+   primera persona como comentarista independiente («I concede I've just added one more to that list»); no
+   hay indicio de que sea propiedad del canal. `O=4` se mantiene en `lmcouncil.ai` (producto propio) pero el
+   ledger lo etiqueta explícitamente como «Producto oficial del creador», consistente con el estándar
+   declarado en `03-ledger-evidencia-puntajes.md:8`.
+2. **AUD-021/H2 resuelto — `es-eloisa-wolf` ya tiene fuente ajena a ella misma para `R/A/F/M`, y `E` bajó a
+   3.** `03-ledger-evidencia-puntajes.md:14-17` reemplazó las cuatro filas autopublicadas (Substack, Carrd,
+   LinkedIn) por la entrevista `10AMPRO` (`podscan.fm`); `02-matriz-seleccion.md:18` registra
+   `R=4, A=4, F=4, M=4, E=3` y total `69` (antes `82`). Por `WebSearch` confirmé que `10AMPRO` es un podcast
+   de tecnología/negocios fundado por Lucas Jaramillo, Hernán Jaramillo, Darío Palacio y Ricardo Uribe
+   (lanzado 2022-09-22), sin relación de propiedad con Eloísa Wolf, quien aparece como invitada externa; el
+   acceso directo a `podscan.fm` devolvió `403 Forbidden` a `WebFetch`, por lo que verifiqué la
+   independencia del podcast mediante la fuente secundaria de búsqueda, no leyendo la página citada en el
+   ledger. `02-matriz-seleccion.md:58-61` (`No seleccionados`) y `evidencias/manifest.json:35`
+   (`proposed_selection`) ya no incluyen `es-eloisa-wolf`; el tercer cupo ES pasó explícitamente a
+   `es-quantumfracture` con razón documentada.
+3. **AUD-021/H3 resuelto — los cuatro artefactos declaran `EN_AUDITORIA` y `PENDIENTE_CAMILO` de forma
+   explícita.** `grep -n "EN_AUDITORIA\|PENDIENTE_CAMILO"` sobre los cuatro `.md` y el manifiesto devuelve
+   coincidencias en las cinco fuentes: `00-metodologia.md:5-6`, `01-longlist-referentes.md:4-5` (ahora
+   incluye la línea `**Estado de auditoría:** \`EN_AUDITORIA\`` que faltaba en la ronda de `AUD-021`),
+   `02-matriz-seleccion.md:5-6,72`, `03-ledger-evidencia-puntajes.md:4-5` (antes sin ningún campo de estado,
+   confirmado por `grep` en la ronda anterior) y `evidencias/manifest.json:5-6,15-18,34`.
+4. **Hashes/manifiesto.** Recalculé `sha256` de los cuatro artefactos con `hashlib` (Python) sobre el
+   contenido actual en disco: los cuatro coinciden byte a byte, 64 caracteres hex, con
+   `evidencias/manifest.json:15-18`.
+5. **Matriz/aritmética, 12 filas.** Recalculé `3I+3R+2A+2O+2F+2C+2M+2E+K+D` para cada fila de
+   `02-matriz-seleccion.md:18-29` contra su propia cadena de sustitución (script Python, no de memoria): las
+   12 coinciden con el total declarado, incluida `es-eloisa-wolf`=69 (`9+12+8+6+8+6+8+6+3+3`). La suma de
+   coeficientes de peso es 20, consistente con el máximo de 100 de `00-metodologia.md:69`.
+6. **Cobertura exacta de evidencia 4/5.** Conté, celda por celda sobre las 12 filas de la matriz, 77 celdas
+   con puntaje ≥4 (no 78: la recalibración de `AUD-021` bajó una celda adicional bajo el umbral respecto a
+   la ronda anterior). `03-ledger-evidencia-puntajes.md` tiene exactamente 77 filas de datos (líneas 14–90);
+   emparejé cada una por `reference_id` + criterio contra la matriz y no encontré ninguna celda ≥4 sin fila
+   de evidencia ni ninguna fila de evidencia para una celda ≤3, incluida la ausencia correcta de fila para
+   `es-eloisa-wolf/E=3` tras la recalibración.
+7. **6+6 / 3+3.** `01-longlist-referentes.md:14-25` mantiene 6 filas `Español` y 6 `Inglés` sin duplicados.
+   `02-matriz-seleccion.md:47-54` (tabla de propuesta), `:76-78` (bloque de aprobación) y
+   `evidencias/manifest.json:35` proponen los mismos seis `reference_id` —
+   `es-dotcsv, es-midudev, es-quantumfracture, en-kurzgesagt, en-the-futur, en-statquest` — 3 ES + 3 EN, sin
+   `es-eloisa-wolf`, en las tres superficies.
+8. **Regla `D=3`.** `00-metodologia.md:84-87` declara la regla adaptar/delimitar/descartar y nombra a
+   Eloísa Wolf y The Futur como los dos casos `D=3`; `02-matriz-seleccion.md:18` y `:29` confirman `D=3` en
+   ambas filas tras la recalibración, sin fila de evidencia asociada (correcto, `D<4`).
+
+---
+
+**Hallazgo 1 — severidad bajo — el ledger etiqueta `AI Futures Forum` como «Directorio editorial
+independiente», pero la fuente verificada es un comentario personal en primera persona de un autor no
+identificado, no un directorio institucional, y sostiene el máximo puntaje (`R=5`) del criterio de mayor
+peso (15 %) para un candidato que de todos modos queda fuera de la propuesta final.**
+
+*Afirmación cuestionada.* `03-ledger-evidencia-puntajes.md:52` describe el tipo de evidencia de `R=5` en
+`en-ai-explained` como «Directorio editorial independiente».
+
+*Pasos de reproducción.*
+1. `WebFetch` a `https://aiforum.org.uk/links-and-tools/` con el prompt: «¿Quién dirige u organiza este
+   sitio? ¿Es un directorio editorial de terceros o parece ser una propiedad del propio canal?».
+2. Resultado: el pie de página atribuye copyright a `Treat Digital Limited`; el cuerpo del texto está
+   escrito en primera persona («I concede I've just added one more to that list…») describiéndose como un
+   comentarista más entre «cientos, si no miles»; no hay identificación de una organización editorial, junta
+   curatorial ni proceso de selección formal.
+
+*Resultado observado.* La fuente sí es ajena a AI Explained (resuelve la falta de independencia señalada en
+`AUD-021`), pero «directorio editorial independiente» sugiere una instancia institucional o curatorial que
+el propio texto de la página no reclama para sí misma: es una lista/blog personal de un autor no
+identificado. El ledger usa esa misma fuente para sostener `R=5`, el puntaje máximo («capacidad excepcional
+… evidencia pública específica» según `00-metodologia.md:42`) en el criterio de mayor peso (`R`, 15 %,
+`00-metodologia.md:53`).
+
+*Por qué lo registro pese a la baja severidad.* No cambia la propuesta 3+3: `en-ai-explained` sigue fuera de
+la selección (`02-matriz-seleccion.md:66-68`), así que no altera lo que se le pide decidir a Camilo. Lo
+registro porque es un patrón de sobre-caracterización de fuente (llamar «directorio» a un blog personal) que,
+si se repite en criterios que sí alimentan una propuesta activa, sería severidad `medio` o `alto`; aquí queda
+en `bajo` por el impacto real y porque la independencia de fondo (persona/entidad distinta) sí se sostiene.
+
+*Evidencia.* `03-ledger-evidencia-puntajes.md:52`; `https://aiforum.org.uk/links-and-tools/` (vía
+`WebFetch`); `00-metodologia.md:42,53`; `02-matriz-seleccion.md:66-68`.
+
+---
+
+**Limitación de verificación declarada — no pude cargar `podscan.fm` directamente.** La URL citada como
+evidencia primaria de `AUD-021/H2` (`https://podscan.fm/podcasts/10ampro/episodes/e222-...`) devolvió
+`403 Forbidden` a `WebFetch`. Sustituí con `WebSearch` para confirmar la identidad y titularidad de
+`10AMPRO` (ver comprobación 2), lo que corrobora que es un podcast de terceros con anfitriones distintos a
+Eloísa Wolf, pero no verifiqué el contenido exacto del episodio ni cité su texto. No lo elevo a hallazgo
+porque la corroboración por búsqueda es consistente con lo que el ledger describe, pero lo declaro como
+límite de esta corrida.
+
+**Gate de aprobación (`.claude/commands/auditar.md:18`).** Esta corrida no encuentra ningún hallazgo
+`crítico` ni `alto` sin resolver. Los tres hallazgos `alto` que dejó abiertos `AUD-021`
+(`AUD-021/H1`, `AUD-021/H2`) y el `medio` (`AUD-021/H3`) están registrados como `APLICADO` en
+`docs/auditoria/pendientes.md:39-41` y mi propia reproducción de esta ronda sostiene esa resolución con
+evidencia externa verificada en vivo, no sólo con la lectura de los documentos. El único hallazgo nuevo de
+esta ronda (Hallazgo 1) es `bajo`. Por tanto el gate de severidad no bloquea `APROBADO` para el estado del
+objeto de auditoría.
+
+**Veredicto.** No encuentro hallazgos `crítico` ni `alto` pendientes en esta ronda. La resolución de
+`AUD-021/H1`, `AUD-021/H2` y `AUD-021/H3` documentada en `pendientes.md` se reproduce y se sostiene con
+evidencia externa verificada de forma independiente (`WebFetch` a `aiforum.org.uk`, `WebSearch` sobre
+`10AMPRO`). Los `sha256` del manifiesto, la aritmética de las 12 filas, la cobertura exacta de evidencia 4/5
+(77/77), la cobertura 6 ES + 6 EN con propuesta 3+3 (`es-dotcsv, es-midudev, es-quantumfracture,
+en-kurzgesagt, en-the-futur, en-statquest`, sin `es-eloisa-wolf`) y la regla `D=3` para Eloísa Wolf/The Futur
+se verifican sin desviación. Registro un hallazgo `bajo` (Hallazgo 1) sobre la precisión de una etiqueta de
+tipo de evidencia, que no cambia la propuesta ni requiere bloquear el estado. **No declaro que Camilo haya
+aprobado la selección**: el `human_selection_gate: PENDIENTE_CAMILO` de `02-matriz-seleccion.md:70-79` y
+`evidencias/manifest.json:6` sigue siendo el único mecanismo que autoriza Task 8, y esta auditoría no lo
+sustituye ni lo declara satisfecho.
+
+**Método y límites.** Corrida real de Claude Code (Sonnet 5) con `Read`, `Bash` de solo lectura (incluye
+Python para `hashlib.sha256` y para recomputar las 12 sumas ponderadas y el conteo de cobertura 4/5),
+`WebFetch` (una URL cargó: `aiforum.org.uk/links-and-tools/`; una devolvió `403`: `podscan.fm`) y `WebSearch`
+como respaldo para la URL bloqueada. Sin subagentes, sin escritura fuera de este archivo. No re-verifiqué por
+web las fuentes ya confirmadas en `AUD-020`/`AUD-021` que no cambiaron esta ronda (StatQuest, QuantumFracture,
+Telecinco, Innovadoras TIC, Kurzgesagt, GitHub de midudev, 3Cat, Prime Video, Substack/Carrd/LinkedIn de
+Eloísa Wolf, Patreon de AI Explained). La única escritura de esta corrida es este append estricto al final de
+`docs/auditoria/CLAUDE-OUTBOX.md`: no toqué `docs/fase-0/`, `docs/auditoria/pendientes.md` ni
+`_objetos-cerrados.md`.
