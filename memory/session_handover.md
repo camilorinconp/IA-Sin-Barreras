@@ -5,7 +5,7 @@
 ### Completado esta sesión
 
 - La fundación quedó en `FUNDACION_LISTA_PARA_VALIDACION_HUMANA`: contrato, índices, memoria, exclusiones, runbooks, guard y pruebas están implementados.
-- Claude Code 2.1.252 dejó cinco constancias reales y restringidas mediante seis ejecuciones (la primera no pudo editar bajo `dontAsk`). Codex reprodujo AUD-001..AUD-011; todos quedaron `APLICADO` y la reauditoría final no abrió riesgo nuevo.
+- Auditoría Claude iterativa cerrada y última reauditoría en verde; el detalle de corridas vive en `docs/auditoria/CLAUDE-OUTBOX.md`. Codex reprodujo AUD-001..AUD-011 y todos quedaron `APLICADO`.
 - IgoTech quedó alineado mediante commits selectivos `b193e6a`, `75bf70e`, `dda761f` y `cee3507`, sin push.
 
 ### Intentado y no funcionó

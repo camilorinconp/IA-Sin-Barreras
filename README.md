@@ -10,7 +10,7 @@ Laboratorio público que demuestra cómo la inteligencia artificial puede resolv
 
 ## Estado actual
 
-**`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`** — contrato, memoria, auditoría independiente y gates técnicos están listos. Siguen bloqueados Desktop, Remote móvil, Cloud y la integración/publicación; por eso no se declara `FUNDACION_COMPLETA`. La secuencia es: validar Desktop/Remote, integrar y decidir publicación con `finishing-a-development-branch`, y sólo entonces iniciar **Fase 0** antes de cualquier rediseño web.
+**`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`** — contrato, memoria y gates técnicos listos; auditoría Claude iterativa cerrada y última reauditoría en verde (ver `docs/auditoria/CLAUDE-OUTBOX.md`). Siguen bloqueados Desktop, Remote móvil, Cloud y la integración/publicación; por eso no se declara `FUNDACION_COMPLETA`. La secuencia es: validar Desktop/Remote, integrar y decidir publicación con `finishing-a-development-branch`, y sólo entonces iniciar **Fase 0** antes de cualquier rediseño web.
 
 ## Documentos y operación
 
