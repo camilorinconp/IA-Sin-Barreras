@@ -25,3 +25,14 @@ dist-ssr
 
 # Git worktrees locales de ejecución aislada
 .worktrees/
+
+# Secretos y evidencia cruda no versionable
+.env
+.env.*
+!.env.example
+.codex/config.toml
+data/raw/
+data/audio/
+data/video/
+data/transcripts/
+docs/fase-0/evidencias/crudo/

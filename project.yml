@@ -1,0 +1,26 @@
+name: IA-Sin-Barreras
+path: /Users/user/proyectos/IA-Sin-Barreras
+agenda_key: "IA Sin Barreras — laboratorio público de IA aplicada"
+line: marca-impacto
+criticality: medium
+handover: memory/session_handover.md
+estado: memory/project_estado_real.md
+session_handover: memory/session_handover.md
+estado_real: memory/project_estado_real.md
+audit_outbox: docs/auditoria/CLAUDE-OUTBOX.md
+audit_ledger: docs/auditoria/pendientes.md
+critical_docs:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - DECISIONES-TECNICAS.md
+  - docs/estrategia/posicionamiento.md
+  - memory/MEMORY.md
+  - memory/session_handover.md
+  - memory/project_estado_real.md
+  - docs/auditoria/README.md
+  - docs/auditoria/pendientes.md
+  - docs/auditoria/CLAUDE-OUTBOX.md
+gates:
+  - bash scripts/check_foundation.sh
+  - npm run build
