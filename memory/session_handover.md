@@ -4,40 +4,40 @@
 
 ### Completado esta sesión
 
-- La fundación quedó **IMPLEMENTADA Y CERRADA TÉCNICAMENTE**: Tasks 1–6 ejecutadas, contrato, índices,
-  memoria, exclusiones, runbooks, guard y pruebas completos. Enrolamiento y migración son pasos
-  históricos y no se reejecutan.
-- La décima auditoría Claude abrió `AUD-013` bajo sobre la veracidad del `INFO` de DT-062; Codex lo
-  reprodujo y aplicó en IgoTech `af8f9e5` (RED 26/1; GREEN CausaE 26/26 y módulo 49/49). Todos los
-  hallazgos `AUD-001`…`AUD-013` están `APLICADO`; la evidencia de reauditoría posterior se registra sólo
-  mediante append en `docs/auditoria/CLAUDE-OUTBOX.md`, sin reescribir este estado congelado.
-- IgoTech quedó alineado mediante commits selectivos documentados en el outbox y el reporte, sin push.
+- La fundación fue integrada por fast-forward en `main` (`b863363`); se retiraron el worktree y la rama
+  `feature/fundacion-operativa` después de comprobar que no contenían cambios sin versionar.
+- Desde `/Users/user/proyectos/IA-Sin-Barreras` pasaron `tests/test_foundation.sh`,
+  `scripts/check_foundation.sh`, `npm run build` (1.736 módulos) y el Cierre Guard (`P0:0`, `P1:0`).
+- Se decidió **no hacer push todavía**. El checkout local está por delante de `origin/main` y el push a
+  `main` activaría el workflow de GitHub Pages. La Fase 0 queda habilitada para trabajo local.
+- Se adoptó la regla global de entornos aislados: Node con dependencias locales (`npm ci`) y cualquier
+  herramienta Python de Fase 0 dentro de `.venv`, sin instalaciones globales.
 
 ### Intentado y no funcionó
 
-- La primera corrida Claude no pudo editar el outbox bajo `dontAsk`; se repitió con `acceptEdits` conservando la misma lista restringida de herramientas. No se simuló la auditoría.
+- El primer build canónico falló con `vite: command not found`: la ruta principal no tenía
+  `node_modules`. Se confirmó que `package.json` y `package-lock.json` no cambiaron, se ejecutó `npm ci`
+  y el build posterior quedó verde. npm reportó 17 vulnerabilidades preexistentes; no se aplicaron
+  upgrades automáticos.
 
 ### Estado del sistema al cerrar
 
-- La web Vite/React se conserva sin rediseño. El responsable confirmó Desktop y Remote; esa
-  confirmación sólo habilita el gate de integración/publicación. Cloud sigue opcional `BLOQUEADO` e
-  integración/publicación sigue pendiente; no se declara `FUNDACION_COMPLETA`.
-- `youtube-analyzer` sigue en `/Users/user/youtube-analyzer`, rama `main`, con cambios preexistentes en `.gitignore` y archivos nuevos `.github/` y `AGENTS.md`.
+- `main` local apunta a `b863363`, el árbol está limpio y no hubo push. La web se conserva sin rediseño.
+- Desktop/Remote están `CONFIRMADO_POR_RESPONSABLE`; Cloud sigue opcional `BLOQUEADO` y no impide Fase 0.
+- `youtube-analyzer` conserva sus cambios preexistentes y no fue modificado en este cierre.
 
 ## SIGUIENTE ACCIÓN INMEDIATA
 
 ### Qué hacer
 
-- No iniciar Fase 0 todavía. Con Desktop/Remote confirmados por el responsable, decidir la integración y
-  publicación mediante `finishing-a-development-branch`, repitiendo los gates desde la ruta canónica.
+- Iniciar el plan `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md` por su Task 1: verificar
+  disponibilidad de herramientas y crear el catálogo de fuentes, sin descargar corpus masivos todavía.
 
 ### Qué estado vas a encontrar
 
-- La feature conserva la fundación técnica cerrada; la integración/publicación no se ha ejecutado y un
-  push a `main` puede publicar GitHub Pages. La confirmación humana no equivale a autorización de merge o
-  push. El motor hermano permanece intacto con sus cambios preexistentes hasta que Fase 0 quede habilitada.
+- Fundación completa local, plan de investigación aprobado, web congelada y publicación remota pendiente.
 
 ### Criterio de éxito
 
-- La feature se integra con gates verdes desde `/Users/user/proyectos/IA-Sin-Barreras` y la publicación
-  se decide explícitamente. Sólo después se habilita el plan de Fase 0; sin merge ni push implícitos.
+- Fase 0 inicia con fuentes y método trazables, sin rediseñar la web, sin publicar `main` y sin crear
+  infraestructura SaaS multi-tenant prematura.

@@ -10,7 +10,7 @@ Laboratorio público que demuestra cómo la inteligencia artificial puede resolv
 
 ## Estado actual
 
-**`FUNDACION_IMPLEMENTADA_CERRADA_TECNICAMENTE`** — Tasks 1–6 ejecutadas; contrato, memoria y gates técnicos listos; auditoría Claude iterativa cerrada (ver `docs/auditoria/CLAUDE-OUTBOX.md`). El responsable confirmó Desktop y Remote, lo cual sólo abre el gate externo de integración/publicación; Cloud sigue opcional `BLOQUEADO`. No se declara `FUNDACION_COMPLETA`: la secuencia vigente es integrar y decidir publicación con `finishing-a-development-branch`, y sólo entonces iniciar **Fase 0** antes de cualquier rediseño web.
+**`FUNDACION_COMPLETA_LOCAL`** — la fundación fue integrada por fast-forward en `main` (`b863363`) y verificada desde la ruta canónica: pruebas documentales, checker, build y cierre quedaron verdes. La decisión de publicación es **no hacer push todavía**; `main` local permanece por delante de `origin/main` y un push activaría GitHub Pages. Cloud sigue opcional `BLOQUEADO`. La **Fase 0 queda habilitada localmente**, antes de cualquier rediseño web.
 
 ## Documentos y operación
 

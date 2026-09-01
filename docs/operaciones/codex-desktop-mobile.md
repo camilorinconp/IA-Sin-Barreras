@@ -103,6 +103,13 @@ Desktop ni la Fase 0 local.
 | Desktop | `CONFIRMADO_POR_RESPONSABLE` | Confirmación explícita del responsable de que completó la comprobación manual; esta sesión no observó ni archivó una interfaz. | La precondición de Desktop queda satisfecha sólo para abrir el gate externo de integración/publicación. Ejecutar `finishing-a-development-branch`; no implica merge, push ni publicación. |
 | Remote móvil | `CONFIRMADO_POR_RESPONSABLE` | Confirmación explícita del responsable de que completó la comprobación manual; esta sesión no observó ni archivó Settings/Connections, QR o lectura móvil. | La precondición de Remote queda satisfecha sólo para abrir el gate externo de integración/publicación. Ejecutar `finishing-a-development-branch`; no implica merge, push ni publicación. |
 
+## Registro de integración local — 2026-09-01
+
+| Área | Estado | Evidencia | Decisión vigente |
+|---|---|---|---|
+| `main` local | `VERIFICADO` | Fast-forward `e2326ad..b863363`; rama de feature y worktree retirados; pruebas, checker, build y Cierre Guard verdes desde la ruta canónica. | Fundación integrada localmente. |
+| Publicación | `NO_PUBLICAR_AUN` | `origin/main` no avanzó antes del merge; el `main` local quedó por delante y el workflow versionado despliega GitHub Pages ante un push. | No hacer push hasta inspeccionar `origin/main..main` y aprobar expresamente el lote y su efecto de publicación. |
+
 ## Fuentes oficiales consultadas
 
 - [Codex local environments](https://learn.chatgpt.com/docs/environments/local-environment.md), consultada el 2026-08-31.

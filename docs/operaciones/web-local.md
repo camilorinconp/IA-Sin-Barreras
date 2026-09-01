@@ -7,9 +7,12 @@ autoriza cambios de componentes, estilos ni rediseño antes de cerrar la Fase 0.
 
 ## Requisitos
 
-- Node.js y npm instalados. La instrucción heredada recomienda instalar Node con
-  [nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- Node.js y npm instalados mediante un gestor de versión por proyecto. La instrucción heredada recomienda
+  [nvm](https://github.com/nvm-sh/nvm#installing-and-updating); no instalar dependencias de la aplicación
+  globalmente.
 - Trabajar en la raíz del repositorio que se va a operar.
+- `npm ci` crea `node_modules` local al checkout y aislado del Node global. Si el proyecto incorpora
+  scripts Python durante Fase 0, crear primero `.venv` en la raíz y usar exclusivamente sus binarios.
 
 ## Desarrollo y verificación local
 
