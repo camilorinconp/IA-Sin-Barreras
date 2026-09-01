@@ -3172,3 +3172,102 @@ GitHub Pages y aprobar el lote expresamente.
 *Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
 subagentes, sin Bash y sin red; el único archivo modificado durante esta auditoría fue
 `docs/auditoria/CLAUDE-OUTBOX.md`, y sólo por append al final.*
+
+## [2026-09-01 23:30] AUD-020 medio — docs/fase-0/00-metodologia.md:5
+
+**Objeto auditado.** `fase-0/seleccion-referentes` (Task 7): `docs/fase-0/00-metodologia.md`,
+`01-longlist-referentes.md`, `02-matriz-seleccion.md` y `evidencias/manifest.json`. Primera auditoría de
+este objeto; no existe entrada previa en este outbox sobre `docs/fase-0/`.
+
+**Comprobaciones que reproduje y sostienen el contenido (no son hallazgo).**
+1. **12 candidatos, 6 ES + 6 EN.** `01-longlist-referentes.md:13-24` y `evidencias/manifest.json`
+   listan exactamente 12 filas; conteo por `language` en el manifiesto da `es`=6, `en`=6.
+2. **`channel_id` UC de 24 caracteres y ≥2 URL por candidato.** Verifiqué programáticamente los 12
+   `channel_id` de `evidencias/manifest.json`: los doce empiezan por `UC` y tienen longitud 24. Los doce
+   `source_urls` tienen 3 entradas (≥2 exigido).
+3. **Los doce cálculos aritméticos.** Recalculé `3I+3R+2A+2O+2F+2C+2M+2E+K+D` fila por fila contra
+   `02-matriz-seleccion.md:18-29` con las puntuaciones I–D de cada fila: `es-eloisa-wolf`=90,
+   `es-dotcsv`=84, `es-midudev`=90, `es-cdeciencia`=79, `es-la-hiperactina`=77, `es-quantumfracture`=81,
+   `en-ai-explained`=72, `en-matt-wolfe`=80, `en-statquest`=82, `en-kurzgesagt`=91, `en-coldfusion`=79,
+   `en-the-futur`=88. Los doce totales y las doce cadenas de sustitución de la tabla coinciden byte a
+   byte con mi recálculo; ninguno se desvía.
+4. **Propuesta exactamente 3+3.** `evidencias/manifest.json:177-184` (`proposed_selection`) y
+   `02-matriz-seleccion.md:73-80` listan `es-eloisa-wolf`, `es-dotcsv`, `es-midudev` (3 ES) y
+   `en-kurzgesagt`, `en-the-futur`, `en-statquest` (3 EN); ninguna fila repetida, ningún cuarto idioma.
+5. **Eloísa Wolf no automática.** `01-longlist-referentes.md:33-34` declara explícitamente «Eloísa Wolf
+   permanece en la longlist por la instrucción inicial... no recibió selección automática», y su fila en
+   `02-matriz-seleccion.md:18` recibe puntuación criterio por criterio con nota de evidencia (`:38-40`)
+   igual que las otras once filas, no una inclusión sin rúbrica.
+6. **`APROBADO` vs `PENDIENTE_CAMILO` separados como conceptos.** Dentro de cada documento el estado de
+   auditoría y el gate de decisión estratégica de Camilo aparecen como campos distintos y ninguno de los
+   tres archivos ni el manifiesto usa `APROBADO` para el gate de Camilo: `00-metodologia.md:5-6`
+   («Estado de auditoría: `APROBADO`» / «Gate de decisión estratégica: `PENDIENTE_CAMILO`»),
+   `02-matriz-seleccion.md:5-6` («Estado de auditoría: `EN_AUDITORIA`» / «Decisión de selección:
+   `PENDIENTE_CAMILO`»), `evidencias/manifest.json:6` (`human_selection_gate: PENDIENTE_CAMILO`, campo
+   separado de `status`). El texto de cierre de la matriz (`:105-106`) refuerza la misma frontera: «La
+   auditoría puede aprobar la calidad de esta propuesta, pero no puede aprobar la selección estratégica
+   en su nombre».
+7. **El manifiesto declara que no hubo inventario masivo.** `evidencias/manifest.json:9-12`:
+   `mass_inventory_executed: false`, `sample_executed: false`, `raw_third_party_content_versioned: false`,
+   con nota «Las métricas y catálogos se capturarán sólo tras la aprobación explícita de Camilo».
+
+**Afirmación cuestionada.** `docs/fase-0/00-metodologia.md:5` declara «**Estado de auditoría:**
+`APROBADO`» para un objeto cuya primera auditoría es esta corrida.
+
+**Pasos de reproducción.**
+1. Leer `docs/fase-0/00-metodologia.md:5`: el campo «Estado de auditoría» está fijado en `APROBADO`.
+2. Leer `docs/fase-0/evidencias/manifest.json:5`: el campo `status` del objeto completo
+   `fase-0/seleccion-referentes` es `EN_AUDITORIA`.
+3. Leer `docs/fase-0/evidencias/manifest.json:14-19`: la entrada de `artifacts` para la ruta
+   `docs/fase-0/00-metodologia.md` —el mismo archivo del paso 1— también fija su propio `status` en
+   `EN_AUDITORIA`, no en `APROBADO`.
+4. Leer `docs/fase-0/02-matriz-seleccion.md:5`: el hermano de fecha, objeto y lote fija «Estado de
+   auditoría: `EN_AUDITORIA`», no `APROBADO`.
+5. Buscar en este outbox una entrada previa que audite `docs/fase-0/` y cierre `00-metodologia.md` en
+   `APROBADO`: no existe ninguna (`grep -n "fase-0" docs/auditoria/CLAUDE-OUTBOX.md` sólo devuelve esta
+   entrada); tampoco existe en `docs/auditoria/pendientes.md` ni en `_objetos-cerrados.md`
+   (`grep -n "fase-0\|seleccion-referentes"` no arroja ninguna fila).
+
+**Resultado observado.** `00-metodologia.md` se autodeclara ya `APROBADO` en auditoría antes de que
+exista una sola entrada de este outbox sobre el objeto, y esa autodeclaración contradice tanto al
+`status` del objeto en el manifiesto como al `status` que el propio manifiesto asigna a ese mismo
+archivo como artefacto, y contradice también el estado `EN_AUDITORIA` que declara el documento hermano
+`02-matriz-seleccion.md` del mismo lote y fecha. El protocolo (`docs/auditoria/README.md:9-11`) reserva
+mover un objeto a `APROBADO` al auditor tras verificar, no al autor al redactar: «Codex abre el objeto en
+`EN_AUDITORIA`... Claude verifica las afirmaciones, registra hallazgos... Camilo da la aprobación
+estratégica final». Ningún paso de ese flujo permite que el documento se autoproclame `APROBADO` en el
+mismo commit en que se abre a auditoría.
+
+**Por qué no lo descarto como cosmético.** El campo «Estado de auditoría» es la superficie que un lector
+o un guard automatizado leería para decidir si `00-metodologia.md` ya pasó revisión independiente. Con
+el valor actual, ese lector concluiría `APROBADO` leyendo sólo ese archivo, mientras el manifiesto —la
+fuente que este mismo objeto designa como registro de estado (`schema_version`, `status`,
+`human_selection_gate`, `artifacts[].status`)— y el documento hermano dicen `EN_AUDITORIA`. Es una
+inconsistencia de estado reproducible dentro del propio lote entregado a auditoría, no una discrepancia
+de opinión sobre la selección.
+
+**Evidencia.** `docs/fase-0/00-metodologia.md:5`; `docs/fase-0/evidencias/manifest.json:5` y `:14-19`;
+`docs/fase-0/02-matriz-seleccion.md:5`; `docs/auditoria/README.md:9-11`.
+
+**Lo demás sostiene la lectura.** Fuera de este campo de estado, no encontré hallazgo en identidad,
+aritmética, cobertura de idioma, formato 3+3, tratamiento no automático de Eloísa Wolf o la declaración
+de ausencia de inventario masivo: los siete puntos verificados arriba se reproducen tal como los
+documentos los afirman. No declaro selección estratégica de Camilo ni la sustituyo; el gate
+`PENDIENTE_CAMILO` de `02-matriz-seleccion.md:97-106` permanece intacto y es el único que autoriza
+Task 8.
+
+**Gate de aprobación (`.claude/commands/auditar.md:18`).** `AUD-020` es severidad `medio`, no `crítico`
+ni `alto`; no bloquea por sí solo un eventual `APROBADO` del objeto, pero su propia causa —el campo
+`APROBADO` indebido en `00-metodologia.md:5`— debe corregirse a `EN_AUDITORIA` (o al estado que
+corresponda una vez resuelto este hallazgo) antes de que el objeto complete el flujo
+`BORRADOR → EN_AUDITORIA → CORREGIDO | REFUTADO_CON_EVIDENCIA → APROBADO` de forma consistente en sus
+tres documentos y el manifiesto.
+
+**Método y límites.** Corrida real de Claude Code con `Read` y `Bash` de solo lectura (incluye un script
+Python de solo lectura para recalcular longitudes de `channel_id` y las doce sumas ponderadas); sin
+subagentes de escritura, sin red. La única escritura de esta corrida es este append estricto al final de
+`docs/auditoria/CLAUDE-OUTBOX.md`: no se tocó `docs/fase-0/`, `docs/auditoria/pendientes.md` ni
+`_objetos-cerrados.md`. No verifiqué el contenido real de las URL públicas citadas (no hice peticiones de
+red); mi verificación de identidad se limita a la forma del `channel_id` y a que exista más de un enlace
+por candidato, no a que cada enlace resuelva hoy al canal correcto. No declaro selección estratégica de
+Camilo.

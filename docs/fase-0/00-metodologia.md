@@ -1,0 +1,88 @@
+# Metodología de selección de referentes
+
+**Fecha de investigación:** 2026-09-01
+**Objeto:** `fase-0/seleccion-referentes`
+**Estado de auditoría:** `APROBADO`
+**Gate de decisión estratégica:** `PENDIENTE_CAMILO`
+
+## Propósito y límite de esta entrega
+
+Esta etapa selecciona canales para investigar en profundidad; no afirma todavía patrones de sus vídeos ni
+ejecuta inventarios, transcripciones o análisis de comentarios. El resultado usa páginas públicas actuales
+para confirmar identidad y una evaluación comparativa inicial. La adquisición masiva comienza únicamente
+cuando Camilo apruebe o ajuste los seis IDs propuestos.
+
+La selección sirve a la arquitectura `Camilo Rincón → IA Sin Barreras → IgoTech`: autoridad personal con
+criterio, un laboratorio público de soluciones verificables y, sólo después, ejecución empresarial. Por
+ello se penaliza que un canal sea principalmente una vitrina de herramientas, afiliación o promesas de
+dinero, aunque tenga gran alcance.
+
+## Universo, fecha y regla de identidad
+
+Se construyó una longlist equilibrada de seis canales principalmente en español y seis principalmente en
+inglés. Cada identidad queda anclada a un `channel_id` de YouTube, no a un nombre, una captura de
+suscriptores o un handle mutable. Para cada fila se conservaron dos URLs públicas: la canónica por ID y
+una segunda URL directa del canal o del sitio/perfil oficial. Las URL fueron consultadas el 2026-09-01 y
+se enumeran en [el manifiesto de evidencias](evidencias/manifest.json).
+
+Una identidad que no pudiera demostrar correspondencia inequívoca entre nombre, handle y `channel_id`
+habría quedado como `IDENTIDAD_NO_CONFIRMADA` y fuera de la matriz. En esta longlist no queda ninguna
+fila en ese estado. Las métricas vivas no son insumo de la selección: se capturarán con fecha al inventariar
+los seis canales aprobados.
+
+## Escala de puntuación
+
+| Puntaje | Interpretación |
+| ---: | --- |
+| 0 | Sin evidencia pública suficiente. |
+| 1 | Evidencia débil, aislada o contradictoria. |
+| 2 | Evidencia limitada; capacidad incipiente o poco transferible. |
+| 3 | Capacidad competente y verificable, con límites claros. |
+| 4 | Capacidad fuerte, repetida y claramente transferible. |
+| 5 | Capacidad excepcional: referencia de estudio prioritario y evidencia pública específica. |
+
+Las celdas de 4 o 5 en la matriz tienen una nota de evidencia y un identificador de fuente. Un puntaje no
+es una medición de fama ni una recomendación comercial.
+
+## Criterios y fórmula reproducible
+
+| Código | Criterio | Peso |
+| --- | --- | ---: |
+| I | Impacto verificable fuera de YouTube | 15 % |
+| R | Relevancia para barreras locales, ciudadanía u organizaciones | 15 % |
+| A | Autoridad construida | 10 % |
+| O | Calidad y originalidad | 10 % |
+| F | Uso profesional de formatos YouTube | 10 % |
+| C | Construcción de comunidad | 10 % |
+| M | Integración con marca personal | 10 % |
+| E | Conexión contenido–proyectos/empresa | 10 % |
+| K | Consistencia histórica | 5 % |
+| D | Educación antes que promoción/tendencia | 5 % |
+
+El total se calcula sobre 100, sin redondeo intermedio:
+
+```text
+total = 3I + 3R + 2A + 2O + 2F + 2C + 2M + 2E + K + D
+```
+
+Esto equivale a `Σ(puntaje_0_a_5 / 5 × peso_porcentual)`. La suma de los coeficientes es 20;
+por tanto el máximo posible es 100. Las sumas por fila y sus sustituciones aparecen en la matriz.
+
+## Cómo se toma la decisión
+
+1. Se puntúan las doce identidades confirmadas con las mismas reglas.
+2. Se eligen exactamente tres de cada idioma, buscando capacidades complementarias y no sólo el total más
+   alto: investigación/explicación, arquitectura de canal, educación práctica y conexión responsable con
+   organizaciones.
+3. Se hace explícito el mejor candidato no elegido de cada idioma y la razón de exclusión.
+4. Claude revisa identidad, fuentes, aritmética y sesgos de idioma/comercialización. Su auditoría puede
+   llevar el objeto a `APROBADO`, pero no reemplaza la decisión de Camilo.
+5. El gate se mantiene `PENDIENTE_CAMILO`; sin su texto expreso no se crea inventario ni muestra de los
+   seis canales.
+
+## Qué se investigará después de la aprobación
+
+Para cada `reference_id` aprobado, el motor hermano `youtube-analyzer` registrará el catálogo público con
+`captured_at`, generará una muestra reproducible de 25–35 piezas y conservará sólo resultados derivados
+versionables. No se versionarán vídeo, audio ni transcripciones completas de terceros. Esta metodología no
+autoriza todavía API key, descarga ni procesamiento masivo.

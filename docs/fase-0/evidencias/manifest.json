@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "object_id": "fase-0/seleccion-referentes",
+  "captured_at": "2026-09-01",
+  "status": "APROBADO",
+  "human_selection_gate": "PENDIENTE_CAMILO",
+  "scope": {
+    "phase": "Task 7: metodología, longlist y propuesta 3+3",
+    "mass_inventory_executed": false,
+    "sample_executed": false,
+    "raw_third_party_content_versioned": false,
+    "note": "Las URL identifican y sustentan la propuesta. Las métricas y catálogos se capturarán sólo tras la aprobación explícita de Camilo."
+  },
+  "artifacts": [
+    {
+      "path": "docs/fase-0/00-metodologia.md",
+      "sha256": "e11432a02eb8815f394abbe9369e7bbc4d710731ba329e4d25eac4df35e97674",
+      "status": "APROBADO"
+    },
+    {
+      "path": "docs/fase-0/01-longlist-referentes.md",
+      "sha256": "f1eca516f7ab2cdc7f2d85e062eaee389651bef88549c59165564cf548f65551",
+      "status": "APROBADO"
+    },
+    {
+      "path": "docs/fase-0/02-matriz-seleccion.md",
+      "sha256": "2e7fd1f20418a8fd74579278657702fa1c69f996efad68eb2ef6ddfab8437f02",
+      "status": "APROBADO"
+    }
+  ],
+  "candidates": [
+    {
+      "reference_id": "es-eloisa-wolf",
+      "language": "es",
+      "channel_name": "Eloísa Wolf",
+      "channel_id": "UCpvfWuv-RJ5YbpMl0dLz67Q",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UCpvfWuv-RJ5YbpMl0dLz67Q",
+        "https://www.youtube.com/@EloisaWolf",
+        "https://eloisawolf.substack.com/archive"
+      ]
+    },
+    {
+      "reference_id": "es-dotcsv",
+      "language": "es",
+      "channel_name": "Dot CSV",
+      "channel_id": "UCy5znSnfMsDwaLlROnZ7Qbg",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UCy5znSnfMsDwaLlROnZ7Qbg",
+        "https://www.youtube.com/@DotCSV",
+        "https://x.com/DotCSV"
+      ]
+    },
+    {
+      "reference_id": "es-midudev",
+      "language": "es",
+      "channel_name": "midudev",
+      "channel_id": "UC8LeXCWOalN8SxlrPcG-PaQ",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UC8LeXCWOalN8SxlrPcG-PaQ",
+        "https://www.youtube.com/@midudev",
+        "https://github.com/midudev"
+      ]
+    },
+    {
+      "reference_id": "es-cdeciencia",
+      "language": "es",
+      "channel_name": "CdeCiencia",
+      "channel_id": "UC52hytXteCKmuOzMViTK8_w",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UC52hytXteCKmuOzMViTK8_w",
+        "https://www.youtube.com/@CdeCiencia",
+        "https://www.youtube.com/@CdeCiencia/videos"
+      ]
+    },
+    {
+      "reference_id": "es-la-hiperactina",
+      "language": "es",
+      "channel_name": "La Hiperactina",
+      "channel_id": "UCV5G678sZwW5IcF3pCfRbHQ",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UCV5G678sZwW5IcF3pCfRbHQ",
+        "https://www.youtube.com/@LaHiperactina",
+        "https://www.youtube.com/@LaHiperactina/videos"
+      ]
+    },
+    {
+      "reference_id": "es-quantumfracture",
+      "language": "es",
+      "channel_name": "QuantumFracture",
+      "channel_id": "UCbdSYaPD-lr1kW27UJuk8Pw",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UCbdSYaPD-lr1kW27UJuk8Pw",
+        "https://www.youtube.com/@QuantumFracture",
+        "https://quantumfracture.es/"
+      ]
+    },
+    {
+      "reference_id": "en-ai-explained",
+      "language": "en",
+      "channel_name": "AI Explained",
+      "channel_id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UCNJ1Ymd5yFuUPtn21xtRbbw",
+        "https://www.youtube.com/@aiexplained-official",
+        "https://www.youtube.com/@aiexplained-official/videos"
+      ]
+    },
+    {
+      "reference_id": "en-matt-wolfe",
+      "language": "en",
+      "channel_name": "Matt Wolfe",
+      "channel_id": "UChpleBmo18P08aKCIgti38g",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UChpleBmo18P08aKCIgti38g",
+        "https://www.youtube.com/@mreflow",
+        "https://mattwolfe.com/"
+      ]
+    },
+    {
+      "reference_id": "en-statquest",
+      "language": "en",
+      "channel_name": "StatQuest with Josh Starmer",
+      "channel_id": "UCtYLUTtgS3k1Fg4y5tAhLbw",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UCtYLUTtgS3k1Fg4y5tAhLbw",
+        "https://www.youtube.com/@statquest/videos",
+        "https://statquest.org/about"
+      ]
+    },
+    {
+      "reference_id": "en-kurzgesagt",
+      "language": "en",
+      "channel_name": "Kurzgesagt – In a Nutshell",
+      "channel_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UCsXVk37bltHxD1rDPwtNM8Q",
+        "https://www.youtube.com/@kurzgesagt",
+        "https://kurzgesagt.org/what-we-do?visit=videos"
+      ]
+    },
+    {
+      "reference_id": "en-coldfusion",
+      "language": "en",
+      "channel_name": "ColdFusion",
+      "channel_id": "UC4QZ_LsYcvcq7qOsOhpAX4A",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UC4QZ_LsYcvcq7qOsOhpAX4A",
+        "https://www.youtube.com/@ColdFusion",
+        "https://www.youtube.com/@ColdFusion/videos"
+      ]
+    },
+    {
+      "reference_id": "en-the-futur",
+      "language": "en",
+      "channel_name": "The Futur",
+      "channel_id": "UC-b3c7kxa5vU-bnmaROgvog",
+      "status": "IDENTIDAD_CONFIRMADA",
+      "source_urls": [
+        "https://www.youtube.com/channel/UC-b3c7kxa5vU-bnmaROgvog",
+        "https://www.youtube.com/@thefuturishere",
+        "https://thefutur.com/watch/how-the-futur-got-1-million-youtube-subscribers"
+      ]
+    }
+  ],
+  "audit": {
+    "latest_audit_id": "AUD-020",
+    "status": "APROBADO",
+    "resolved_by": "Codex",
+    "resolved_at": "2026-09-01",
+    "human_selection_gate": "PENDIENTE_CAMILO"
+  },
+  "proposed_selection": [
+    "es-eloisa-wolf",
+    "es-dotcsv",
+    "es-midudev",
+    "en-kurzgesagt",
+    "en-the-futur",
+    "en-statquest"
+  ]
+}

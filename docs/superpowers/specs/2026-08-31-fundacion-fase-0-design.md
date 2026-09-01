@@ -1,7 +1,7 @@
 # IA Sin Barreras — Fundación operativa y Fase 0 de investigación
 
 **Fecha:** 2026-08-31
-**Estado:** FUNDACIÓN IMPLEMENTADA Y CERRADA TÉCNICAMENTE · Tasks 1–6 ejecutadas; integración/publicación y Fase 0 pendientes
+**Estado:** FUNDACIÓN IMPLEMENTADA Y CERRADA TÉCNICAMENTE · motor de Fase 0 (Tasks 1–6) completado; Fase 0 en ejecución documental (Task 7); selección 3+3 pendiente de Camilo; integración/publicación aún sujetas a gate explícito
 **Responsable:** Camilo Rincón
 **Alcance:** fundación del proyecto + investigación profesional de referentes
 
