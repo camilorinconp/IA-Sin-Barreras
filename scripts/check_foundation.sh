@@ -16,7 +16,16 @@ for path in "${required[@]}"; do
   [[ -f "$path" ]] || errors+=("missing required file: $path")
 done
 
-for ignored_path in .env .Codex/config.toml data/raw/example.json data/transcripts/example.txt; do
+for ignored_path in \
+  .env \
+  .env.production \
+  .Codex/config.toml \
+  .codex/config.toml \
+  data/raw/example.json \
+  data/audio/example.mp3 \
+  data/video/example.mp4 \
+  data/transcripts/example.txt \
+  docs/fase-0/evidencias/crudo/example.bin; do
   git check-ignore -q "$ignored_path" || errors+=("path must be ignored: $ignored_path")
 done
 

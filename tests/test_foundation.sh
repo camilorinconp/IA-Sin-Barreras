@@ -40,10 +40,17 @@ seed_fixture() {
     "$fixture/.Codex/commands/cierre.md"
   printf '%s\n' \
     '.env' \
+    '.env.*' \
+    '*.local' \
     '.Codex/config.toml' \
+    '.codex/config.toml' \
     'data/raw/' \
-    'data/transcripts/' > "$fixture/.gitignore"
+    'data/audio/' \
+    'data/video/' \
+    'data/transcripts/' \
+    'docs/fase-0/evidencias/crudo/' > "$fixture/.gitignore"
   git -C "$fixture" init -q
+  git -C "$fixture" config core.ignorecase false
   cp "$SOURCE_SCRIPT" "$fixture/scripts/check_foundation.sh"
 }
 
@@ -135,21 +142,31 @@ seed_fixture "$missing_agents_fixture"
 mv "$missing_agents_fixture/AGENTS.md" "$missing_agents_fixture/AGENTS.md.absent"
 expect_status 1 "$missing_agents_fixture"
 
-unignored_env_fixture="$TEMP_ROOT/unignored-env"
-seed_fixture "$unignored_env_fixture"
-printf '%s\n' \
-  '.Codex/config.toml' \
-  'data/raw/' \
-  'data/transcripts/' > "$unignored_env_fixture/.gitignore"
-expect_status 1 "$unignored_env_fixture"
+assert_unignored_sensitive_path_fails() {
+  local fixture_name="$1"
+  local ignored_rule="$2"
+  local probe_path="$3"
+  local fixture="$TEMP_ROOT/$fixture_name"
 
-unignored_codex_config_fixture="$TEMP_ROOT/unignored-codex-config"
-seed_fixture "$unignored_codex_config_fixture"
-printf '%s\n' \
-  '.env' \
-  'data/raw/' \
-  'data/transcripts/' > "$unignored_codex_config_fixture/.gitignore"
-expect_status 1 "$unignored_codex_config_fixture"
+  seed_fixture "$fixture"
+  rg -Fxv -- "$ignored_rule" "$fixture/.gitignore" > "$fixture/.gitignore.next"
+  mv "$fixture/.gitignore.next" "$fixture/.gitignore"
+  expect_status 1 "$fixture"
+  rg -Fq "path must be ignored: $probe_path" "$fixture/output" ||
+    fail "unignored $probe_path did not produce its readable diagnostic"
+}
+
+# Each sensitive exclusion must fail independently if its own ignore rule disappears.
+assert_unignored_sensitive_path_fails unignored-env '.env' '.env'
+assert_unignored_sensitive_path_fails unignored-env-pattern '.env.*' '.env.production'
+assert_unignored_sensitive_path_fails unignored-codex-config '.Codex/config.toml' '.Codex/config.toml'
+assert_unignored_sensitive_path_fails unignored-lowercase-codex-config '.codex/config.toml' '.codex/config.toml'
+assert_unignored_sensitive_path_fails unignored-raw 'data/raw/' 'data/raw/example.json'
+assert_unignored_sensitive_path_fails unignored-audio 'data/audio/' 'data/audio/example.mp3'
+assert_unignored_sensitive_path_fails unignored-video 'data/video/' 'data/video/example.mp4'
+assert_unignored_sensitive_path_fails unignored-transcripts 'data/transcripts/' 'data/transcripts/example.txt'
+assert_unignored_sensitive_path_fails unignored-crudo \
+  'docs/fase-0/evidencias/crudo/' 'docs/fase-0/evidencias/crudo/example.bin'
 
 missing_outbox_fixture="$TEMP_ROOT/missing-outbox"
 seed_fixture "$missing_outbox_fixture"
@@ -163,7 +180,10 @@ seed_fixture "$two_failures_fixture"
 mv "$two_failures_fixture/AGENTS.md" "$two_failures_fixture/AGENTS.md.absent"
 printf '%s\n' \
   '.Codex/config.toml' \
+  '.codex/config.toml' \
   'data/raw/' \
+  'data/audio/' \
+  'data/video/' \
   'data/transcripts/' > "$two_failures_fixture/.gitignore"
 if bash "$two_failures_fixture/scripts/check_foundation.sh" >"$two_failures_fixture/output" 2>&1; then
   fail 'expected two simultaneous foundation violations to exit 1'

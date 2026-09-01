@@ -17,6 +17,11 @@ Usar únicamente estos estados:
 - `BLOQUEADO`: falta una comprobación, acceso o configuración. Nunca deducir
   una conexión por trabajar desde Codex, por tener el remoto Git configurado o
   por disponer de otra sincronización.
+- `CONFIRMADO_POR_RESPONSABLE`: el responsable confirmó la comprobación manual
+  del gate, pero este repositorio no conserva la evidencia de interfaz. No
+  sustituye `VERIFICADO` como evidencia reproducible ni autoriza merge, push,
+  publicación o Fase 0; sólo satisface esa precondición del gate externo de
+  integración/publicación.
 
 ## 1. Desktop local
 
@@ -90,6 +95,13 @@ Desktop ni la Fase 0 local.
 | Desktop | `BLOQUEADO` | No se abrió la interfaz de Desktop ni se observó versión, ruta visible o lectura del commit desde la ruta canónica. | Abrir `/Users/user/proyectos/IA-Sin-Barreras` en Desktop y registrar versión, ruta y lectura del commit. |
 | Remote móvil | `BLOQUEADO` | No se observó **Settings → Connections → Control this Mac or PC**, QR ni una lectura móvil de `README.md`; por eso no se puede afirmar rollout ausente. | Revisar esa pantalla, emparejar QR si aparece y ejecutar desde móvil la lectura de `README.md` y `git status --short`. |
 | Cloud | `BLOQUEADO` | `git ls-remote origin` devolvió `main`/`HEAD` en `898caa1c47030f6d47e297bdb08c6396577ef8a9`, pero no publicó la rama local `feature/fundacion-operativa` ni su HEAD `7e5756984f98f029497b145ee1d5d9bec90f4cd2`; tampoco se observó un entorno Cloud configurado. | `conectar el repositorio GitHub desde Codex Cloud` después de publicar la rama o commit que se vaya a usar. |
+
+## Registro de confirmación del responsable — 2026-09-01
+
+| Área | Estado | Fuente de confirmación | Efecto y acción pendiente |
+|---|---|---|---|
+| Desktop | `CONFIRMADO_POR_RESPONSABLE` | Confirmación explícita del responsable de que completó la comprobación manual; esta sesión no observó ni archivó una interfaz. | La precondición de Desktop queda satisfecha sólo para abrir el gate externo de integración/publicación. Ejecutar `finishing-a-development-branch`; no implica merge, push ni publicación. |
+| Remote móvil | `CONFIRMADO_POR_RESPONSABLE` | Confirmación explícita del responsable de que completó la comprobación manual; esta sesión no observó ni archivó Settings/Connections, QR o lectura móvil. | La precondición de Remote queda satisfecha sólo para abrir el gate externo de integración/publicación. Ejecutar `finishing-a-development-branch`; no implica merge, push ni publicación. |
 
 ## Fuentes oficiales consultadas
 

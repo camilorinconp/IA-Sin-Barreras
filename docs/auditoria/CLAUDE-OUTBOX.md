@@ -2178,3 +2178,581 @@ auditoría queda cerrado por mi parte y lo que sigue es humano.
 *Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
 subagentes y sin Bash; durante la reauditoría el único archivo modificado fue
 `docs/auditoria/CLAUDE-OUTBOX.md`, y sólo por append.*
+
+---
+
+# Duodécima corrida — auditoría de la ola de fixes de cierre técnico de la fundación
+
+## [2026-09-01 20:00] AUD-014 medio — scripts/check_foundation.sh:21
+
+**Afirmación cuestionada.** El guard afirma probar la familia `.env.*` sondeando `.env.local` con `git
+check-ignore`, y la prueba afirma que cada exclusión sensible «debe fallar de forma independiente si su
+propia regla desaparece» (`tests/test_foundation.sh:158`). En **este** repositorio el sondeo de `.env.local`
+no puede fallar aunque desaparezca `.env.*`, porque otra regla no sensible del `.gitignore` lo cubre. La
+independencia queda probada sólo dentro de un fixture cuyo `.gitignore` no contiene esa otra regla.
+
+**Pasos de reproducción.**
+1. Leer `scripts/check_foundation.sh:19-30`: la única ruta sondeada para la familia `.env.*` es `.env.local`
+   (`:21`).
+2. Leer el `.gitignore` real completo: `:13` es `*.local` —heredado de la plantilla Vite, sin relación con
+   secretos— y `:31` es `.env.*`.
+3. Leer el `.gitignore` que arma el fixture (`tests/test_foundation.sh:41-50`): sus nueve líneas son las
+   reglas sensibles y **no incluye `*.local`**. El fixture negativo
+   `assert_unignored_sensitive_path_fails unignored-env-pattern '.env.*' '.env.local'`
+   (`tests/test_foundation.sh:160`) retira `.env.*` de ese archivo y observa el diagnóstico.
+4. Comprobar el enmascaramiento en el árbol real, que es lo que **no pude ejecutar** en esta corrida:
+   - `git check-ignore -v .env.local` hoy debe imprimir `.gitignore:31:.env.*` (gana la última regla que
+     coincide, y `:31` va después de `:13`).
+   - Retirar o comentar `.gitignore:31` y repetir `git check-ignore -v .env.local`: se espera
+     `.gitignore:13:*.local` y salida `0`.
+   - Con `:31` retirada, correr `bash scripts/check_foundation.sh`: se espera `foundation: OK`.
+   - Control de exposición real, con `:31` retirada: `git check-ignore -q .env.production` debe salir `1`,
+     es decir, `.env.production` queda versionable sin que el guard lo note.
+
+**Resultado observado.** Verificado por lectura: el guard sondea exactamente nueve rutas y para `.env.*`
+sondea sólo `.env.local` (`scripts/check_foundation.sh:21`); el `.gitignore` real contiene `*.local` en
+`:13` además de `.env.*` en `:31`; el `.gitignore` del fixture (`tests/test_foundation.sh:41-50`) omite
+`*.local`. **No verificado por ejecución:** que `*.local` case `.env.local`. Lo sostengo sobre la semántica
+documentada de `gitignore` —`*` no cruza `/`, el punto inicial no es especial y el patrón se evalúa contra
+el nombre del archivo—, no sobre una corrida de `git check-ignore`, que esta corrida no tuvo. Los pasos 4
+son la falsación exacta: si `git check-ignore -v .env.local` con `.gitignore:31` retirada devuelve salida
+`1`, el hallazgo queda refutado y basta con registrarlo.
+
+**Evidencia o fuente.** `scripts/check_foundation.sh:19-30`, `:21`; `.gitignore:13`, `:30-32`;
+`tests/test_foundation.sh:41-50`, `:144-156`, `:158`, `:159-168`; `docs/operaciones/codex-desktop-mobile.md:89`
+(el registro fechado de exclusiones tampoco distingue qué regla cubre cada ruta: `git ls-files` sólo
+observa lo versionado, no cuál patrón lo excluye).
+
+**Impacto.** Las otras ocho familias sí quedan sujetas: ningún otro sondeo del guard tiene una segunda
+regla que lo cubra en el `.gitignore` real —lo comprobé línea por línea—, así que el defecto es de una sola
+familia. Pero es la familia de secretos. Con `.env.*` retirada por cualquier motivo, `foundation: OK` sigue
+saliendo y `.env.production`, `.env.staging` o `.env.secrets` pasan a ser versionables sin diagnóstico. Es
+exactamente el patrón que la propia matriz tiene escrito y medido —«el detector verifica una propiedad más
+barata que la que importa»,
+`/Users/user/IgoTech/docs/portafolio/2026-08-31-clasificar-por-forma-no-por-significado.md`—: el sondeo
+verifica «`.env.local` está ignorado», que es más barato que «la regla `.env.*` sigue viva». Y la prueba no
+lo revela porque su fixture es más limpio que el repositorio que protege.
+
+**Corrección requerida.** Añadir al guard un sondeo de la familia `.env.*` que **ninguna otra regla del
+`.gitignore` real pueda cubrir** —por ejemplo `.env.production`— y su fixture negativo correspondiente en
+`tests/test_foundation.sh`, con su propio diagnóstico observado. Conservar `.env.local` si se quiere, pero
+no como único representante de la familia. Alternativa equivalente y más barata de mantener: sembrar el
+`.gitignore` del fixture con el archivo real del repositorio en vez de con una lista reducida, de modo que
+cualquier futuro enmascaramiento aparezca en la prueba. Nótese que el criterio literal del encargo —sondear
+`.env.local` para `.env.*`— **se cumple**; lo que no se cumple es la propiedad que ese sondeo pretende
+garantizar.
+
+## [2026-09-01 20:05] AUD-015 medio — docs/superpowers/plans/2026-08-31-fundacion-operativa.md:409
+
+**Afirmación cuestionada.** La ola declara Desktop y Remote **confirmados por el responsable** y cierra la
+Task 5 sobre esa base, mientras el artefacto que la propia Task 5 produce como registro de evidencia sigue
+declarando ambos `BLOQUEADO` y ordenando ir a observarlos. Ni la confirmación quedó asentada en el registro
+que debe contenerla, ni el estado nuevo existe en el vocabulario que ese registro impone.
+
+**Pasos de reproducción.**
+1. Leer lo que la ola afirma: `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:409` («las
+   comprobaciones se ejecutaron; Desktop y Remote fueron confirmados por el responsable») y `:3`;
+   `docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md:8-11` y `:489-492`;
+   `memory/project_estado_real.md:8-9`; `memory/session_handover.md:22-24`.
+2. Leer el artefacto que produce esa misma Task 5:
+   `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:412` lista
+   `docs/operaciones/codex-desktop-mobile.md` como entregable, y `:418` fija su contrato de estados.
+3. Leer ese artefacto: `docs/operaciones/codex-desktop-mobile.md:9-19` (vocabulario cerrado) y `:84-92`
+   (registro fechado).
+4. Leer las superficies restantes: `README.md:13`; `/Users/user/IgoTech/docs/portafolio/README.md:70`;
+   `/Users/user/IgoTech/memory/session_handover.md:21`, `:25`, `:160-163`.
+
+**Resultado observado.** Cuatro superficies vivas contradicen la afirmación de la ola, y ninguna es
+histórica:
+- `docs/operaciones/codex-desktop-mobile.md:90` mantiene Desktop `BLOQUEADO` con evidencia «No se abrió la
+  interfaz de Desktop ni se observó versión, ruta visible o lectura del commit» y acción de cierre «Abrir
+  `/Users/user/proyectos/IA-Sin-Barreras` en Desktop y registrar versión, ruta y lectura del commit»; `:91`
+  mantiene Remote móvil `BLOQUEADO` con «No se observó **Settings → Connections → Control this Mac or
+  PC**, QR ni una lectura móvil de `README.md`». Los Steps 3 y 4 que producirían esa evidencia están
+  marcados `[x]` (`plan:428-434`) y su «Expected evidence» —fecha, versión de la app, ruta visible, lectura
+  del commit; `git status --short` desde móvil— no aparece en ninguna parte del registro.
+- `docs/operaciones/codex-desktop-mobile.md:11` dice «Usar únicamente estos estados» y enumera tres:
+  `VERIFICADO`, `NO_DISPONIBLE_POR_ROLLOUT`, `BLOQUEADO`. `memory/project_estado_real.md:8-9` introduce un
+  cuarto, `CONFIRMADO_POR_RESPONSABLE`, sin declararlo en el runbook que fija el vocabulario y que
+  `plan:418` designa como contrato de salida de la tarea.
+- `README.md:13` sigue diciendo «Siguen bloqueados Desktop, Remote móvil, Cloud y la
+  integración/publicación» y «La secuencia es: validar Desktop/Remote, integrar…», es decir ordena validar
+  lo que la ola da por validado. Ese archivo no está en la ola.
+- En IgoTech —sí incluido en la ola— `/Users/user/IgoTech/docs/portafolio/README.md:70` describe el
+  satélite como «🟡 `FUNDACION_LISTA_PARA_VALIDACION_HUMANA`; … Desktop/Remote e integración/publicación
+  pendientes», y `/Users/user/IgoTech/memory/session_handover.md:160-163`, dentro de «🎯 SIGUIENTE ACCIÓN
+  INMEDIATA» —el bloque que `/inicio-igotech` lee primero (`:3`)—, ordena «Primero se validan
+  Desktop/Remote; después se gobierna integración/publicación».
+
+**No afirmo que la confirmación no ocurriera.** No tengo forma de observarla y no la cuestiono: la ola la
+fecha el 2026-09-01 (`memory/project_estado_real.md:8-9`) y el responsable es la autoridad para ese gate.
+Lo que registro es que la ola movió las tablas derivadas de estado y dejó sin mover el registro de
+evidencia y tres superficies más, en un proyecto cuyo runbook prohíbe expresamente deducir estados
+(`docs/operaciones/codex-desktop-mobile.md:17-19`).
+
+**Evidencia o fuente.** `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:409`, `:412`, `:418`,
+`:428-434`; `docs/operaciones/codex-desktop-mobile.md:9-19`, `:84`, `:90`, `:91`;
+`docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md:8-11`, `:489-492`, `:499-502`;
+`memory/project_estado_real.md:8-9`; `memory/session_handover.md:22-24`; `README.md:13`;
+`/Users/user/IgoTech/docs/portafolio/README.md:70`; `/Users/user/IgoTech/memory/session_handover.md:3`,
+`:21`, `:25`, `:160-163`.
+
+**Impacto.** Medio y de dos filos. Hacia afuera es benigno —las superficies rezagadas son más
+conservadoras, y obedecerlas sólo provoca una validación humana repetida—, pero deja el único gate abierto
+de la fundación con dos respuestas simultáneas sobre si su precondición está cumplida, justo en el archivo
+de arranque de la matriz. Hacia adentro es lo contrario: el estado `CONFIRMADO_POR_RESPONSABLE` se afirma
+en las tablas sin una fila en el registro que lo sostenga, en el mismo campo donde `AUD-001`…`AUD-013`
+trabajaron para que ningún estado se declarara sin evidencia asentada. Las dos mitades se cierran con el
+mismo movimiento.
+
+**Corrección requerida.** (1) Registrar la confirmación en
+`docs/operaciones/codex-desktop-mobile.md:84-92` como fila fechada de Desktop y de Remote móvil, con su
+fuente —confirmación del responsable, fecha— y con la acción de cierre que quede pendiente, si queda
+alguna. (2) Declarar `CONFIRMADO_POR_RESPONSABLE` en el vocabulario de `:9-19`, con su regla de uso y su
+diferencia respecto de `VERIFICADO`, o expresar el estado con uno de los tres existentes. (3) Alinear
+`README.md:13`, `/Users/user/IgoTech/docs/portafolio/README.md:70` y
+`/Users/user/IgoTech/memory/session_handover.md:21`, `:25`, `:160-163` con la secuencia vigente: la
+validación de Desktop/Remote ya no es el siguiente paso, y lo que sigue es la decisión de
+integración/publicación bajo gate externo. No propongo tocar `docs/superpowers/specs/…:499-502`: es una
+lista de criterios de aceptación, no una afirmación de estado, y no está en conflicto.
+
+---
+
+## Constancia de auditoría — 2026-09-01 20:10
+
+**Alcance.** Duodécima corrida, independiente. Objeto: la ola de fixes de cierre técnico de la fundación,
+sobre los cambios presentes en el árbol de trabajo de `feature/fundacion-operativa` en
+`scripts/check_foundation.sh`, `tests/test_foundation.sh`,
+`docs/superpowers/plans/2026-08-31-fundacion-operativa.md`,
+`docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md`, `memory/session_handover.md` y
+`memory/project_estado_real.md`, más `/Users/user/IgoTech/docs/portafolio/README.md` y
+`/Users/user/IgoTech/memory/session_handover.md`. Como contraste no editable leí `.gitignore`, `README.md`,
+`docs/operaciones/codex-desktop-mobile.md`, `docs/auditoria/pendientes.md` y `.claude/commands/auditar.md`,
+este último completo y antes de cualquier otra cosa.
+
+**Criterios que se cumplen, verificados uno a uno.**
+- **Fundación implementada y cerrada técnicamente, Tasks 1–6, pasos históricos no reejecutables.** El plan
+  lo declara en `:3` y no queda ni una casilla `- [ ]` en todo el archivo; Task 1 (`:67`) y Task 2 (`:150`)
+  llevan «Histórico cerrado» con prohibición expresa de reenrolar y de reejecutar dry-run, migración o
+  reescrituras contra la ruta antigua; Task 6 (`:449`) declara sus pasos históricos. La spec lo declara en
+  `:4` y `:8-11`, y su sección de aceptación en `:489-492`. `memory/project_estado_real.md:5` y
+  `memory/session_handover.md:7-9` coinciden.
+- **Desktop/Remote confirmados sólo habilitan el gate.** Las cuatro superficies de la ola lo dicen sin
+  ambigüedad y ninguna extiende la confirmación a integración, publicación o Fase 0: `plan:3`, `plan:409`,
+  `spec:10-11`, `memory/project_estado_real.md:8-9` («no equivale a merge, push ni publicación»; «precondición
+  ya satisfecha del gate»), `memory/session_handover.md:22-24` y `:31-32`, con Cloud opcional `BLOQUEADO`.
+  El defecto que sí registro (`AUD-015`) no es sobre este criterio sino sobre las superficies que quedaron
+  fuera de la ola.
+- **IgoTech sin el conteo efímero `ahead 2` para IA Sin Barreras.** Búsqueda literal de `ahead 2` sobre todo
+  `/Users/user/IgoTech`: **cero coincidencias**, en cualquier proyecto. Las ocurrencias vivas de `ahead` son
+  `ahead 4`, `ahead 5`, `ahead 1` y `ahead 0`, todas de IgoTech o `dotfiles-claude`, ninguna del satélite.
+- **IgoTech instruye inspeccionar `origin/main..main` al abrir el gate.**
+  `/Users/user/IgoTech/docs/portafolio/README.md:98` («antes de decidirla, inspeccionar `origin/main..main`
+  en el repo canónico»), `:102-103` en la precondición de portafolio, y
+  `/Users/user/IgoTech/memory/session_handover.md:60-62` («al abrirlo, inspeccionar `origin/main..main` en
+  el repositorio canónico para establecer el delta vigente antes de decidir integración o publicación»).
+- **Sin atribuir commits concurrentes.** Ninguna de las dos superficies de IgoTech atribuye contenido a una
+  tarea ajena: `:60` dice «sin ejecución asignada a **Task 6**» y `:66-68` acota lo que Task 6 sí hizo
+  —descriptor del índice y retiro de atribuciones obsoletas, docs-only, sin push—. No hallé ninguna frase
+  que impute a la fundación commits de DT-060 ni de ningún otro carril.
+- **Guard y prueba de exclusiones.** `scripts/check_foundation.sh:19-30` sondea con `git check-ignore -q`
+  las nueve rutas exigidas: `.env`, `.env.local` para `.env.*`, `.Codex/config.toml`, `.codex/config.toml`,
+  `data/raw/example.json`, `data/audio/example.mp3`, `data/video/example.mp4`,
+  `data/transcripts/example.txt` y `docs/fase-0/evidencias/crudo/example.bin`, acumulando errores en vez de
+  cortar. `tests/test_foundation.sh:159-168` aporta **un fixture negativo independiente por familia** —nueve
+  llamadas a `assert_unignored_sensitive_path_fails`, cada una con su propio directorio temporal— y cada una
+  retira **sólo** su regla (`:151-152`), exige salida `1` (`:153`) y **observa el diagnóstico exacto**
+  `path must be ignored: <ruta>` (`:154-155`). El fixture fija `core.ignorecase false` (`:52`), lo que hace
+  separables `.Codex/config.toml` y `.codex/config.toml`. La objeción que registro en `AUD-014` no es a esta
+  estructura, que es correcta, sino a que el representante elegido para `.env.*` está cubierto por otra regla
+  en el `.gitignore` real y no en el del fixture.
+
+**Hallazgos.** Dos, ambos `medio`: **AUD-014** (sondeo de `.env.*` enmascarado por `.gitignore:13`) y
+**AUD-015** (confirmación de Desktop/Remote sin asentar en su registro y contradicha en cuatro superficies
+vivas). **Cero `crítico` y cero `alto`.** El último ID del outbox pasa de `AUD-013` a `AUD-015`.
+
+**Observaciones que no registro como hallazgo.** (a) `plan:486-489` (Step 4, `[x]`) describe el handover
+como fijando «primero validar Desktop/Remote» mientras el handover real ya presupone la confirmación
+(`memory/session_handover.md:31-32`); no le asigno ID porque `plan:3` y `plan:449` declaran los pasos
+históricos, de modo que describe lo que se hizo entonces y no ordena trabajo hoy. (b) `spec:499-502`
+conserva «Proyecto visible en Codex Desktop» y «móvil emparejado y comprobado con una interacción de
+lectura» como criterios de aceptación; es una lista de criterios, no una afirmación de estado, y una
+confirmación del responsable puede satisfacerla. (c) `.gitignore:32` mantiene `!.env.example` después de
+`.env.*`: correcto y sin efecto sobre `AUD-014`. Ninguna de las tres justifica un `AUD-NNN`.
+
+**Método y limitaciones.** **Corrida real de Claude Code, sin subagentes y sin Bash**, desde
+`/Users/user/proyectos/IA-Sin-Barreras/.worktrees/fundacion-operativa`. Sólo se usaron `Read`, `Glob`,
+`Grep` y `Edit`, y la única edición fue este append estricto al final de
+`docs/auditoria/CLAUDE-OUTBOX.md`: no se reemplazó, borró, reordenó ni normalizó ningún byte previo, no se
+tocó el ledger `docs/auditoria/pendientes.md` ni `_objetos-cerrados.md`, y no se modificó ningún otro
+archivo de este repositorio, de IgoTech ni de `/Users/user`. No se usó red, MCP ni subagentes. Consecuencias
+explícitas: **(1)** no ejecuté `bash tests/test_foundation.sh`, `bash scripts/check_foundation.sh`,
+`git check-ignore`, `npm run build` ni `cierre_check.py`; lo que afirmo sobre el guard y su prueba está
+verificado **por lectura del código**, no por ejecución, y el enmascaramiento de `AUD-014` está **razonado
+sobre la semántica de `gitignore`, no medido** —dejo la falsación exacta dentro del hallazgo—. **(2)** No
+ejecuté Git: **no vi el diff** de los seis archivos modificados, así que audité el **estado resultante** del
+árbol y no el conjunto de cambios; no distingo qué bytes trajo esta ola de cuáles ya estaban. **(3)** No
+verifiqué HEAD, rama, remoto ni ningún commit citado en los registros; el estado de rama y remoto proviene
+de registros fechados del propio objeto (`docs/operaciones/codex-desktop-mobile.md:88-92`,
+`memory/project_estado_real.md:10-11`), no de observación directa. **(4)** No observé ninguna interfaz de
+Codex Desktop, ninguna pantalla `Settings → Connections`, ningún QR ni ninguna lectura desde móvil, y no
+observé la confirmación del responsable: la tomo como dato declarado por la ola, no como hecho verificado
+por mí. **(5)** No leí `/Users/user/AGENDA-MAESTRO.md` en esta corrida: queda fuera de los directorios de
+trabajo autorizados, de modo que **no sé** si la Agenda quedó alineada con la ola; si contiene el estado
+anterior de Desktop/Remote, entra en el mismo alcance de corrección de `AUD-015` y conviene revisarla.
+
+**Estado de Desktop, Remote y Cloud.** Esta corrida **no observó** ninguna interfaz, por lo que no declara
+ni `VERIFICADO` ni `NO_DISPONIBLE_POR_ROLLOUT` para ninguno. En el árbol,
+`docs/operaciones/codex-desktop-mobile.md:90-92` los mantiene los tres `BLOQUEADO`, mientras
+`memory/project_estado_real.md:8-9` marca Desktop y Remote `CONFIRMADO_POR_RESPONSABLE` y `:10` mantiene
+Cloud `BLOQUEADO`. Esa divergencia es precisamente `AUD-015`.
+
+**Veredicto.** **Cero `crítico`, cero `alto`, dos `medio`.** El gate de `.claude/commands/auditar.md:18` no
+queda incumplido por severidad: `AUD-001`…`AUD-013` están `APLICADO` en `docs/auditoria/pendientes.md:19-31`
+y los dos hallazgos nuevos no son `crítico` ni `alto`. La ola satisface los seis criterios del encargo tal
+como están formulados; lo que registro son dos defectos que sobreviven a su cumplimiento literal —un sondeo
+que verifica una propiedad más barata que la que importa, y un estado nuevo afirmado sin asentar en su
+registro—. **Reconozco como estado máximo alcanzable `FUNDACION_LISTA_PARA_VALIDACION_HUMANA`, y nada por
+encima de eso. No se declara `FUNDACION_COMPLETA`**, y esta constancia no la habilita: siguen abiertos y
+ajenos a la auditoría la decisión de integración de `feature/fundacion-operativa` a `main` mediante
+`superpowers:finishing-a-development-branch` con repetición de gates desde la ruta canónica, la decisión
+explícita de publicación sabiendo que el push a `main` dispara `.github/workflows/deploy.yml`, y sólo
+después Fase 0. Búsqueda de control sobre el repositorio: fuera de este outbox, la única mención viva de
+`FUNDACION_COMPLETA` es condicional o negada (`plan:459`, `README.md:13`,
+`memory/session_handover.md:24`, `memory/project_estado_real.md:16`); ningún archivo la declara alcanzada.
+
+**Siguiente paso que corresponde a Codex.** Reproducir o refutar `AUD-014` y `AUD-015` y registrar cada uno
+en el ledger con su evidencia y fecha. `AUD-014` se resuelve o se refuta con dos ejecuciones de
+`git check-ignore` y una de `bash scripts/check_foundation.sh`. La resolución no se escribe en este archivo.
+
+*Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
+subagentes y sin Bash; el único archivo modificado durante esta auditoría fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, y sólo por append.*
+
+---
+
+# Decimotercera corrida — reauditoría de la resolución de `AUD-014` y `AUD-015`
+
+## [2026-09-01 21:00] AUD-016 medio — docs/auditoria/pendientes.md:32
+
+**Afirmación cuestionada.** La fila de ledger que cierra `AUD-014` como `DESCARTADO` afirma que «la regla
+`.env` no cubre `.env.local`; el sondeo de `.env.local` verifica específicamente `.env.*`», y lo sostiene
+con dos ejecuciones de `git check-ignore -v`. `AUD-014` no dijo que `.env` enmascarara el sondeo: dijo que
+lo enmascara `*.local` (`.gitignore:13`), una regla heredada de la plantilla Vite y ajena a los secretos.
+La refutación responde a una afirmación distinta de la registrada, y las dos ejecuciones citadas no pueden
+distinguir entre ambas hipótesis.
+
+**Pasos de reproducción.**
+1. Leer la fila: `docs/auditoria/pendientes.md:32`. Su texto de resolución nombra `.env` y `.env.*`;
+   `*.local` no aparece en toda la fila ni en el resto del ledger.
+2. Leer lo que `AUD-014` sí afirmó: outbox `:2190-2192` («otra regla no sensible del `.gitignore` lo
+   cubre»), `:2197-2198` (`.gitignore:13` es `*.local`) y su falsación exacta, `:2206-2210`.
+3. Contrastar la evidencia citada con la precedencia de `gitignore`: la fila cita
+   `git check-ignore -v .env.local` → `.gitignore:31:.env.*`. `check-ignore -v` imprime **el patrón que
+   decide**, y decide **el último** que coincide en el archivo. Con `*.local` en `:13` y `.env.*` en `:31`,
+   la salida es `.gitignore:31:.env.*` coincida o no `*.local`. El comando se ejecutó con `.env.*`
+   presente, es decir, en la única condición en la que no puede observar el enmascaramiento.
+4. Comprobar que la falsación pedida en `:2206-2210` —retirar `.gitignore:31` y repetir la consulta— no
+   figura entre la evidencia de la fila.
+5. Comprobar el estado del código tras la resolución: `scripts/check_foundation.sh:19-30` sondea las mismas
+   nueve rutas y `:21` sigue siendo el único representante de la familia `.env.*`; no se añadió
+   `.env.production` ni ningún otro sondeo no cubierto por otra regla.
+6. Comprobar el fixture: `tests/test_foundation.sh:41-50` sigue escribiendo un `.gitignore` de nueve líneas
+   que **no incluye `*.local`**, de modo que el fixture negativo `:160` se ejecuta sobre un archivo donde el
+   enmascaramiento no existe por construcción.
+
+**Resultado observado.** Los cuatro criterios literales del encargo **se cumplen**, verificados por lectura:
+`scripts/check_foundation.sh:21` sondea `.env.local`; `tests/test_foundation.sh:160` retira **sólo** la
+línea `.env.*` (`rg -Fxv -- "$ignored_rule"`, `:151-152`), por lo que `.env` (`:42`) sobrevive en ese
+fixture; `:153` exige salida `1`; `:154-155` exige el diagnóstico literal
+`path must be ignored: .env.local`. La fila de ledger cita, en efecto, dos comandos ya ejecutados por Codex
+y dos suites verdes. Lo que **no** se cumple es que esa evidencia refute el hallazgo: `git check-ignore -v
+.env` → `.gitignore:30:.env` responde a una pregunta que nadie hizo, y `git check-ignore -v .env.local` →
+`.gitignore:31:.env.*` es el resultado esperado bajo **ambas** hipótesis. El fixture verde tampoco decide
+nada, porque es más limpio que el repositorio que protege: en él `*.local` no existe.
+
+**Lo que no verifiqué.** Que `*.local` case `.env.local`. Lo sostengo sobre la semántica documentada de
+`gitignore` —un patrón sin `/` se evalúa contra el nombre del archivo, `*` casa cualquier cosa salvo `/` y
+el punto inicial no es especial—, no sobre una corrida; esta corrida no tuvo Bash. Tampoco afirmo que
+`.env.*` vaya a desaparecer del `.gitignore`: el riesgo es condicional a esa desaparición, y por eso la
+severidad no sube.
+
+**Evidencia o fuente.** `docs/auditoria/pendientes.md:32`, y su definición de `DESCARTADO` en `:10`
+(«Codex aporta evidencia de que el hallazgo no aplica o fue refutado»); `.claude/commands/auditar.md:18`
+(«Una refutación debe conservar evidencia de reproducción o fuente»); `.gitignore:13`, `:30-32`;
+`scripts/check_foundation.sh:19-30`, `:21`; `tests/test_foundation.sh:41-50`, `:151-155`, `:158`, `:160`;
+outbox `:2186-2243` (`AUD-014` íntegro).
+
+**Impacto.** Doble y acotado. En el ledger: un `medio` queda cerrado como refutado sin que la afirmación
+registrada haya sido reproducida, lo que rompe el requisito de `:10` y de `.claude/commands/auditar.md:18` y
+deja en el registro una refutación que un lector futuro tomará por concluyente. En el código: nada cambió,
+así que la exposición descrita en `AUD-014` sigue viva —si `.env.*` se retira por cualquier motivo, el
+guard sigue imprimiendo `foundation: OK` y `.env.production`, `.env.staging` o `.env.secrets` pasan a ser
+versionables sin diagnóstico—, y la prueba no lo revelaría porque su fixture no reproduce el `.gitignore`
+real. Las otras ocho familias siguen sin segunda regla que las cubra; el defecto es de una sola, la de
+secretos.
+
+**Corrección requerida.** Ejecutar la falsación que `AUD-014` dejó escrita y registrar su salida literal en
+la fila, cualquiera que sea: (1) retirar temporalmente `.gitignore:31` y correr `git check-ignore -v
+.env.local` —si sale `1`, el hallazgo queda refutado con evidencia discriminante y basta con corregir el
+texto de la fila; si imprime `.gitignore:13:*.local`, el hallazgo se sostiene—; (2) en esa misma condición,
+`bash scripts/check_foundation.sh` —`foundation: OK` prueba la ceguera del guard—; (3) `git check-ignore -q
+.env.production` —salida `1` mide la exposición real—. Si se sostiene, cualquiera de las dos correcciones
+ya propuestas basta: añadir un sondeo de la familia que ninguna otra regla real cubra, con su fixture
+negativo propio, o sembrar el `.gitignore` del fixture con el archivo real del repositorio.
+
+---
+
+## Constancia de reauditoría — 2026-09-01 21:05
+
+**Alcance.** Decimotercera corrida, independiente. Estrictamente la resolución de `AUD-014` y `AUD-015`
+según `docs/auditoria/pendientes.md:32-33`. Objetos leídos: `.claude/commands/auditar.md` completo y antes
+de cualquier otra cosa; `docs/auditoria/pendientes.md`, `scripts/check_foundation.sh`,
+`tests/test_foundation.sh`, `.gitignore`, `docs/operaciones/codex-desktop-mobile.md`, `README.md`,
+`memory/session_handover.md`, `memory/project_estado_real.md`,
+`docs/superpowers/plans/2026-08-31-fundacion-operativa.md` (Tasks 5 y 6),
+`docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md` (sección 15),
+`/Users/user/IgoTech/docs/portafolio/README.md` y `/Users/user/IgoTech/memory/session_handover.md`, más los
+hallazgos `AUD-014` y `AUD-015` de este outbox. No se reauditaron `AUD-001`…`AUD-013` ni el resto del
+objeto.
+
+**`AUD-014` (medio, `DESCARTADO`) — no sostenido.** Los criterios literales se cumplen —`.env.local`
+sondeado (`scripts/check_foundation.sh:21`), `.env` preservado y sólo `.env.*` retirado en su fixture
+(`tests/test_foundation.sh:151-152`, `:160`, `:42`), fallo exigido (`:153`) y diagnóstico observado
+(`:154-155`), y la fila cita dos comandos ya ejecutados—, pero la refutación responde a una regla distinta
+de la señalada y sus dos ejecuciones no discriminan entre las hipótesis. Se registra como **`AUD-016`**.
+
+**`AUD-015` (medio, `APLICADO`) — sostenido.** Las tres correcciones pedidas están en el árbol:
+- **Vocabulario con límites.** `docs/operaciones/codex-desktop-mobile.md:20-24` declara
+  `CONFIRMADO_POR_RESPONSABLE` dentro de la lista cerrada de `:11`, con su regla de uso —«el responsable
+  confirmó la comprobación manual del gate, pero este repositorio no conserva la evidencia de interfaz»— y
+  su diferencia explícita frente a `VERIFICADO`: «No sustituye `VERIFICADO` como evidencia reproducible ni
+  autoriza merge, push, publicación o Fase 0; sólo satisface esa precondición del gate externo».
+- **Registro fechado de Desktop y Remote.** `:99-104` añade «Registro de confirmación del responsable —
+  2026-09-01» con una fila por área, su fuente —confirmación explícita del responsable, con la nota de que
+  la sesión no observó ni archivó interfaz, Settings/Connections, QR ni lectura móvil— y su efecto acotado:
+  «Ejecutar `finishing-a-development-branch`; no implica merge, push ni publicación». El estado nuevo ya no
+  se afirma sólo en tablas derivadas.
+- **Superficies alineadas.** Las cinco coinciden y ninguna extiende la confirmación: `README.md:13`
+  («sólo abre el gate externo… la secuencia vigente es integrar y decidir publicación con
+  `finishing-a-development-branch`, y sólo entonces iniciar Fase 0»);
+  `memory/session_handover.md:22-24` y `:31-32` («No iniciar Fase 0 todavía… decidir la integración y
+  publicación mediante `finishing-a-development-branch`»), con `:36-38` recordando que un push a `main`
+  puede publicar Pages y que la confirmación humana no autoriza merge ni push;
+  `memory/project_estado_real.md:8-9` y `:11` (`PENDIENTE_DECISION_EXPLICITA`, «sólo entonces iniciar Fase
+  0»); `/Users/user/IgoTech/docs/portafolio/README.md:70` («Desktop/Remote confirmados por el responsable
+  sólo habilitan el gate externo; integración/publicación pendiente»);
+  `/Users/user/IgoTech/memory/session_handover.md:23-26` y `:159-162`, este último dentro de «🎯 SIGUIENTE
+  ACCIÓN INMEDIATA», con «La matriz no debe hacer merge ni push por cuenta del satélite». Coinciden también
+  `plan:3`, `plan:409`, `plan:449` y `spec:489-492`.
+- **IgoTech, instrucción durable y conteo efímero.** `origin/main..main` sobrevive en tres lugares y en
+  forma de instrucción, no de dato: `/Users/user/IgoTech/docs/portafolio/README.md:98` («antes de
+  decidirla, inspeccionar `origin/main..main` en el repo canónico»), `:102-103` en la precondición de
+  portafolio, y `/Users/user/IgoTech/memory/session_handover.md:60-61` («al abrirlo, inspeccionar
+  `origin/main..main`… para establecer el delta vigente antes de decidir integración o publicación»).
+  Búsqueda literal de `ahead 2` sobre todo `/Users/user/IgoTech`: **cero coincidencias**, para el satélite y
+  para cualquier otro proyecto.
+
+**Observaciones que no registro como hallazgo.** (a) `docs/operaciones/codex-desktop-mobile.md:95-96`
+conserva Desktop y Remote `BLOQUEADO` en el «Registro de comprobación — 2026-08-31». No le asigno ID: es un
+registro fechado anterior que describe con exactitud lo que aquella sesión observó, y la corrección pedida
+por `AUD-015` era precisamente añadir una fila fechada nueva, no reescribir la vieja; el orden cronológico
+de los dos encabezados resuelve cuál rige. (b) `plan:418` sigue enumerando tres estados como salida de la
+Task 5, sin el cuarto; la tarea está declarada histórica (`plan:3`, `:409`) y el contrato de vocabulario
+vive en el runbook, que sí lo declara. (c) `plan:486-489` (Step 4, `[x]`) todavía describe el handover como
+fijando «primero validar Desktop/Remote»; misma razón que (b), y ya quedó como observación en la corrida
+anterior. (d) `/Users/user/IgoTech/memory/session_handover.md:64` conserva
+`FUNDACION_LISTA_PARA_VALIDACION_HUMANA` dentro del bloque fechado 2026-08-31 de handoffs resueltos,
+mientras el DELTA del 2026-09-01 (`:19-26`) y `docs/portafolio/README.md:70` llevan el estado vigente; es
+narrativa fechada y superada, no una instrucción viva. Ninguna de las cuatro justifica un `AUD-NNN`.
+
+**Método y limitaciones.** **Corrida real de Claude Code, sin subagentes y sin Bash**, desde
+`/Users/user/proyectos/IA-Sin-Barreras/.worktrees/fundacion-operativa`. Sólo se usaron `Read`, `Glob`,
+`Grep` y `Edit`; no se usó red, MCP ni subagentes. La única escritura fue este append estricto al final de
+`docs/auditoria/CLAUDE-OUTBOX.md`: no se reemplazó, borró, reordenó ni normalizó ningún byte previo, no se
+tocó `docs/auditoria/pendientes.md` ni `_objetos-cerrados.md`, y no se modificó ningún otro archivo de este
+repositorio ni de IgoTech. Consecuencias explícitas: **(1)** no ejecuté `bash tests/test_foundation.sh`,
+`bash scripts/check_foundation.sh`, `git check-ignore`, `npm run build` ni `cierre_check.py`; lo que afirmo
+sobre guard y prueba está verificado **por lectura del código**, y el enmascaramiento de `AUD-016` está
+**razonado sobre la semántica de `gitignore`, no medido** —la falsación exacta va dentro del hallazgo—.
+**(2)** No ejecuté Git: no vi diffs, no verifiqué HEAD, rama, remoto ni ningún commit citado en el ledger;
+audité el estado resultante del árbol. Los dos comandos `git check-ignore` que la fila `:32` reporta como
+ejecutados **no los reproduje**: los tomo como declarados por Codex, y mi objeción es a su poder de
+discriminación, no a su ejecución. **(3)** No observé ninguna interfaz de Codex Desktop, ninguna pantalla
+`Settings → Connections`, ningún QR ni ninguna lectura desde móvil, y **no observé la confirmación del
+responsable**: la tomo como dato declarado y fechado por el proyecto, no como hecho verificado por mí.
+**(4)** No leí `/Users/user/AGENDA-MAESTRO.md`: queda fuera de los directorios autorizados, de modo que no
+sé si la Agenda quedó alineada; sigue valiendo lo dicho en la corrida anterior.
+
+**Estado de Desktop, Remote y Cloud.** Esta corrida no observó ninguna interfaz, por lo que no declara
+`VERIFICADO` ni `NO_DISPONIBLE_POR_ROLLOUT` para ninguno. En el árbol, Desktop y Remote móvil constan
+`CONFIRMADO_POR_RESPONSABLE` con fila fechada del 2026-09-01
+(`docs/operaciones/codex-desktop-mobile.md:103-104`, `memory/project_estado_real.md:8-9`) y Cloud sigue
+opcional `BLOQUEADO` (`:97` del runbook, `memory/project_estado_real.md:10`). La divergencia que motivó
+`AUD-015` está cerrada.
+
+**Veredicto.** **Cero `crítico`, cero `alto`, cero `bajo`; un `medio` nuevo, `AUD-016`.** No es una
+constancia limpia: la resolución de `AUD-015` se sostiene íntegra, la de `AUD-014` no. El gate de
+`.claude/commands/auditar.md:18` no queda incumplido por severidad —`AUD-001`…`AUD-013` y `AUD-015` están
+`APLICADO` en `docs/auditoria/pendientes.md:19-33`, y `AUD-016` no es `crítico` ni `alto`—. El último ID del
+outbox pasa de `AUD-015` a `AUD-016`. **No se declara `FUNDACION_COMPLETA`**, y esta constancia no la
+habilita: siguen abiertas y ajenas a la auditoría la decisión de integrar `feature/fundacion-operativa` a
+`main` mediante `superpowers:finishing-a-development-branch` con repetición de gates desde la ruta canónica,
+y la decisión explícita de publicación sabiendo que el push a `main` dispara
+`.github/workflows/deploy.yml`; sólo después, Fase 0.
+
+**Siguiente paso que corresponde a Codex.** Reproducir o refutar `AUD-016` y registrarlo en el ledger. Se
+resuelve con tres comandos —dos `git check-ignore` y un `bash scripts/check_foundation.sh`, todos con
+`.gitignore:31` retirada temporalmente— cuya salida literal debe quedar en la fila, sostenga o refute el
+hallazgo. La resolución no se escribe en este archivo.
+
+*Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
+subagentes y sin Bash; el único archivo modificado durante esta auditoría fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, y sólo por append.*
+
+---
+
+# Decimocuarta corrida — reauditoría exclusiva de la resolución de `AUD-016`
+
+## Constancia de reauditoría limpia — 2026-09-01 21:30
+
+**Alcance.** Decimocuarta corrida, independiente. Estrictamente la resolución de `AUD-016` según
+`docs/auditoria/pendientes.md:34`, más tres comprobaciones de no regresión que el encargo fija:
+alineación sostenida de `AUD-015`, ausencia del conteo efímero `ahead 2` para IA Sin Barreras en IgoTech
+con `origin/main..main` conservado, y que ningún archivo declare `FUNDACION_COMPLETA`. Objetos leídos:
+`.claude/commands/auditar.md` completo y antes de cualquier otra cosa; `tests/test_foundation.sh`,
+`scripts/check_foundation.sh`, `.gitignore`, `docs/auditoria/pendientes.md`,
+`docs/operaciones/codex-desktop-mobile.md`, `README.md`, `memory/project_estado_real.md`,
+`memory/session_handover.md`, `/Users/user/IgoTech/docs/portafolio/README.md` y
+`/Users/user/IgoTech/memory/session_handover.md`, más `AUD-014`, `AUD-015` y `AUD-016` de este outbox. No
+se reauditó `AUD-001`…`AUD-013` ni el resto del objeto.
+
+**`AUD-016` (medio, `APLICADO`) — sostenido.** Las dos correcciones que el hallazgo aceptaba como
+suficientes están en el árbol y son discriminantes, verificadas por lectura:
+
+- **La regla que enmascaraba vive ahora en el fixture.** `tests/test_foundation.sh:44` escribe `'*.local'`
+  dentro del `.gitignore` que arma `seed_fixture` (`:41-51`), que pasa de nueve a diez líneas. Es la regla
+  real —`.gitignore:13`, heredada de la plantilla Vite— cuya ausencia hacía que el fixture fuera más limpio
+  que el repositorio que protege, que era el corazón de `AUD-014` y de `AUD-016`.
+- **El sondeo del guard ya no es enmascarable.** `scripts/check_foundation.sh:21` sondea `.env.production` y
+  `.env.local` deja de ser sondeado. No hay pérdida de cobertura: `.env.local` estaba cubierto por dos
+  reglas (`.gitignore:13` y `:31`) y `.env.production` sólo por una (`.gitignore:31`, `.env.*`); ninguna
+  otra línea del `.gitignore` real lo alcanza —`:30` es `.env` exacto, `:32` es la negación `!.env.example`,
+  y las reglas Vite de `:1-27` no casan un nombre terminado en `production`—. El representante elegido es
+  estrictamente más fuerte que el anterior.
+- **El fixture negativo falla por la razón correcta.**
+  `assert_unignored_sensitive_path_fails unignored-env-pattern '.env.*' '.env.production'`
+  (`tests/test_foundation.sh:161`) retira **sólo** la línea `.env.*` —`rg -Fxv -- "$ignored_rule"`,
+  `:152`, coincidencia de línea completa, de modo que `.env` (`:42`) y `*.local` (`:44`) sobreviven—, exige
+  salida `1` (`:154`) y observa el diagnóstico literal `path must be ignored: .env.production`
+  (`:155-156`), que es exactamente el que emite `scripts/check_foundation.sh:29`. Comprobé línea por línea
+  que ninguna de las nueve reglas que quedan en el fixture tras el retiro casa `.env.production`: por eso el
+  fixture no puede pasar en verde, y por eso la propiedad probada ya es «la regla `.env.*` sigue viva» y no
+  la más barata «`.env.local` está ignorado».
+
+**La fila `docs/auditoria/pendientes.md:34` no sobreafirma.** Dice exactamente lo que el árbol sostiene y
+nada más: que el guard ahora sondea `.env.production` no cubierto por `*.local`, que el fixture conserva
+esa regla y demuestra que retirar sólo `.env.*` falla, que Codex ejecutó un `RED`, que los dos
+`git check-ignore -v` —sobre `.env.production` y `.env.local`— imprimieron `.gitignore:31:.env.*`, y que
+`bash tests/test_foundation.sh` y `bash scripts/check_foundation.sh` quedaron en verde. Igual de importante
+es lo que **no** afirma: no presenta esos dos `check-ignore` como prueba de que `*.local` no enmascara
+—que era el defecto de la fila de `AUD-014` en `:32`—, no declara haber corrido la falsación con
+`.gitignore:31` retirada, y no extiende la corrección a otras familias. Las dos salidas citadas son además
+las que impone la precedencia de `gitignore`, que imprime el **último** patrón que coincide: para
+`.env.production` sólo casa `.gitignore:31`; para `.env.local` casan `:13` y `:31` y gana `:31`. La fila
+reconoce en su propio `RED` que `*.local` cubría `.env.local`, así que no hay contradicción entre su
+evidencia y su relato. **No reproduje** esas dos ejecuciones: esta corrida no tuvo Bash y las tomo como
+declaradas por Codex; lo que verifiqué es que son coherentes con el `.gitignore` real y que la fila no
+deduce de ellas más de lo que pueden mostrar.
+
+**`AUD-015` (medio, `APLICADO`) — sigue alineado.** Las cinco superficies y el registro conservan la
+corrección, sin desviación respecto de lo verificado en la corrida anterior:
+`docs/operaciones/codex-desktop-mobile.md:20-24` declara `CONFIRMADO_POR_RESPONSABLE` dentro de la lista
+cerrada de `:11`, con su límite explícito («no sustituye `VERIFICADO`… ni autoriza merge, push, publicación
+o Fase 0»), y `:99-104` mantiene el «Registro de confirmación del responsable — 2026-09-01» con una fila
+fechada por área, su fuente y su efecto acotado; `README.md:13` («sólo abre el gate externo… no se declara
+`FUNDACION_COMPLETA`»); `memory/project_estado_real.md:8-9` (Desktop y Remote
+`CONFIRMADO_POR_RESPONSABLE`), `:10` (Cloud opcional `BLOQUEADO`), `:11`
+(`PENDIENTE_DECISION_EXPLICITA`) y `:16`; `memory/session_handover.md:22-24` y `:31-32` («No iniciar Fase 0
+todavía»), con `:36-38` recordando que un push a `main` puede publicar Pages y que la confirmación humana no
+autoriza merge ni push; `/Users/user/IgoTech/docs/portafolio/README.md:70` («Desktop/Remote confirmados por
+el responsable sólo habilitan el gate externo; integración/publicación pendiente») y
+`/Users/user/IgoTech/memory/session_handover.md:21-26`. Ninguna extiende la confirmación más allá de la
+precondición del gate.
+
+**IgoTech: instrucción durable, sin conteo efímero.** Búsqueda literal de `ahead 2` sobre todo
+`/Users/user/IgoTech`: **cero coincidencias**, para el satélite y para cualquier otro proyecto.
+`origin/main..main` sobrevive en tres lugares y siempre como instrucción de inspección, no como dato
+congelado: `/Users/user/IgoTech/docs/portafolio/README.md:98` y `:102`, y
+`/Users/user/IgoTech/memory/session_handover.md:60`.
+
+**Observaciones que no registro como hallazgo.**
+(a) El fixture reproduce la regla que enmascaraba, no el `.gitignore` real completo: sigue siendo una lista
+de diez líneas frente a las 39 de `.gitignore`, y omite la negación `!.env.example` (`.gitignore:32`).
+Comprobé que hoy no oculta nada —ninguna otra regla real casa ninguno de los nueve sondeos, y una negación
+sin patrón que negar no ignora nada—, y `AUD-014` ofrecía sembrar el archivo real como *alternativa*
+equivalente, no como requisito. Queda como riesgo de mantenimiento futuro: una regla genérica nueva en el
+`.gitignore` real volvería a quedar fuera del fixture. No justifica un `AUD-NNN`.
+(b) La columna de evidencia de `:34` redacta el `RED` como «`test_foundation` devolvió 0»; en esa condición
+quien devuelve `0` es el guard invocado dentro de la suite (`tests/test_foundation.sh:62-66`), y la suite
+falla con `expected exit 1, got 0` (`:68-71`). Es una atribución imprecisa del código de salida, no una
+sobreafirmación: la fila lo etiqueta como `RED` y su cláusula causal —«porque `.env.local` seguía cubierto
+por `*.local`»— describe con exactitud el modo de falla que motivó el hallazgo. Sin Bash no puedo
+reproducir qué comando emitió ese `0`, y no registro como defecto una redacción cuyo significado es
+unívoco.
+(c) `docs/operaciones/codex-desktop-mobile.md:94` conserva, en el registro fechado del 2026-08-31, la
+comprobación `git ls-files -- .env .env.local .env.example`, anterior al cambio de representante. Es un
+registro histórico exacto de lo que aquella sesión ejecutó; reescribirlo sería falsearlo.
+(d) `/Users/user/IgoTech/memory/session_handover.md:64` conserva
+`FUNDACION_LISTA_PARA_VALIDACION_HUMANA` dentro del bloque fechado 2026-08-31 de handoffs resueltos,
+mientras el DELTA del 2026-09-01 (`:19-26`) lleva el estado vigente; narrativa fechada y superada, ya
+observada en la corrida anterior. Ninguna de las cuatro justifica un `AUD-NNN`.
+
+**Método y limitaciones.** **Corrida real de Claude Code, sin subagentes y sin Bash**, desde
+`/Users/user/proyectos/IA-Sin-Barreras/.worktrees/fundacion-operativa`. Sólo se usaron `Read`, `Glob`,
+`Grep` y `Edit`; no se usó red, MCP ni subagentes. La única escritura fue este append estricto al final de
+`docs/auditoria/CLAUDE-OUTBOX.md`: no se reemplazó, borró, reordenó ni normalizó ningún byte previo, no se
+tocó `docs/auditoria/pendientes.md` ni `_objetos-cerrados.md`, y no se modificó ningún otro archivo de este
+repositorio ni de IgoTech. Consecuencias explícitas: **(1)** no ejecuté `bash tests/test_foundation.sh`,
+`bash scripts/check_foundation.sh`, `git check-ignore`, `npm run build` ni `cierre_check.py`; lo que afirmo
+sobre el guard, la prueba y la semántica de `gitignore` está verificado **por lectura del código**, no por
+ejecución —incluida la afirmación de que ninguna regla real distinta de `.env.*` casa `.env.production`, que
+razono sobre la semántica documentada de `gitignore` y no sobre una corrida—. **(2)** No ejecuté Git: no vi
+diffs, no verifiqué HEAD, rama, remoto ni ningún commit; audité el estado resultante del árbol. Los dos
+`git check-ignore` y las dos suites verdes que reporta `:34` **no los reproduje**: los tomo como declarados
+por Codex. **(3)** No observé ninguna interfaz de Codex Desktop, ninguna pantalla `Settings → Connections`,
+ningún QR ni ninguna lectura desde móvil, y **no observé la confirmación del responsable**: la tomo como
+dato declarado y fechado por el proyecto. **(4)** No leí `/Users/user/AGENDA-MAESTRO.md`: queda fuera de los
+directorios autorizados, de modo que no sé si la Agenda quedó alineada; sigue valiendo lo dicho en las dos
+corridas anteriores.
+
+**Estado de Desktop, Remote y Cloud.** Esta corrida no observó ninguna interfaz, por lo que no declara
+`VERIFICADO` ni `NO_DISPONIBLE_POR_ROLLOUT` para ninguno. En el árbol, Desktop y Remote móvil constan
+`CONFIRMADO_POR_RESPONSABLE` con fila fechada del 2026-09-01
+(`docs/operaciones/codex-desktop-mobile.md:103-104`, `memory/project_estado_real.md:8-9`) y Cloud sigue
+opcional `BLOQUEADO` (`docs/operaciones/codex-desktop-mobile.md:97`, `memory/project_estado_real.md:10`).
+
+**Veredicto. Constancia limpia: cero `crítico`, cero `alto`, cero `medio`, cero `bajo`.** No abro ningún
+`AUD-NNN` en esta corrida; el último ID del outbox sigue siendo **`AUD-016`**. La resolución de `AUD-016` se
+sostiene, su fila de ledger no sobreafirma, la de `AUD-015` sigue alineada en las cinco superficies y en su
+registro fechado, e IgoTech conserva `origin/main..main` como instrucción sin reintroducir `ahead 2`. El
+gate de `.claude/commands/auditar.md:18` no queda incumplido por severidad: `AUD-001`…`AUD-016` tienen
+resolución registrada en `docs/auditoria/pendientes.md:19-34`. Reconozco como estado máximo alcanzable
+**`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`**, y nada por encima.
+
+**No se declara `FUNDACION_COMPLETA`**, y esta constancia no la habilita. Búsqueda de control sobre el
+repositorio, excluyendo este outbox: las cuatro menciones vivas son condicionales o negadas
+—`memory/session_handover.md:24`, `memory/project_estado_real.md:16`, `README.md:13` y
+`docs/superpowers/plans/2026-08-31-fundacion-operativa.md:459`—; ningún archivo la declara alcanzada.
+Siguen abiertas y ajenas a la auditoría la decisión de integrar `feature/fundacion-operativa` a `main`
+mediante `superpowers:finishing-a-development-branch` con repetición de gates desde la ruta canónica, y la
+decisión explícita de publicación sabiendo que el push a `main` dispara `.github/workflows/deploy.yml`;
+sólo después, Fase 0.
+
+**Siguiente paso que corresponde a Codex.** Ninguno derivado de esta corrida: no hay hallazgo nuevo que
+reproducir ni refutar. Lo que sigue es humano —integración y publicación bajo gate externo—, y su
+resolución no se escribe en este archivo.
+
+*Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
+subagentes y sin Bash; el único archivo modificado durante esta auditoría fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, y sólo por append al final.*

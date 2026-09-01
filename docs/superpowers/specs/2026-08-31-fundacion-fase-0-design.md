@@ -1,9 +1,14 @@
 # IA Sin Barreras — Fundación operativa y Fase 0 de investigación
 
 **Fecha:** 2026-08-31
-**Estado:** DISEÑO APROBADO EN CONVERSACIÓN · pendiente revisión del documento
+**Estado:** FUNDACIÓN IMPLEMENTADA Y CERRADA TÉCNICAMENTE · Tasks 1–6 ejecutadas; integración/publicación y Fase 0 pendientes
 **Responsable:** Camilo Rincón
 **Alcance:** fundación del proyecto + investigación profesional de referentes
+
+> **Cierre de ejecución (2026-09-01):** el enrolamiento y la migración ya ocurrieron y no se deben
+> reejecutar; los pasos y comandos correspondientes del plan son registro histórico. Desktop y Remote
+> fueron confirmados por el responsable, lo cual sólo habilita el gate externo de integración/publicación.
+> No hay integración, publicación ni Fase 0 ejecutadas o autorizadas por esa confirmación.
 
 ---
 
@@ -480,6 +485,11 @@ Móvil / Remote ────────┤
 ## 15. Verificación y criterios de aceptación
 
 ### Fundación
+
+La fundación está **implementada y cerrada técnicamente**: las Tasks 1–6 quedaron ejecutadas y su
+trazabilidad vive en el plan y el ledger SDD. La confirmación del responsable sobre Desktop/Remote abre
+solamente el gate de integración/publicación; antes de Fase 0 debe decidirse expresamente esa integración
+con `finishing-a-development-branch`, sin merge ni push implícitos. Cloud permanece opcional.
 
 - Repositorio en `/Users/user/proyectos/IA-Sin-Barreras`.
 - Historial, rama y remoto conservados.

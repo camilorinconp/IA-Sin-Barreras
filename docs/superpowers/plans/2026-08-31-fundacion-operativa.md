@@ -1,6 +1,6 @@
 # Fundación operativa de IA Sin Barreras — Plan de implementación
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Estado de ejecución (2026-09-01): FUNDACIÓN IMPLEMENTADA Y CERRADA TÉCNICAMENTE.** Las Tasks 1–6 y sus 36 pasos se ejecutaron y están registrados como históricos (`[x]`). No se reejecutan el enrolamiento ni la migración: sus comandos quedan como evidencia reproducible, no como instrucciones vigentes. La confirmación posterior del responsable sobre Desktop/Remote sólo habilita el gate de integración; no autoriza integración, publicación ni Fase 0.
 
 **Goal:** Dejar IA Sin Barreras migrado, enrolado y operable como laboratorio público de IA aplicada, con GitHub como fuente única y un canal verificable de autoría Codex/auditoría Claude.
 
@@ -64,6 +64,8 @@
 
 ### Task 1: Enrolar el repositorio en la matriz antes del movimiento
 
+> **Histórico cerrado:** esta tarea se ejecutó antes de la migración. No volver a enrolar ni aplicar sus comandos sobre el estado actual.
+
 **Files:**
 - Modify: `/Users/user/IgoTech/.claude/skills/igotech-crossrepo/fleet.repos`
 - Modify: `/Users/user/IgoTech/README.md`
@@ -77,7 +79,7 @@
 - Consumes: DT-026, DT-041 y el contrato de marca de la especificación.
 - Produces: alias `iasinbarreras`, `agenda_key: "IA Sin Barreras — laboratorio público de IA aplicada"` y ruta pre-migración reconocida por el migrador.
 
-- [ ] **Step 1: Capturar el estado inicial y demostrar que el proyecto aún no está enrolado**
+- [x] **Step 1: Capturar el estado inicial y demostrar que el proyecto aún no está enrolado**
 
 Run:
 
@@ -91,7 +93,7 @@ rg -n "IA-Sin-Barreras|IA Sin Barreras|iasinbarreras" \
 
 Expected: no entrada canónica completa en los cuatro registros; las menciones históricas no cuentan como enrolamiento.
 
-- [ ] **Step 2: Añadir el contrato de enrolamiento con cambios selectivos**
+- [x] **Step 2: Añadir el contrato de enrolamiento con cambios selectivos**
 
 Usar estos valores exactos en todos los registros:
 
@@ -109,7 +111,7 @@ client_first: true
 
 La decisión técnica debe declarar: Camilo Rincón es la voz visible; IA Sin Barreras es el laboratorio público; IgoTech implementa profesionalmente; no existe autorización para infraestructura SaaS multi-tenant.
 
-- [ ] **Step 3: Verificar que las llaves concuerdan antes de migrar**
+- [x] **Step 3: Verificar que las llaves concuerdan antes de migrar**
 
 Run:
 
@@ -121,7 +123,7 @@ rg -n "IA-Sin-Barreras|iasinbarreras" /Users/user/IgoTech/docs/portafolio/guard/
 
 Expected: las tres búsquedas encuentran exactamente la identidad acordada.
 
-- [ ] **Step 4: Ejecutar los checks de la matriz**
+- [x] **Step 4: Ejecutar los checks de la matriz**
 
 Run:
 
@@ -132,7 +134,7 @@ python3 /Users/user/IgoTech/scripts/cierre_check.py --repo /Users/user/IgoTech
 
 Expected: pruebas del hook pasan; cualquier hallazgo preexistente queda distinguido de los cambios de esta tarea.
 
-- [ ] **Step 5: Commit selectivo de la matriz**
+- [x] **Step 5: Commit selectivo de la matriz**
 
 ```bash
 git -C /Users/user/IgoTech add \
@@ -145,6 +147,8 @@ Registrar la actualización de `AGENDA-MAESTRO.md` como documento global; no inc
 
 ### Task 2: Migrar el repositorio con gates de seguridad
 
+> **Histórico cerrado:** esta tarea movió el repositorio a la ruta canónica. No volver a ejecutar dry-run, migración ni reescrituras contra la ruta antigua.
+
 **Files:**
 - Move: `/Users/user/proyectoslovable/IA-Sin-Barreras` → `/Users/user/proyectos/IA-Sin-Barreras`
 - Modify: `/Users/user/IgoTech/scripts/pii_scan_portafolio.sh:37`
@@ -154,7 +158,7 @@ Registrar la actualización de `AGENDA-MAESTRO.md` como documento global; no inc
 - Consumes: alias y ruta registrados por Task 1.
 - Produces: repositorio Git funcional en la ruta canónica con remoto, rama e historial intactos.
 
-- [ ] **Step 1: Verificar precondiciones destructivas**
+- [x] **Step 1: Verificar precondiciones destructivas**
 
 Run:
 
@@ -167,7 +171,7 @@ test ! -e /Users/user/proyectos/IA-Sin-Barreras
 
 Expected: salida de estado vacía, rama `main`, remoto GitHub esperado y destino inexistente. Si alguna condición falla, detener esta tarea sin mover archivos.
 
-- [ ] **Step 2: Ejecutar el dry-run oficial**
+- [x] **Step 2: Ejecutar el dry-run oficial**
 
 Run:
 
@@ -178,7 +182,7 @@ SRC_ROOT=/Users/user/proyectoslovable \
 
 Expected: origen y destino correctos, repositorio limpio y los registros de Task 1 incluidos en el plan de reescritura.
 
-- [ ] **Step 3: Ejecutar la migración oficial**
+- [x] **Step 3: Ejecutar la migración oficial**
 
 Run:
 
@@ -189,7 +193,7 @@ SRC_ROOT=/Users/user/proyectoslovable \
 
 Expected: `OK` para movimiento, reescritura de registros y verificaciones; no se crea symlink en la ruta anterior.
 
-- [ ] **Step 4: Corregir la referencia operativa que no cubra el migrador**
+- [x] **Step 4: Corregir la referencia operativa que no cubra el migrador**
 
 Cambiar en `pii_scan_portafolio.sh`:
 
@@ -205,7 +209,7 @@ por:
 
 No modificar `docs/portafolio/2026-07-24-barrido-pii-documentacion-codigo.md`; es evidencia histórica fechada.
 
-- [ ] **Step 5: Verificar identidad e inexistencia de la ruta antigua**
+- [x] **Step 5: Verificar identidad e inexistencia de la ruta antigua**
 
 Run:
 
@@ -221,7 +225,7 @@ rg -n "/Users/user/proyectoslovable/IA-Sin-Barreras" \
 
 Expected: repo nuevo válido, ruta vieja ausente, commit de diseño visible, remoto conservado y cero referencias operativas antiguas.
 
-- [ ] **Step 6: Commit selectivo de la reescritura central**
+- [x] **Step 6: Commit selectivo de la reescritura central**
 
 ```bash
 git -C /Users/user/IgoTech add \
@@ -252,11 +256,11 @@ git -C /Users/user/IgoTech commit -m "chore: migrar ruta de IA Sin Barreras"
 - Consumes: posicionamiento aprobado y `agenda_key` de Task 1.
 - Produces: `scripts/check_foundation.sh` con código de salida 0/1 y un `project.yml` consumible por `cierre_check.py`.
 
-- [ ] **Step 1: Escribir primero la prueba del verificador**
+- [x] **Step 1: Escribir primero la prueba del verificador**
 
 Crear `tests/test_foundation.sh` con casos en un directorio temporal: estructura completa devuelve 0; ausencia de `AGENTS.md` devuelve 1; `.env` no excluido devuelve 1; `CLAUDE-OUTBOX.md` ausente devuelve 1. La prueba debe copiar el script al fixture y ejecutar `bash` sin tocar el repo real.
 
-- [ ] **Step 2: Ejecutar la prueba y confirmar el fallo inicial**
+- [x] **Step 2: Ejecutar la prueba y confirmar el fallo inicial**
 
 Run:
 
@@ -266,7 +270,7 @@ bash tests/test_foundation.sh
 
 Expected: FAIL porque `scripts/check_foundation.sh` aún no existe.
 
-- [ ] **Step 3: Implementar el verificador mínimo**
+- [x] **Step 3: Implementar el verificador mínimo**
 
 El script debe comprobar exactamente:
 
@@ -279,7 +283,7 @@ required=(AGENTS.md CLAUDE.md README.md DECISIONES-TECNICAS.md project.yml \
 
 Debe usar `git check-ignore -q .env`, `git check-ignore -q data/raw/example.json` y `git check-ignore -q data/transcripts/example.txt`; acumular errores legibles; terminar en 1 si existe alguno y en 0 con `foundation: OK` si no existe.
 
-- [ ] **Step 4: Crear los índices y manifiesto**
+- [x] **Step 4: Crear los índices y manifiesto**
 
 `project.yml` debe incluir:
 
@@ -300,11 +304,11 @@ gates:
 
 `AGENTS.md` enlaza spec, plan, posicionamiento, memoria, auditoría y operaciones. `CLAUDE.md` enlaza los mismos documentos y declara que Claude solo modifica `docs/auditoria/CLAUDE-OUTBOX.md`. Ninguno duplica el contenido enlazado. Crear también los cuatro archivos de auditoría con título, propósito y estado inicial `SIN_HALLAZGOS`; Task 4 añade y prueba el protocolo completo.
 
-- [ ] **Step 5: Crear memoria, comandos y tablero ejecutivo**
+- [x] **Step 5: Crear memoria, comandos y tablero ejecutivo**
 
 `README.md` debe mostrar: propósito, promesa editorial, estado actual `Fundación`, siguiente gate `Fase 0`, enlaces a documentos y comandos de build. `inicio.md` lee `project.yml`, `memory/session_handover.md`, `memory/project_estado_real.md`, auditoría abierta y la spec. `cierre.md` ejecuta gates, actualiza las dos memorias, registra máximo 3–4 líneas en Agenda, revisa auditoría y hace commit selectivo.
 
-- [ ] **Step 6: Endurecer exclusiones**
+- [x] **Step 6: Endurecer exclusiones**
 
 Añadir a `.gitignore`:
 
@@ -322,7 +326,7 @@ docs/fase-0/evidencias/crudo/
 
 `.env.example` declara, sin valores, `YOUTUBE_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` y `OBSIDIAN_VAULT_PATH`.
 
-- [ ] **Step 7: Ejecutar pruebas, build y guard**
+- [x] **Step 7: Ejecutar pruebas, build y guard**
 
 Run:
 
@@ -336,7 +340,7 @@ python3 /Users/user/IgoTech/scripts/cierre_check.py --repo /Users/user/proyectos
 
 Expected: pruebas y verificador pasan, Vite compila y el guard no reporta P0 atribuible al nuevo contrato.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add AGENTS.md CLAUDE.md README.md DECISIONES-TECNICAS.md project.yml .env.example .gitignore \
@@ -358,7 +362,7 @@ git commit -m "chore: fundar operación de IA Sin Barreras"
 - Consumes: `project.yml.audit_outbox` y `audit_ledger`.
 - Produces: hallazgos `AUD-NNN` interpretables por `check_auditoria()` y objetos con estados del flujo aprobado.
 
-- [ ] **Step 1: Añadir pruebas de convención y propiedad**
+- [x] **Step 1: Añadir pruebas de convención y propiedad**
 
 La prueba debe exigir que `CLAUDE-OUTBOX.md` documente el encabezado exacto:
 
@@ -368,21 +372,21 @@ La prueba debe exigir que `CLAUDE-OUTBOX.md` documente el encabezado exacto:
 
 y que `pendientes.md` documente los estados `APLICADO`, `DESCARTADO` y `AGENDADO`.
 
-- [ ] **Step 2: Ejecutar la prueba y confirmar el fallo**
+- [x] **Step 2: Ejecutar la prueba y confirmar el fallo**
 
 Run: `bash tests/test_foundation.sh`
 
 Expected: FAIL por ausencia de los archivos y convenciones.
 
-- [ ] **Step 3: Crear el protocolo y las bandejas**
+- [x] **Step 3: Crear el protocolo y las bandejas**
 
 `README.md` debe fijar el flujo `BORRADOR → EN_AUDITORIA → CORREGIDO | REFUTADO_CON_EVIDENCIA → APROBADO`, propiedad de archivos, evidencia mínima y prohibición de cierre silencioso. El outbox inicia con instrucciones y sin hallazgos inventados. El ledger contiene columnas `ID | severidad | estado | resolución | evidencia | fecha`.
 
-- [ ] **Step 4: Crear el comando del auditor**
+- [x] **Step 4: Crear el comando del auditor**
 
 `.claude/commands/auditar.md` ordena: leer objeto y fuentes; reproducir afirmaciones; escribir solo en `CLAUDE-OUTBOX.md`; asignar ID monotónico; citar `ruta:línea`; no reescribir el objeto; no marcar aprobación si queda un crítico/alto sin resolución.
 
-- [ ] **Step 5: Verificar el gate real**
+- [x] **Step 5: Verificar el gate real**
 
 Run:
 
@@ -393,7 +397,7 @@ python3 /Users/user/IgoTech/scripts/cierre_check.py --repo /Users/user/proyectos
 
 Expected: canal presente y versionable; cero hallazgos críticos/altos sin estado.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add docs/auditoria .claude/commands/auditar.md tests/test_foundation.sh
@@ -401,6 +405,8 @@ git commit -m "feat: establecer auditoría independiente de Claude"
 ```
 
 ### Task 5: Conectar la operación Desktop, móvil y Cloud sin declarar éxitos falsos
+
+> **Cerrada técnicamente:** las comprobaciones se ejecutaron; Desktop y Remote fueron confirmados por el responsable. Esa confirmación habilita únicamente el gate posterior de integración/publicación. Cloud sigue opcional y no hay integración, publicación ni Fase 0 ejecutadas.
 
 **Files:**
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/operaciones/codex-desktop-mobile.md`
@@ -411,27 +417,27 @@ git commit -m "feat: establecer auditoría independiente de Claude"
 - Consumes: repo migrado, GitHub y misma cuenta/workspace en Desktop y móvil.
 - Produces: verificación fechada con estados `VERIFICADO`, `NO_DISPONIBLE_POR_ROLLOUT` o `BLOQUEADO`, nunca una conexión inferida.
 
-- [ ] **Step 1: Documentar la web local conservada**
+- [x] **Step 1: Documentar la web local conservada**
 
 Mover las instrucciones técnicas útiles del README anterior a `docs/operaciones/web-local.md`: `npm ci`, `npm run dev`, `npm run build` y despliegue actual. No cambiar componentes ni estilos.
 
-- [ ] **Step 2: Crear el runbook de Codex**
+- [x] **Step 2: Crear el runbook de Codex**
 
 Documentar las acciones exactas: abrir `/Users/user/proyectos/IA-Sin-Barreras` en Desktop; verificar `git remote -v`; en `Settings → Connections → Control this Mac or PC` revisar Remote; emparejar QR desde móvil con la misma cuenta/workspace; mantener Mac despierto y Desktop abierto; ejecutar desde móvil una lectura de `README.md`; verificar que no se envían `.env` ni crudos a Cloud.
 
-- [ ] **Step 3: Ejecutar la comprobación manual de Desktop**
+- [x] **Step 3: Ejecutar la comprobación manual de Desktop**
 
 Expected evidence: fecha, versión de la app, ruta visible y una captura o nota de lectura correcta del commit actual. Registrar `VERIFICADO` solo si la ruta abierta coincide exactamente.
 
-- [ ] **Step 4: Ejecutar la comprobación manual de Remote**
+- [x] **Step 4: Ejecutar la comprobación manual de Remote**
 
 Si el control aparece, emparejar y pedir desde móvil `git status --short` en el repo; registrar el resultado sin secretos. Si no aparece, registrar `NO_DISPONIBLE_POR_ROLLOUT`, fecha y pantalla revisada. No sustituir Remote por una sincronización manual.
 
-- [ ] **Step 5: Verificar la ruta opcional de Cloud**
+- [x] **Step 5: Verificar la ruta opcional de Cloud**
 
 Confirmar que GitHub contiene el commit actual y que el entorno no depende de secretos para `npm run build`. Si Cloud no se configura en esta sesión, registrar `BLOQUEADO` con la acción exacta `conectar el repositorio GitHub desde Codex Cloud`; esto no bloquea Desktop ni Fase 0 local.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add docs/operaciones memory/project_estado_real.md README.md
@@ -439,6 +445,8 @@ git commit -m "docs: definir operación Codex desktop y móvil"
 ```
 
 ### Task 6: Cerrar técnicamente la fundación y preparar la validación humana
+
+> **Cerrada:** sus pasos son históricos y no ordenan trabajo nuevo. El siguiente trabajo permitido es el gate externo de integración/publicación; no autoriza merge, push ni Fase 0 por sí mismo.
 
 **Files:**
 - Modify: `/Users/user/proyectos/IA-Sin-Barreras/memory/session_handover.md`
@@ -450,15 +458,15 @@ git commit -m "docs: definir operación Codex desktop y móvil"
 - Consumes: Tasks 1–5 verificadas.
 - Produces: estado `FUNDACION_LISTA_PARA_VALIDACION_HUMANA` o lista explícita de gates pendientes; entrada preparada para el plan de Fase 0. `FUNDACION_COMPLETA` exige además Desktop/Remote verificados e integración aprobada.
 
-- [ ] **Step 1: Solicitar auditoría de la fundación a Claude**
+- [x] **Step 1: Solicitar auditoría de la fundación a Claude**
 
 Objeto: spec, este plan, `project.yml`, índices, exclusiones, migración y runbook. Claude escribe solo en su outbox.
 
-- [ ] **Step 2: Resolver hallazgos con evidencia**
+- [x] **Step 2: Resolver hallazgos con evidencia**
 
 Por cada `AUD-NNN` crítico/alto, añadir una fila en `pendientes.md` con uno de los tres estados válidos y la evidencia. Un hallazgo `AGENDADO` conserva responsable y fecha objetivo; no se llama aprobado al objeto si el riesgo invalida un criterio de aceptación.
 
-- [ ] **Step 3: Ejecutar la verificación final**
+- [x] **Step 3: Ejecutar la verificación final**
 
 Run:
 
@@ -473,14 +481,14 @@ git diff --check
 
 Expected: árbol limpio antes de nuevos cambios o únicamente los archivos de cierre; tests/build verdes; cero P0; diff sin errores de whitespace.
 
-- [ ] **Step 4: Actualizar memoria y agenda**
+- [x] **Step 4: Actualizar memoria y agenda**
 
 `project_estado_real.md` distingue lo verificado de lo bloqueado. `session_handover.md` fija como
 siguiente acción: no iniciar Fase 0; primero validar Desktop/Remote y luego integrar y decidir
 publicación mediante `finishing-a-development-branch`. Sólo después se ejecuta
 `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`. Agenda recibe 3–4 líneas máximo.
 
-- [ ] **Step 5: Commit selectivo y gate externo de integración**
+- [x] **Step 5: Commit selectivo y gate externo de integración**
 
 ```bash
 git add docs/auditoria memory/session_handover.md memory/project_estado_real.md
