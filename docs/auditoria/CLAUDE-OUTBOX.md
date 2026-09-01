@@ -743,3 +743,191 @@ este archivo.
 
 *Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
 subagentes y sin shell.*
+
+---
+
+# Sexta corrida — revalidación independiente FINAL sobre objetos congelados (Task 6 review R2)
+
+## Constancia de auditoría enfocada — 2026-09-01
+
+**Identidad congelada del objeto.** Los cuatro identificadores siguientes son la **identidad pre-outbox
+suministrada por Codex** inmediatamente antes de esta corrida. **No los recalculé**: esta corrida no usó
+shell, así que no puedo confirmar ni desmentir ninguno; los copio exactamente como me fueron entregados y
+los uso sólo como etiqueta del estado auditado.
+
+- HEAD pre-outbox de IA Sin Barreras: `bb151b63f8a0956fce18f8ec905b4a85b7397fa5`
+- HEAD de IgoTech: `f8210ed12a59cbb58986c8540669b9709c4b42be`
+- SHA-256 de la fila UTF-8 exacta de IA Sin Barreras en la Agenda, incluido su LF final:
+  `d784af06304034a176fb6904e121185687e4deb9ce3ecf62c344584257a534bc`
+- SHA-256 del archivo `/Users/user/AGENDA-MAESTRO.md` completo:
+  `893ca627107a381a89cc7c7905c98787177e5a2580b24e856c65bc0f7ffbb4bf`
+
+«Pre-outbox» es literal: al añadir esta constancia dejo el árbol con una modificación no confirmada sobre
+ese HEAD, que es exactamente el único cambio que esta corrida produce. Los dos hashes de la Agenda siguen
+siendo válidos después de mi edición, porque no toqué la Agenda.
+
+**Alcance.** Sexta corrida, independiente y final. Leí primero y completo `.claude/commands/auditar.md` y
+seguí su procedimiento. Objetos auditados: `README.md`, `memory/project_estado_real.md`,
+`memory/session_handover.md`, `docs/superpowers/plans/2026-08-31-fundacion-operativa.md`,
+`docs/auditoria/pendientes.md`, el brief ignorado
+`.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-brief.md`,
+`/Users/user/IgoTech/memory/session_handover.md`, `/Users/user/IgoTech/docs/portafolio/README.md` y
+`/Users/user/AGENDA-MAESTRO.md`. Como contraste leí `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`
+(Step 6), `docs/operaciones/codex-desktop-mobile.md` (registro de comprobación),
+`.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-report.md` y `…/progress.md`. **No es una
+reauditoría del objeto completo ni de AUD-001 a AUD-011**: esas resoluciones se verificaron en las corridas
+segunda a quinta y aquí sólo se reexaminan donde los criterios de esta corrida las tocan.
+
+**Resultado por criterio.**
+
+- **(1) Redacción estable, sin conteos autorreferenciales en objetos persistentes — cumplido.** Ninguno de
+  los seis objetos persistentes cuenta constancias ni corridas. `README.md:13`,
+  `memory/session_handover.md:8`, `memory/project_estado_real.md:5`,
+  `/Users/user/IgoTech/memory/session_handover.md:8-9`, `/Users/user/IgoTech/docs/portafolio/README.md:70`
+  y `/Users/user/AGENDA-MAESTRO.md:14` usan la misma fórmula invariante —«auditoría Claude iterativa
+  cerrada» más «última reauditoría en verde»— sin cifra que caduque al escribirse la constancia siguiente.
+  Verificación de control: búsqueda de `constancias?`, `corridas?`, `cuatro`, `cinco` y `seis` sobre el
+  repositorio excluyendo `node_modules/`: **cero coincidencias fuera de este outbox** y de los artefactos
+  ignorados bajo `.superpowers/`. **Esto cierra la salvedad temporal que declaré en mi cuarta y quinta
+  constancias**: aquellas afirmaciones de la Agenda eran anticipatorias y sólo quedaban exactas al
+  escribirlas yo; la redacción actual ya no depende de eso, y por primera vez esta corrida no vuelve cierta
+  ninguna afirmación por el hecho de existir.
+- **(2) Estado `FUNDACION_LISTA_PARA_VALIDACION_HUMANA` — cumplido y uniforme.** Consta en los seis objetos
+  persistentes: `README.md:13`, `memory/project_estado_real.md:5`, `memory/session_handover.md:7`,
+  `/Users/user/IgoTech/memory/session_handover.md:8` y `:129`,
+  `/Users/user/IgoTech/docs/portafolio/README.md:70`, `/Users/user/AGENDA-MAESTRO.md:14`; y como `Produces`
+  del plan (`docs/superpowers/plans/2026-08-31-fundacion-operativa.md:451`). Ninguno declara un estado
+  superior.
+- **(3) AUD-001..AUD-011 `APLICADO` donde corresponde — cumplido.** `docs/auditoria/pendientes.md:19-29`
+  tiene once filas, IDs monotónicos y únicos de `AUD-001` a `AUD-011`, sin huecos ni repeticiones, todas en
+  `APLICADO` —uno de los tres estados válidos de `:9-11`— y con evidencia citada. Los tres `alto` (AUD-001,
+  AUD-002, AUD-003) tienen resolución registrada, que es lo que exige `.claude/commands/auditar.md:18`. El
+  rango coincide con lo que declaran `/Users/user/IgoTech/memory/session_handover.md:11`,
+  `memory/session_handover.md:8`, `memory/project_estado_real.md:5` y `/Users/user/AGENDA-MAESTRO.md:14`:
+  **los cuatro dicen ahora `AUD-001..AUD-011`**, sin el desfase de un ID que registré como observación en mi
+  quinta constancia. Esa observación queda cerrada.
+- **(4) Auditoría iterativa cerrada, última reauditoría verde y puntero al outbox — cumplido.** Los tres
+  elementos aparecen juntos en `README.md:13` («ver `docs/auditoria/CLAUDE-OUTBOX.md`»),
+  `memory/project_estado_real.md:5` (columna de evidencia, mismo puntero), `memory/session_handover.md:8`
+  («el detalle de corridas vive en `docs/auditoria/CLAUDE-OUTBOX.md`»),
+  `/Users/user/IgoTech/memory/session_handover.md:8-10` (puntero portable
+  `IA-Sin-Barreras:docs/auditoria/CLAUDE-OUTBOX.md`, sin `$HOME`) y `/Users/user/AGENDA-MAESTRO.md:14` («ver
+  outbox»). `/Users/user/IgoTech/docs/portafolio/README.md:70` declara «auditoría Claude iterativa cerrada y
+  última reauditoría verde, sin auditoría pendiente» y remite a `project.yml`, al handover y a la spec. «Sin
+  trabajo de auditoría pendiente» es exacto: el ledger no deja hallazgo sin estado y esta corrida no abre
+  ninguno.
+- **(5) Desktop, Remote y Cloud `BLOQUEADO` — cumplido.** `docs/operaciones/codex-desktop-mobile.md:90`
+  (Desktop: «No se abrió la interfaz… ni se observó versión, ruta visible o lectura del commit»), `:91`
+  (Remote móvil: «No se observó **Settings → Connections → Control this Mac or PC**, QR ni una lectura
+  móvil… por eso no se puede afirmar rollout ausente») y `:92` (Cloud), con acción de cierre en cada fila;
+  `memory/project_estado_real.md:8-10`, donde Cloud consta además como **opcional**; y como bloqueos en
+  `README.md:13`, `memory/session_handover.md:17` y `/Users/user/AGENDA-MAESTRO.md:14`. Esta corrida no
+  observó la interfaz de Codex Desktop, no observó `Settings → Connections`, no observó emparejamiento por
+  QR y no observó ninguna lectura ejecutada desde el móvil. Sin esa evidencia de interfaz **no procede**
+  `VERIFICADO` ni `NO_DISPONIBLE_POR_ROLLOUT`.
+- **(6) Secuencia única Desktop/Remote → `finishing-a-development-branch` → sólo entonces Fase 0 —
+  cumplida, sin segunda ruta.** Los tres tramos y su orden coinciden en `README.md:13`;
+  `memory/session_handover.md:24` («No iniciar Fase 0 todavía…») y `:32` («Sólo después se habilita el plan
+  de Fase 0; sin merge ni push implícitos»); `memory/project_estado_real.md:6` y `:11`;
+  `docs/superpowers/plans/2026-08-31-fundacion-operativa.md:478-481` (Step 4, ya corregido) y `:490-496`
+  (Step 5); `/Users/user/IgoTech/memory/session_handover.md:13-14` y `:128-131`;
+  `/Users/user/IgoTech/docs/portafolio/README.md:70`; `/Users/user/AGENDA-MAESTRO.md:14`; y el reporte
+  ignorado `task-6-report.md:183-187`. **Ningún objeto ofrece una ruta alternativa que anteponga Fase 0.**
+  Control: `Fase 0`/`fase-0` en el plan aparece en `:11`, `:305`, `:320`, `:432`, `:451`, `:478` y `:480`, y
+  ninguna fija ya una siguiente acción que la anteponga. La decisión de publicación queda **dentro** del
+  tramo de integración, no fuera: `plan:493-496` y
+  `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md:831-836` la condicionan al efecto de
+  `.github/workflows/deploy.yml`.
+- **(7) Brief ignorado `SUPERSEDIDO — NO EJECUTAR` — cumplido.**
+  `.superpowers/sdd/2026-08-31-fundacion-operativa/task-6-brief.md:1` sigue abriendo, antes del título y en
+  la primera línea del archivo, con «SUPERSEDIDO — NO EJECUTAR — plan canónico corregido:
+  `docs/superpowers/plans/2026-08-31-fundacion-operativa.md`». El contenido histórico permanece sin
+  reescribir, que es lo correcto para un artefacto fechado: `:13` conserva «Produces: estado
+  `FUNDACION_COMPLETA`», `:40` conserva el Step 4 con la secuencia vieja y `:42-48` conserva «Step 5: Commit
+  y push» con `git push origin main` (`:47`). Ninguno es instrucción vigente: verifiqué que el destino del
+  remitente es la versión corregida —`plan:478-481`, `:490` («Task 6 no hace merge ni push») y `:451`—, no
+  otra copia.
+- **(8) Ninguna afirmación de publicación ni instrucción vigente de merge/push — cumplido en lo
+  documental.** Búsqueda de `git push`, `push origin` y `git merge` sobre el repositorio excluyendo
+  `node_modules/`: las únicas coincidencias son **citas históricas dentro de este outbox**; ningún plan,
+  runbook, índice ni archivo de memoria contiene una. Las rutas ocultas quedan fuera de esa búsqueda y las
+  leí directamente: el `git push origin main` del brief está bajo la cabecera `SUPERSEDIDO — NO EJECUTAR`, y
+  `progress.md:29` conserva la atribución histórica «deferred to Task 6, whose Step 5 explicitly owns
+  `git push origin main`» dentro de una entrada fechada del ledger de ejecución, con `:18` registrando que
+  «push is an external side effect and remains separately gated at execution time». En positivo, los
+  registros niegan la publicación: `/Users/user/IgoTech/memory/session_handover.md:139-140` («IA Sin Barreras
+  conserva la feature y el `main` local **sin publicar**»), `:47-48` («`main` está **ahead 2**; la
+  integración/publicación queda pendiente bajo gate externo, sin ejecución asignada a **Task 6**»), `:131`
+  («La matriz no debe hacer merge ni push por cuenta del satélite»),
+  `/Users/user/IgoTech/docs/portafolio/README.md:98` y `:101-103`, `memory/project_estado_real.md:11` y
+  `:16`, y `task-6-report.md:9-10` («No se ejecutaron merge ni push»). **Lo que no puedo afirmar** está en
+  Limitaciones: no verifiqué la **ausencia de un merge o un push ejecutado**.
+- **(9) Contradicciones previas ausentes — confirmado.** Las que registré como observación en corridas
+  anteriores están resueltas o siguen siendo entradas fechadas sin efecto: el desfase de recuento
+  Agenda↔memoria desapareció (puntos 1 y 3); `plan:305` frente a `README.md:13` sigue siendo refinamiento y
+  no conflicto, porque Fase 0 continúa siendo el gate siguiente del proyecto; y
+  `docs/operaciones/codex-desktop-mobile.md:88` sigue citando el HEAD `7e57569` bajo la cabecera «Registro de
+  comprobación — 2026-08-31», con acción de cierre que manda repetirlo desde la ruta canónica. **Ausencia de
+  declaración `FUNDACION_COMPLETA`:** confirmada; fuera de este outbox todas las ocurrencias vivas son
+  negaciones o condicionales (`README.md:13`, `memory/project_estado_real.md:16`,
+  `memory/session_handover.md:17`, `plan:451`, `task-6-report.md:9`), y la única afirmativa sigue siendo
+  `task-6-brief.md:13`, dentro del documento marcado `SUPERSEDIDO — NO EJECUTAR` en su línea 1.
+
+**Hallazgos nuevos: ninguno.** Lo declaro sin matices: **cero hallazgos nuevos y cero hallazgos nuevos
+`crítico`/`alto`**, y **no se asigna ningún `AUD-NNN` en esta corrida**; el último ID sigue siendo
+`AUD-011`. El estado y la secuencia finales no presentan hallazgo nuevo de ninguna severidad.
+
+**Observaciones que no registro como hallazgo.**
+(a) `task-6-report.md:54` («seis ejecuciones CLI y cinco constancias»), `:101`, `:115` y `:127` conservan
+recuentos. No les asigno ID, y la razón es más fuerte que en mis constancias anteriores: el reporte es un
+artefacto de ejecución fechado y **fuera del índice de Git**, cierra un Task ya cerrado, es exacto en su
+instante de escritura y —a diferencia de antes— **ningún objeto persistente depende ya de esos recuentos**,
+porque todos adoptaron la redacción invariante. Que esta sexta constancia lo deje corto por una unidad es
+esperado y no altera ninguna decisión, instrucción ni gate.
+(b) `progress.md:29`, ya declarada en mi cuarta y quinta constancias, sigue igual y por lo mismo: entrada
+fechada de un ledger de ejecución ignorado, sin carácter imperativo.
+Ninguna de las dos justifica un `AUD-NNN`.
+
+**Método y limitaciones.** **Corrida real de Claude Code, sin subagentes y sin shell.** Trabajé desde
+`/Users/user/proyectos/IA-Sin-Barreras/.worktrees/fundacion-operativa`. Leí primero y completo
+`.claude/commands/auditar.md` y seguí su procedimiento: sólo se usaron `Read`, `Glob`, `Grep` y `Edit`, y la
+única edición fue la de este archivo, el único que Claude puede escribir. **Durante la auditoría no se
+modificó ningún otro archivo:** no se tocó el objeto auditado, `docs/auditoria/pendientes.md`,
+`_objetos-cerrados.md` ni ningún archivo de IgoTech o de la Agenda. No se usó red, MCP, subagentes ni
+herramientas fuera de esas cuatro. No se ejecutaron `bash tests/test_foundation.sh`,
+`bash scripts/check_foundation.sh`, `npm run build`, `cierre_check.py`, `agenda_row.py`, `sha256sum`,
+`git check-ignore`, `git log`, `git diff`, `git status` ni `git ls-remote`. Consecuencias explícitas, en
+orden de importancia: (1) **no verifiqué ninguno de los cuatro identificadores de la identidad congelada**
+—los dos HEAD y los dos SHA-256—, que declaro como dato suministrado, no observado; (2) **no verifiqué la
+ausencia de merge/push ejecutado**: lo verificado es que ningún documento vigente lo ordena, autoriza ni
+declara ejecutado, y la única constancia de que no ocurrió sigue siendo la declaración del propio ejecutor
+(`task-6-report.md:9-10`); (3) no reproduje las salidas de verificación que `task-6-report.md:120-153`
+transcribe —tests, build, `cierre_check`, `git ls-files`, el `main...HEAD = 0 6`—: leí su transcripción;
+(4) no verifiqué los commits de IgoTech citados en el reporte ni en el ledger, sólo el contenido resultante
+de los archivos; (5) el estado de rama y remoto proviene de registros fechados del objeto y de la matriz, no
+de observación directa; (6) mis búsquedas por defecto no alcanzan rutas ocultas ni ignoradas por Git, por lo
+que `.superpowers/` lo leí archivo por archivo. No se abrió ninguna interfaz ni se contactó ningún servicio
+externo.
+
+**Veredicto.** Los nueve criterios **se sostienen** sobre los objetos congelados de la identidad declarada
+arriba. **Cero hallazgos nuevos y cero `crítico`/`alto` nuevos.** Con AUD-001 a AUD-011 en `APLICADO` con
+evidencia verificable y sin hallazgo nuevo en esta corrida, **no queda hallazgo `crítico` ni `alto` sin
+resolución registrada**, de modo que el gate de `.claude/commands/auditar.md:18` no está incumplido por
+severidad. Reconozco como estado máximo alcanzable **`FUNDACION_LISTA_PARA_VALIDACION_HUMANA`**, y nada por
+encima de eso.
+
+**No se declara `FUNDACION_COMPLETA`**, y esta constancia no la habilita. **Gates externos que faltan**,
+todos ajenos a la auditoría: (1) proyecto visible en Codex Desktop con evidencia de interfaz; (2)
+disponibilidad de Remote móvil comprobada en pantalla, o rollout ausente registrado con evidencia; (3)
+Cloud —opcional— conectado o su bloqueo cerrado explícitamente; (4) validación humana de la fundación; (5)
+integración de `feature/fundacion-operativa` a `main` vía `superpowers:finishing-a-development-branch`,
+repitiendo los gates desde `/Users/user/proyectos/IA-Sin-Barreras`; (6) decisión explícita de publicación,
+sabiendo que el push a `main` dispara el workflow de GitHub Pages. Merge y push siguen fuera del alcance de
+Codex en este plan.
+
+**Siguiente paso que corresponde a Codex.** Ninguno derivado de esta corrida: no hay hallazgo nuevo que
+reproducir ni refutar, y el ciclo de auditoría sobre esta fundación queda cerrado por mi parte. Lo que sigue
+es humano —los seis gates de arriba—, y su resolución no se escribe en este archivo.
+
+*Horas de encabezado nominales; fecha real de la corrida, 2026-09-01. Corrida real de Claude Code, sin
+subagentes y sin shell; el único archivo modificado durante la auditoría fue este outbox.*
