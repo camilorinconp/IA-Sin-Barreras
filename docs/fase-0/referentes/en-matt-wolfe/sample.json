@@ -1,0 +1,134 @@
+{
+  "catalog_smaller_than_target": false,
+  "contrast_question": "¿Qué arquitectura canal–producto puede adaptarse éticamente y qué tácticas deben quedar fuera?",
+  "entries": [
+    {
+      "metrics_snapshot": {
+        "age_days": 678,
+        "comments": 1387,
+        "views": 3028832,
+        "views_per_day": 4467.30383480826
+      },
+      "rank_reason": "top_views, velocity, fill_by_views",
+      "strata": [
+        "top_views",
+        "velocity",
+        "fill_by_views"
+      ],
+      "video_id": "2V9VjbcjQuw"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 946,
+        "comments": 835,
+        "views": 1511495,
+        "views_per_day": 1597.7748414376322
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "aaKKN4X9QRA"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1322,
+        "comments": 1552,
+        "views": 1270170,
+        "views_per_day": 960.7942511346445
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "pc8ftlzB2D0"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 86,
+        "comments": 48,
+        "views": 1008473,
+        "views_per_day": 11726.43023255814
+      },
+      "rank_reason": "top_views, velocity, fill_by_views",
+      "strata": [
+        "top_views",
+        "velocity",
+        "fill_by_views"
+      ],
+      "video_id": "QzDCfJpVGN8"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1314,
+        "comments": 471,
+        "views": 919541,
+        "views_per_day": 699.802891933029
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "Vq3k6ju3Ax0"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1264,
+        "comments": 2125,
+        "views": 812044,
+        "views_per_day": 642.4398734177215
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "39YQFrmZhH4"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1226,
+        "comments": 976,
+        "views": 793402,
+        "views_per_day": 647.1468189233279
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "h3AhYJ8YVss"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1324,
+        "comments": 659,
+        "views": 692782,
+        "views_per_day": 523.249244712991
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "qOcpUqeiNYs"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1,
+        "comments": 8,
+        "views": 5930,
+        "views_per_day": 5930.0
+      },
+      "rank_reason": "recent",
+      "strata": [
+        "recent"
+      ],
+      "video_id": "-goIBDS9UNU"
+    }
+  ],
+  "tier": "satellite"
+}

@@ -1,0 +1,133 @@
+{
+  "catalog_smaller_than_target": false,
+  "contrast_question": "¿Qué mecanismos hacen que una explicación de un asunto público complejo conserve rigor y narrativa?",
+  "entries": [
+    {
+      "metrics_snapshot": {
+        "age_days": 943,
+        "comments": 10210,
+        "views": 17162394,
+        "views_per_day": 18199.781548250266
+      },
+      "rank_reason": "top_views, velocity, fill_by_views",
+      "strata": [
+        "top_views",
+        "velocity",
+        "fill_by_views"
+      ],
+      "video_id": "aysZXuno4uc"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1293,
+        "comments": 2627,
+        "views": 16058216,
+        "views_per_day": 12419.347254447022
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "7ee3lQwCvG4"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 3394,
+        "comments": 13634,
+        "views": 11765349,
+        "views_per_day": 3466.514142604596
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "Y9ScxCemsPM"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 760,
+        "comments": 7130,
+        "views": 10259619,
+        "views_per_day": 13499.498684210526
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "QyVxdbrJDqA"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 848,
+        "comments": 2273,
+        "views": 10048912,
+        "views_per_day": 11850.132075471698
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "IhmIIAMtQdI"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1114,
+        "comments": 3721,
+        "views": 8966328,
+        "views_per_day": 8048.768402154398
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "ExEGuhg0izo"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 953,
+        "comments": 2021,
+        "views": 8749782,
+        "views_per_day": 9181.303252885624
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "908AkI38sgs"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1424,
+        "comments": 3096,
+        "views": 8445733,
+        "views_per_day": 5930.992275280899
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "i_gzH8JVddA"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 21,
+        "comments": 143,
+        "views": 122032,
+        "views_per_day": 5811.047619047619
+      },
+      "rank_reason": "recent",
+      "strata": [
+        "recent"
+      ],
+      "video_id": "oa0QTbJ9y_M"
+    }
+  ],
+  "tier": "satellite"
+}

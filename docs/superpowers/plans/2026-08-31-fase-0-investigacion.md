@@ -777,9 +777,9 @@ git commit -m "feat: add core/satellite tier to sample selection"
 - Produces: inventario contrastado de los diez canales; muestra núcleo regenerable de 25–35 videos;
   dossier satélite regenerable de 8–10 videos con pregunta de contraste registrada.
 
-- [ ] **Step 1: Ejecutar inventario por cada una de las diez filas aprobadas**
+- [x] **Step 1: Ejecutar inventario por cada una de las diez filas aprobadas**
 
-Preflight obligatorio: usar el motor versionado en `youtube-analyzer` hasta el commit `fd38984`, regenerar
+Preflight obligatorio: usar el motor versionado en `youtube-analyzer` hasta el commit `7a18849`, regenerar
 las diez muestras en esta Task y no reutilizar un `sample.json` legado sin `tier`. Antes de ejecutar
 comentarios, comprobar en los diez sobres que `tier` existe, coincide con la matriz aprobada y que
 todo satélite conserva su `contrast_question` no vacía.
@@ -798,7 +798,7 @@ Para cada una de las diez filas:
 Los valores entre ángulos se leen literalmente de la fila aprobada; no se adivinan desde el nombre
 visible. El inventario se ejecuta completo para los diez, incluidos los cuatro satélites.
 
-- [ ] **Step 2: Contrastar catálogo**
+- [x] **Step 2: Contrastar catálogo**
 
 Comparar cantidad inventariada, `declared_public_video_count` y conteo visible para cada uno de los
 diez canales. Diferencias se explican como privados, eliminados, restringidos o eventual

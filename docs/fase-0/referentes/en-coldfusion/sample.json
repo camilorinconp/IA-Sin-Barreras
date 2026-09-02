@@ -1,0 +1,132 @@
+{
+  "catalog_smaller_than_target": false,
+  "contrast_question": "¿Qué elementos de estructura documental hacen entendible un caso tecnológico/organizacional de mayor duración?",
+  "entries": [
+    {
+      "metrics_snapshot": {
+        "age_days": 2013,
+        "comments": 17687,
+        "views": 17095347,
+        "views_per_day": 8492.472429210135
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "5OLtteIwwNs"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 2742,
+        "comments": 30734,
+        "views": 12507233,
+        "views_per_day": 4561.354121079504
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "3CccfnRpPtM"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1386,
+        "comments": 24957,
+        "views": 8776940,
+        "views_per_day": 6332.568542568542
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "20BEJouWBgY"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 2560,
+        "comments": 12036,
+        "views": 8659890,
+        "views_per_day": 3382.76953125
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "e5qC1YGRMKI"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 4148,
+        "comments": 13655,
+        "views": 7942732,
+        "views_per_day": 1914.8341369334619
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "6Afpey7Eldo"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 3369,
+        "comments": 18832,
+        "views": 7314881,
+        "views_per_day": 2171.2321163550014
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "mQUhJTxK5mA"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 4023,
+        "comments": 3056,
+        "views": 7060136,
+        "views_per_day": 1754.9430773054935
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "y15UA0bJJf4"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 2398,
+        "comments": 25536,
+        "views": 6956218,
+        "views_per_day": 2900.841534612177
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "64xcgvEJ3Ys"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 2,
+        "comments": 2121,
+        "views": 990736,
+        "views_per_day": 495368.0
+      },
+      "rank_reason": "recent",
+      "strata": [
+        "recent"
+      ],
+      "video_id": "IBZ7TqauY_4"
+    }
+  ],
+  "tier": "satellite"
+}

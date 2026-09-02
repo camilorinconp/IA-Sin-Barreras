@@ -4657,3 +4657,75 @@ errores vivos.
 sin subagentes, sin commits, sin modificar el motor. El único archivo modificado fue
 `docs/auditoria/CLAUDE-OUTBOX.md`, por append estricto al final; la reconstrucción de la fase roja se
 hizo sobre una copia temporal en el scratchpad de la sesión, fuera de ambos repositorios.*
+
+# Vigesimotercera corrida — transporte sin clave en URL y primera prueba de campo (`es-dotcsv`)
+
+## [2026-09-02] AUD-029 — cambios sin commit en `youtube_data.py` + inventario real de Dot CSV
+
+**Alcance.** Claude Code auditó el diff de `youtube_data.py`, `tests/test_youtube_data.py` y
+`DECISIONES-TECNICAS.md`, además de `inventario.json`, `inventario.csv` y `sample.json` de Dot CSV.
+No leyó `.env`, no hizo llamadas de red y no modificó el motor. Codex registra este dictamen por
+transcripción porque el sandbox de la corrida de Claude no permitió escribir en este worktree.
+
+**Verificaciones.** La clave sale de los parámetros URL y viaja en `X-Goog-Api-Key`; los errores de
+`requests` se relanzan sin traceback encadenado; el contrato de transportes inyectados se conserva.
+La prueba de campo autenticó correctamente y recuperó 231 IDs únicos frente a 230 videos públicos
+declarados. El delta corresponde al directo programado `S34mHkQ8yoI`, no emitido, con duración y vistas
+en cero. No se encontraron patrones de clave en los artefactos de `docs/fase-0/`.
+
+### Hallazgos
+
+- **AUD-029/H18 — medio:** `raise_for_status()` ocurre antes de leer el JSON; un 403 con
+  `commentsDisabled` queda como fallo genérico. Bloquea `comments`, no `inventory`.
+- **AUD-029/H19 — medio:** el inventario se produjo con cambios sin commit; versionar el transporte y
+  actualizar el hash del preflight antes de los otros nueve inventarios.
+- **AUD-029/H20 — medio:** la decisión documentada acepta no rotar la clave pero conserva una regla
+  general de rotación incompatible con esa excepción. Registrar el riesgo aceptado sin contradicción.
+- **AUD-029/H21 — medio:** el selector admitió el directo no emitido de duración cero en
+  `low_performance`. Excluir `upcoming` y duración no positiva y regenerar la muestra.
+- **AUD-029/H22 — bajo:** `captured_at` reutilizó la hora del intento fallido; regenerar con hora real.
+- **AUD-029/H23 — bajo:** `ficha.md` continúa en `PREPARADO_PARA_INVENTARIO`; actualizar al cerrar el
+  piloto.
+- **AUD-029/H24 — bajo:** el error sanitizado elimina también clase y código HTTP; conservar ambos sin
+  URL ni cabeceras.
+
+## Veredicto — **CORREGIDO con condiciones**
+
+El objetivo de secreto cumple y los otros nueve inventarios quedan **AUTORIZADOS** después de cerrar
+`H19`. Las muestras no son finales hasta cerrar `H21`; los comentarios permanecen bloqueados hasta
+cerrar `H18`. Claude no pudo ejecutar pytest por su sandbox; Codex sí registró **113/113 pruebas verdes**
+antes del dictamen.
+
+*Corrida real de Claude Code (Fable 5.1) del 2026-09-02. Dictamen emitido por Claude y anexado por
+Codex sin alterar su sentido; sin acceso a `.env`, sin red y sin cambios de código durante la auditoría.*
+
+# Vigesimocuarta corrida — reauditoría de cierres `AUD-029/H18`–`H24`
+
+## [2026-09-02] AUD-030 — motor `youtube-analyzer@7a18849` y piloto `es-dotcsv`
+
+**Alcance.** Claude Code reaudita las siete resoluciones de AUD-029, el motor versionado, los artefactos
+regenerados de Dot CSV y el puntero del plan. No leyó `.env`, no usó red, no hizo commits y no modificó
+artefactos. Codex anexa este dictamen porque el sandbox de Claude volvió a impedir escribir en el outbox.
+
+**Resultado reproducido.** `H18`, `H19`, `H21`, `H22`, `H23` y `H24` cumplen; `H20` queda descartado
+por decisión humana documentada. El inventario conserva 231 registros únicos frente a 230 declarados;
+la diferencia es el directo programado `S34mHkQ8yoI`, que ya no aparece en la muestra. La ficha, la hora
+real de captura y el puntero `7a18849` son coherentes.
+
+### Hallazgos nuevos no bloqueantes
+
+- **AUD-030/H25 — bajo:** si un error HTTP devuelve cuerpo no JSON, el diagnóstico puede conservar la
+  clase `JSONDecodeError` pero perder el código HTTP.
+- **AUD-030/H26 — bajo:** `sample.json` no persiste todavía `as_of`, captura del inventario ni commit del
+  motor; además la muestra actual precede a `clasificacion-editorial.json` y debe tratarse como candidata.
+- **AUD-030/H27 — bajo:** memoria y handover aún apuntan al estado anterior a `7a18849` y al piloto real.
+
+## Veredicto — **APROBADO**
+
+Se autorizan los otros nueve inventarios y muestras con `youtube-analyzer@7a18849`, siempre que Codex
+verifique motor limpio, HEAD correcto y suite 116/116; regenere las diez muestras con sus niveles y las
+cuatro preguntas satélite; y marque como candidatas las muestras previas a clasificación editorial.
+`comments` queda desbloqueado técnicamente, sujeto al preflight y la guarda satélite.
+
+*Corrida real de Claude Code (Fable 5.1) del 2026-09-02. Dictamen emitido por Claude y anexado por
+Codex sin alterar su sentido; local, sin red, sin subagentes y sin acceso a secretos.*

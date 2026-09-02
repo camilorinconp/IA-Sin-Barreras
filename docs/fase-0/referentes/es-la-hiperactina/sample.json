@@ -1,0 +1,137 @@
+{
+  "catalog_smaller_than_target": false,
+  "contrast_question": "¿Qué cambia cuando la explicación debe ser especialmente prudente por su posible impacto en salud/servicios sensibles?",
+  "entries": [
+    {
+      "metrics_snapshot": {
+        "age_days": 1365,
+        "comments": 4659,
+        "views": 46823798,
+        "views_per_day": 34303.148717948716
+      },
+      "rank_reason": "top_views, velocity, fill_by_views",
+      "strata": [
+        "top_views",
+        "velocity",
+        "fill_by_views"
+      ],
+      "video_id": "jlUK_eqKJuc"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1322,
+        "comments": 5973,
+        "views": 31498296,
+        "views_per_day": 23826.24508320726
+      },
+      "rank_reason": "top_views, velocity, fill_by_views",
+      "strata": [
+        "top_views",
+        "velocity",
+        "fill_by_views"
+      ],
+      "video_id": "uVwaEYr4oCU"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1394,
+        "comments": 6256,
+        "views": 13669961,
+        "views_per_day": 9806.284791965567
+      },
+      "rank_reason": "top_views, velocity, fill_by_views",
+      "strata": [
+        "top_views",
+        "velocity",
+        "fill_by_views"
+      ],
+      "video_id": "Nmx3TOQkNu4"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 995,
+        "comments": 7338,
+        "views": 13560184,
+        "views_per_day": 13628.325628140703
+      },
+      "rank_reason": "top_views, velocity, fill_by_views",
+      "strata": [
+        "top_views",
+        "velocity",
+        "fill_by_views"
+      ],
+      "video_id": "mrFFZ8mA_Oc"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1380,
+        "comments": 3029,
+        "views": 10099600,
+        "views_per_day": 7318.550724637681
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "Px7u-JiVNps"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1093,
+        "comments": 3183,
+        "views": 8105819,
+        "views_per_day": 7416.119853613906
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "A0XJTR-HC0E"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 932,
+        "comments": 1418,
+        "views": 7660175,
+        "views_per_day": 8219.071888412018
+      },
+      "rank_reason": "top_views, velocity, fill_by_views",
+      "strata": [
+        "top_views",
+        "velocity",
+        "fill_by_views"
+      ],
+      "video_id": "5eSnfulYJiQ"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 945,
+        "comments": 5160,
+        "views": 7600629,
+        "views_per_day": 8042.993650793651
+      },
+      "rank_reason": "top_views, fill_by_views",
+      "strata": [
+        "top_views",
+        "fill_by_views"
+      ],
+      "video_id": "M8Il4Tq56qQ"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 20,
+        "comments": 45,
+        "views": 39008,
+        "views_per_day": 1950.4
+      },
+      "rank_reason": "recent",
+      "strata": [
+        "recent"
+      ],
+      "video_id": "JS4xsVQeSh4"
+    }
+  ],
+  "tier": "satellite"
+}

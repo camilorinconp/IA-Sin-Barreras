@@ -1,5 +1,30 @@
 # Handover de sesión
 
+## DELTA — 2026-09-02
+
+### Completado esta sesión
+
+- Se configuró `YOUTUBE_API_KEY` en el `.env` local del motor y se protegió el transporte: la clave ya
+  no viaja en la URL ni aparece en tracebacks. El responsable aceptó no rotar la clave inicialmente
+  expuesta. Motor versionado en `youtube-analyzer@7a18849`; suite 116/116.
+- Claude auditó el piloto en `AUD-029` y reauditoría `AUD-030`; el gate quedó `APROBADO`.
+- Se capturaron los inventarios oficiales de los diez referentes y se generaron diez muestras candidatas:
+  seis núcleos de 30 piezas y cuatro satélites de 10, con preguntas de contraste no vacías.
+- El selector excluye emisiones activas/programadas y piezas sin duración positiva. Dot CSV conserva en
+  inventario un directo no emitido que ya no contamina la muestra.
+
+### Estado actual
+
+- Los diez inventarios y muestras candidatas están en `docs/fase-0/referentes/<reference-id>/`.
+- Las muestras cumplen nivel, tamaño, unicidad y elegibilidad, pero aún no incorporan clasificación
+  editorial. No se han ejecutado comentarios ni análisis profundo.
+- No se hizo push ni se modificó la web.
+
+## SIGUIENTE ACCIÓN INMEDIATA — 2026-09-02
+
+- Construir `clasificacion-editorial.json` para los diez catálogos, resolver los deltas entre contador
+  declarado y playlist cuando sean materiales, y regenerar las diez muestras finales antes de comentarios.
+
 ## DELTA — 2026-09-01
 
 ### Completado esta sesión
