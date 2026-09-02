@@ -4171,3 +4171,489 @@ recomiendo, y lo hago con esta base acumulada y reproducida localmente:
 *Corrida real de Claude Code (Opus 5, 1M) del 2026-09-02; horas de encabezado nominales. Local, sin red,
 sin subagentes, sin commits. El único archivo modificado fue `docs/auditoria/CLAUDE-OUTBOX.md`, por
 append estricto al final.*
+
+# Vigésima corrida — auditoría del gate técnico `youtube-analyzer/task-8-tier-engine`
+
+## [2026-09-02 12:00] AUD-026 — objeto técnico `youtube-analyzer/task-8-tier-engine`
+
+**Objeto auditado.** El diff sin commitear de
+`/Users/user/proyectos/youtube-analyzer/.worktrees/fase-0-engine` (rama `feature/fase-0-engine`, HEAD
+`214637d`): `sample_selector.py`, `phase0_cli.py`, `tests/test_sample_selector.py`,
+`tests/test_phase0_cli.py`, `README.md` y `DECISIONES-TECNICAS.md` — seis archivos, +323/−14.
+Contrastado contra la Task 8 de
+`docs/superpowers/plans/2026-08-31-fase-0-investigacion.md:657-762` y el contrato de
+`docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md` §5.
+
+**Método y límites.** Local, sin red, sin subagentes. `git diff`/`git log`, lectura de código,
+`.venv/bin/pytest -q`, `pytest --collect-only -q` y dos guiones de reproducción de sólo lectura
+ejecutados con el intérprete del motor sobre directorios temporales (`tempfile.mkdtemp()`), con
+`YouTubeDataClient` y `get_youtube_api_key` sustituidos por dobles: **ninguna llamada real a la API de
+YouTube y ninguna escritura en los repositorios**. No modifiqué el motor: el worktree del motor sigue con
+los mismos seis archivos modificados y ningún archivo nuevo. Mi única escritura es este append.
+
+### Contrato §5 de la spec — implementado punto por punto
+
+1. **`select_sample(..., tier="core", contrast_question=None)`** (`sample_selector.py:28-49`): firma
+   exacta a la del contrato, con `Literal["core","satellite"]`. Validación en el orden correcto: `tier`
+   desconocido → `ValueError("tier must be 'core' or 'satellite'")`; `core` conserva `25 <= target_size
+   <= 35`; `satellite` exige `8 <= target_size <= 10` y `contrast_question` no vacío tras `strip()`. El
+   cuerpo de estratos queda intacto y `SampleEntry` no gana campos, como pedía el Step 1.
+2. **`sample --tier {core,satellite} --contrast-question`** (`phase0_cli.py:81-84`, `:118-150`):
+   `choices` de argparse impide un tercer valor; el sobre escribe `"tier"` y
+   `"contrast_question": contrast_question if tier == "satellite" else None`, exactamente el fragmento
+   del plan (`:731-737`).
+3. **`comments` omite satélites por defecto** (`phase0_cli.py:151-170`): lee `tier` del `sample.json`,
+   y si es `satellite` sin `--force-comments` escribe `{"status": "skipped_satellite_default"}` y
+   **retorna antes** de `client = YouTubeDataClient(get_youtube_api_key())` (`:174`). El orden importa y
+   está bien: la ruta de omisión no necesita clave ni gasta cuota.
+4. **`--force-comments` exige `--contrast-question`** (`:165-170`) y registra
+   `{"status": "complete", "forced": ..., "contrast_question": ...}` (`:202-208`).
+5. **Compatibilidad**: `_read_sample_document` (`:311-337`) admite `sample.json` sin `tier`
+   (`payload.get("tier", "core")`), valida el valor y el tipo de `contrast_question`, y `_read_sample`
+   se conserva como envoltura para `analyze-batch`. Comprobé que `run-state.json` no se corrompe: la
+   nueva clave `comments` convive con `items`, `_read_run_state` (`:361-367`) devuelve `dict(payload)`
+   preservando claves ajenas y `analyze-batch` sigue exigiendo sólo `items`.
+
+### Pruebas
+
+- `.venv/bin/pytest -q` → **107 passed in 0.83s**, cero fallos, cero warnings reportados.
+- `pytest --collect-only -q` → 107 tests; 12 corresponden a los casos nuevos de nivel
+  (4 funciones nuevas en `test_sample_selector.py` con parametrización → 7 casos; 5 en
+  `test_phase0_cli.py`). Baseline previo = **95**; el conteo crece, como exige el Step 4.
+- La prueba de omisión (`test_comments_skip_satellite_by_default_without_calling_the_api`) es correcta y
+  exigente: sustituye `get_youtube_api_key` por una lambda que lanza `AssertionError`, de modo que
+  cualquier regresión que adelantara la construcción del cliente rompería la prueba en vez de gastar
+  cuota. Además afirma que `comments.json` no se crea.
+
+### Comprobaciones adicionales de sólo lectura
+
+Guion 1 (satélite forzado y luego re-ejecutado por defecto) y guion 2 (validaciones de `sample`),
+ambos con `FakeClient` contando llamadas:
+
+```text
+1) forced run    → run-state: {"comments":{"contrast_question":"Hipótesis…","forced":true,"status":"complete"},"items":{}}
+                   API calls: 1 · comments.json exists: True
+2) plain re-run  → run-state: {"comments":{"status":"skipped_satellite_default"},"items":{}}
+                   API calls: 1 · comments.json still exists: True
+3) sample.json sin `tier`, referencia satélite → API calls: 1 (no se omitió)
+A) sample --tier core --contrast-question "…" → tier: core · contrast_question: None · exit 0
+B) sample --tier satellite sin --target-size  → ValueError: target_size must be between 8 and 10…
+C) sample --tier satellite sin --contrast-question → ValueError; sample.json previo NO se sobrescribe
+```
+
+`B` y `C` son comportamiento correcto: falla ruidosamente y la validación ocurre **antes** de la
+escritura atómica, así que no queda un `sample.json` a medias. `1→2`, `3` y `A` son los hallazgos.
+
+---
+
+## [2026-09-02 12:10] AUD-026/H13 medio — phase0_cli.py:161-164
+
+**Afirmación cuestionada.** `README.md:148-150` promete que, en un satélite, `--force-comments` «deja la
+justificación en `data/raw/<reference-id>/run-state.json`». Esa justificación **es destruible por una
+ejecución posterior sin `--force-comments`**, que la sobrescribe con
+`{"status": "skipped_satellite_default"}`.
+
+**Reproducción** (guion 1, salida arriba): sobre un `sample.json` de `tier: satellite`,
+
+1. `comments --force-comments --contrast-question "Hipótesis: …"` → 1 llamada a `commentThreads`,
+   `comments.json` escrito y `run-state.json` con `forced: true` y la pregunta.
+2. `comments` (sin banderas, misma referencia) → la rama de omisión de `:161-164` hace
+   `state["comments"] = {"status": "skipped_satellite_default"}` y reescribe el archivo. `forced` y
+   `contrast_question` desaparecen. `comments.json` —los comentarios que esa cuota compró— **sigue en
+   disco**.
+
+**Efecto.** Queda material de comentarios de un satélite sin ningún registro local de la hipótesis que
+autorizó gastarlo, que es justamente lo que la spec §5 y §4 exigen conservar («sólo si una hipótesis
+explícita lo justifica **y queda registrada**»). El estado resultante es además engañoso: dice
+«omitido por defecto» sobre una referencia en la que sí se consumió cuota. Basta con re-ejecutar el
+comando —algo esperable en un flujo reanudable, que es la premisa del propio `run-state.json`— para
+perder la trazabilidad. No es pérdida de datos crudos ni gasto adicional de cuota; por eso `medio` y no
+`alto`.
+
+**Corrección sugerida (del motor, no del auditor).** No sobrescribir un registro `complete` con el
+estado de omisión: por ejemplo, conservar el histórico (`state["comments"]["forced_runs"]` como lista) o
+condicionar la rama de omisión a que no exista ya un `comments.status == "complete"` para esa referencia.
+Añadir la prueba que hoy falta: forzar, re-ejecutar por defecto y afirmar que la pregunta sobrevive.
+
+---
+
+## [2026-09-02 12:15] AUD-026/H14 bajo — phase0_cli.py:316
+
+**Afirmación cuestionada.** `_read_sample_document` resuelve `payload.get("tier", "core")`: un
+`sample.json` sin campo `tier` se trata como núcleo. Para un satélite cuya muestra se generó antes de
+esta extensión, `comments` **gasta cuota** en lugar de omitirla.
+
+**Reproducción** (guion 1, paso 3): `sample.json` legado `{"entries": [...]}` sin `tier`, referencia
+`en-coldfusion` → `comments` ejecuta la llamada (1 API call) y registra
+`{"status":"complete","forced":false,"contrast_question":null}`.
+
+**Efecto.** Bajo y acotado: `DECISIONES-TECNICAS.md` del motor documenta esta compatibilidad de forma
+explícita («Archivos antiguos sin esos campos se leen como `core`»), y la Task 9 regenerará las diez
+muestras con `tier`, de modo que en el flujo previsto no debería haber muestras sin campo. Lo registro
+porque el valor por defecto elegido es «gastar» y no «omitir», sin ninguna advertencia: si alguien
+ejecuta `comments` sobre un satélite antes de regenerar su muestra, el error es silencioso y sólo se
+nota en la factura de cuota.
+
+**Corrección sugerida.** Emitir una advertencia cuando falte `tier`, o exigir `--tier` explícito en
+`comments` cuando el sobre no lo declare. Alternativamente, dejarlo como está y añadir a la Task 9 un
+paso previo que verifique que los diez `sample.json` traen `tier` antes de cualquier `comments`.
+
+---
+
+## [2026-09-02 12:20] AUD-026/H15 bajo — phase0_cli.py:143
+
+**Afirmación cuestionada.** `sample --tier core --contrast-question "TEXTO"` acepta el texto, termina
+con código 0 y **lo descarta en silencio**: el sobre persiste `"contrast_question": null`.
+
+**Reproducción** (guion 2, caso A): salida `tier: core · contrast_question: None`, sin aviso alguno.
+
+**Efecto.** Bajo. El contrato dice que sólo los satélites llevan pregunta, así que el dato persistido es
+el correcto; el problema es de interfaz: un operador que se equivoque de `--tier` creerá haber
+registrado la pregunta. Dado que la pregunta de contraste es el artefacto que justifica gasto de cuota
+en `comments`, conviene que su pérdida sea ruidosa.
+
+**Corrección sugerida.** Rechazar `--contrast-question` junto a `--tier core` con un error de argparse,
+o advertir por `stderr` que se ignora.
+
+---
+
+## [2026-09-02 12:25] AUD-026/H16 bajo — tests/test_phase0_cli.py:117
+
+**Afirmación cuestionada.** Dos comportamientos nuevos quedan sin prueba:
+
+1. Las dos validaciones añadidas en `_read_sample_document` (`phase0_cli.py:318-321`):
+   `invalid sample tier` y `invalid sample contrast_question`. `grep -rn "invalid sample tier\|invalid sample contrast_question" tests/`
+   → **cero coincidencias**. Son ramas de rechazo de entrada corrupta, exactamente la clase de código
+   que sólo se ejerce cuando algo ya salió mal.
+2. La escritura de `run-state.json` en la ruta **núcleo** de `comments`. Antes de este diff,
+   `_run_comments` no tocaba `run-state.json`; ahora escribe siempre
+   `{"status":"complete","forced":...,"contrast_question":...}` (`:202-208`). Ninguna prueba afirma ese
+   contenido para `tier=core`: las pruebas existentes de `comments` sólo verifican `comments.json`, y la
+   nueva de estado cubre satélite forzado.
+
+**Reproducción.** `grep` citado arriba; lectura de `tests/test_phase0_cli.py` completa. La suite pasa
+(107/107) porque nada ejercita esas ramas, no porque estén verificadas.
+
+**Efecto.** Bajo: no hay defecto observado, es cobertura. Lo señalo porque el Step 1 de la Task 8 pedía
+explícitamente que «el comportamiento de `tier=core` no cambia frente a las pruebas existentes», y en
+`run-state.json` **sí cambió**, sin prueba que lo fije.
+
+## Observaciones sin hallazgo
+
+- **`target_size` por defecto sigue en 30 para ambos niveles**, de modo que `--tier satellite` sin
+  `--target-size` siempre falla. Es el contrato aprobado (plan `:709-726`) y falla ruidosamente antes de
+  escribir nada; no lo elevo a hallazgo, aunque un valor por defecto dependiente del nivel evitaría el
+  error al operador.
+- **`contrast_question` no guía la selección de piezas**, sólo se registra. La spec §4 dice «misma
+  lógica de estratos, acotada al tamaño del dossier, **guiada** por una pregunta de contraste»: la guía
+  es humana (vía `clasificacion-editorial.json` y la lectura posterior), no algorítmica. Coherente con
+  que el Step 3 mande dejar «el cuerpo existente de estratos sin cambios».
+- **El motor no valida la membresía aprobada** (qué `reference_id` es núcleo o satélite, ni que la
+  pregunta sea una de las cuatro fijas de §4.1). Es correcto que no lo haga —el motor es genérico— pero
+  significa que esa verificación recae entera en la Task 12; conviene que ahí sea explícita.
+- **`README.md` y `DECISIONES-TECNICAS.md` del motor** describen el cambio con precisión, incluida la
+  regla de compatibilidad de `H14`. La única frase que hoy no se sostiene del todo es la promesa de
+  durabilidad de la justificación (`README.md:148-150`), por `H13`.
+
+## Veredicto — gate técnico de la Task 8
+
+**El contrato de la spec §5 está implementado íntegramente y la suite está verde: 107/107, con 12 casos
+nuevos sobre un baseline de 95.** Los cinco puntos del contrato —firma con `tier`/`contrast_question`,
+rangos por nivel, `ValueError` para nivel desconocido, sobre de `sample.json` con ambos campos, omisión
+de comentarios en satélites con `skipped_satellite_default` y `--force-comments` que exige la
+pregunta— se corresponden uno a uno con el código y con pruebas que los ejercitan. **No encuentro
+gasto accidental de cuota en la ruta prevista**: la omisión retorna antes de construir el cliente y
+antes de leer la clave, y la prueba correspondiente lo blinda haciendo explotar `get_youtube_api_key`.
+La compatibilidad hacia atrás de `sample.json` y la convivencia con `run-state.json` de `analyze-batch`
+las verifiqué de forma independiente.
+
+**Hallazgos: cuatro — cero `crítico`, cero `alto`; uno `medio` (`H13`) y tres `bajo`.** El gate de
+severidad de `.claude/commands/auditar.md:18` **no bloquea**.
+
+**Declaro el gate técnico CUMPLIDO EN SUSTANCIA y NO CERRADO EN REGISTRO**, por dos motivos verificables
+y ajenos a la calidad del código:
+
+1. **La Task 8 no ha ejecutado su Step 5.** Los seis archivos siguen sin commitear en el worktree del
+   motor (`git status --porcelain` → seis `M`, `git log -1` → `214637d`, anterior a este trabajo), y los
+   cinco pasos de la Task 8 siguen marcados `- [ ]` en
+   `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md:677-762`. Un gate cuya evidencia vive sólo
+   en un árbol sucio no es reproducible por un tercero.
+2. **`AUD-026/H13` debería corregirse antes de la Task 9**, no después: es barato de arreglar ahora y
+   caro de detectar luego, porque su síntoma es la *ausencia* de un registro. Si Camilo prefiere
+   ejecutar ya, la alternativa aceptable es dejar constancia escrita de que no se re-ejecutará
+   `comments` sin `--force-comments` sobre un satélite ya forzado.
+
+**Recomendación operativa.** Corregir `H13`, añadir la prueba que lo fija junto con las dos de `H16`,
+opcionalmente atender `H14` y `H15`, ejecutar el commit del Step 5 y marcar los cinco pasos. Con eso el
+gate técnico queda cerrado y la **Task 9 (inventario y muestra de los diez referentes) queda
+autorizada** desde el lado del motor. Recuerdo que la autorización de Task 9 también depende del estado
+documental del objeto `fase-0/seleccion-referentes`, para el que `AUD-025` ya recomendó `APROBADO`.
+
+*Corrida real de Claude Code (Opus 5, 1M) del 2026-09-02; horas de encabezado nominales. Local, sin red,
+sin subagentes, sin commits, sin modificar el motor. El único archivo modificado fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, por append estricto al final; los guiones de reproducción viven fuera
+de ambos repositorios, en el scratchpad de la sesión.*
+
+# Vigesimoprimera corrida — reauditoría de las resoluciones `AUD-026/H13`–`H16` y cierre del gate técnico
+
+## [2026-09-02 13:00] AUD-027 — gate técnico `youtube-analyzer/task-8-tier-engine`
+
+**Alcance.** Las cuatro resoluciones de `docs/auditoria/pendientes.md:60-63` y el veredicto formal del
+gate técnico de la Task 8. El árbol del motor cambió entre `AUD-026` y esta corrida: lo que aquella
+auditó era el worktree sucio previo; lo que audito aquí es el commit
+`1d8c779 feat: add core/satellite tier to sample selection`, con el worktree limpio
+(`git status --porcelain` → vacío). Dejo constancia de que **mi entrada `AUD-026` describe un árbol que
+ya no existe**; su contenido sigue siendo exacto para el momento en que se ejecutó (12:00) y esta
+entrada lo sustituye como estado vigente.
+
+**Método y límites.** Local, sin red, sin subagentes, sin commits. `git show`/`git log`/`git status`,
+lectura de código y pruebas, `.venv/bin/pytest -q`, y tres guiones de reproducción de sólo lectura sobre
+directorios temporales con `YouTubeDataClient` y `get_youtube_api_key` sustituidos por dobles que
+**cuentan** las llamadas: cero tráfico real a la API de YouTube, cero escrituras en el repositorio del
+motor. Mi única escritura es este append.
+
+### Resolución por resolución
+
+1. **`AUD-026/H13` (la justificación forzada era destruible) — RESUELTO.** `phase0_cli.py:163-173`
+   antepone una guarda a la rama de omisión: si `state["comments"]` ya es un `Mapping` con
+   `status == "complete"` y `forced is True`, el comando retorna **sin reescribir el estado**.
+   Reproducción con el mismo guion que abrió el hallazgo, mismo orden de invocaciones:
+
+   ```text
+   1) forced run   → {"contrast_question":"Hipótesis…","forced":true,"status":"complete"} · API calls: 1
+   2) plain re-run → {"contrast_question":"Hipótesis…","forced":true,"status":"complete"} · API calls: 1
+   ```
+
+   La segunda línea es exactamente la que en `AUD-026` decía `skipped_satellite_default`. El contador de
+   llamadas no avanza, así que la guarda no reintroduce gasto de cuota. La prueba
+   `test_plain_satellite_rerun_preserves_a_completed_forced_comments_record`
+   (`tests/test_phase0_cli.py:250-292`) ejecuta forzado→normal, afirma el estado íntegro y añade
+   `assert len(calls) == 1`, que es la mitad que yo habría pedido y que aquí ya está.
+2. **`AUD-026/H15` (pregunta de contraste descartada en silencio) — RESUELTO.**
+   `phase0_cli.py:126-127` rechaza el caso antes de leer el inventario:
+   `ValueError: contrast_question is only valid for tier=satellite`. El guion 2, que antes terminaba con
+   `exit 0` y `contrast_question: None` persistido, ahora aborta sin escribir `sample.json`. Cubierto por
+   `test_sample_rejects_a_contrast_question_for_core_tier` (`:162`).
+3. **`AUD-026/H16` (cobertura) — RESUELTO.** `tests/test_phase0_cli.py:371-372` parametriza
+   `("tier", "unknown", "invalid sample tier")` y `("contrast_question", 42, "invalid sample
+   contrast_question")` en `test_comments_rejects_invalid_sample_metadata` (`:375`), que eran las dos
+   ramas sin ejercitar; el estado de comentarios de la ruta núcleo también quedó afirmado.
+   `grep -rn "invalid sample tier\|invalid sample contrast_question" tests/` pasa de cero coincidencias a
+   dos.
+4. **`AUD-026/H14` (muestra legada sin `tier` gasta cuota) — `AGENDADO`, correctamente.** El
+   comportamiento persiste y lo reproduje: `phase0_cli.py:328` mantiene
+   `payload.get("tier", "core")` y un `sample.json` sin `tier` provoca
+   `API calls made for tier-less sample: 1`. La fila `pendientes.md:61` lo registra como `AGENDADO` con
+   responsable (Codex), fecha objetivo (antes de Task 9 Step 4) y mitigación verificable: regenerar las
+   diez muestras y comprobar `tier` y pregunta antes de cualquier `comments`. Es un estado permitido para
+   un hallazgo `bajo` según `docs/auditoria/README.md:13`, y la evidencia del riesgo aceptado está
+   documentada. **No lo cierro yo**: sigue abierto y su cierre depende del preflight de la Task 9.
+
+### Estado del motor y de las pruebas
+
+```text
+$ git log --oneline -1   → 1d8c779 feat: add core/satellite tier to sample selection
+$ git status --porcelain → (vacío)
+$ .venv/bin/pytest -q    → 111 passed in 0.85s
+```
+
+111 pruebas frente a las 107 de `AUD-026` y a un baseline de 95 en la Task 6. Los cinco pasos de la
+Task 8 figuran `[x]` en `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md:677-755`. `README.md`
+y `DECISIONES-TECNICAS.md` del motor incorporan las dos reglas nuevas —la repetición no forzada que no
+sobrescribe y el rechazo de la pregunta en `tier=core`—, de modo que la promesa de durabilidad que en
+`AUD-026` señalé como no sostenida ahora sí lo está.
+
+Reverifiqué que las correcciones no tocaron lo ya aprobado: la omisión satélite sigue retornando en
+`phase0_cli.py:173`, **antes** de `client = YouTubeDataClient(get_youtube_api_key())` (`:183`), y su
+prueba mantiene el doble que lanza `AssertionError` si alguien adelantara la lectura de la clave.
+
+---
+
+## [2026-09-02 13:10] AUD-027/H17 bajo — phase0_cli.py:167
+
+**Afirmación cuestionada.** La guarda que resuelve `H13` protege únicamente los registros con
+`forced is True`. Un registro `{"status": "complete", "forced": false}` —el que produce la ruta legada de
+`H14`, o un `comments` ejecutado cuando la muestra aún era núcleo— **sí se sobrescribe** con
+`{"status": "skipped_satellite_default"}`.
+
+**Reproducción** (guion 3, sólo lectura, cliente doble):
+
+```text
+1) comments sobre sample.json legado sin `tier`
+   → run-state: {"comments":{"contrast_question":null,"forced":false,"status":"complete"}}
+   → API calls: 1 · comments.json: True
+2) se regenera sample.json como satélite y se re-ejecuta comments sin --force-comments
+   → run-state: {"comments":{"status":"skipped_satellite_default"}}
+   → API calls: 1 · comments.json sigue: True
+```
+
+**Efecto.** Es el mismo modo de fallo que `H13` —estado que declara «omitido» sobre una referencia donde
+sí se gastó cuota, con `comments.json` en disco— pero por un camino más estrecho: exige haber ejecutado
+`comments` antes de regenerar la muestra como satélite, es decir, exige haber pasado por la ruta que
+`H14` ya tiene `AGENDADO` y que el preflight de la Task 9 va a cerrar. Por eso `bajo` y no `medio`: si se
+cumple la mitigación de `H14` (regenerar las diez muestras **antes** de cualquier `comments`), este caso
+no puede darse.
+
+**Corrección sugerida (opcional).** Extender la guarda a cualquier `status == "complete"`, no sólo a los
+forzados: un registro de extracción completa nunca debería degradarse a «omitido». Una línea, y cierra la
+clase entera.
+
+## Veredicto — gate técnico de la Task 8: **CUMPLIDO Y CERRADO**
+
+**Declaro cerrado el gate técnico** que `docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md`
+§5 exige antes de la Task 9. Los dos motivos por los que en `AUD-026` lo dejé abierto están resueltos y
+verificados:
+
+- **Registro reproducible:** la implementación ya no vive en un árbol sucio. Commit `1d8c779`, worktree
+  limpio, suite verde 111/111, cinco pasos de la Task 8 marcados.
+- **`AUD-026/H13`, el hallazgo `medio`, está corregido** con la prueba que fija la secuencia y que además
+  verifica que no se repiten llamadas. `H15` y `H16` también `APLICADO`; `H14` queda `AGENDADO` con
+  responsable, fecha objetivo y mitigación comprobable.
+
+**Gate de `.claude/commands/auditar.md:18`:** cero hallazgos `crítico` o `alto` en todo el objeto técnico;
+el único abierto de esta corrida (`AUD-027/H17`) es `bajo` y su condición previa es la misma que `H14`
+ya tiene agendada.
+
+**Autorización que esto habilita, y la que no.** Desde el lado del motor, **la Task 9 (inventario y
+muestra de los diez referentes) queda autorizada**, con una condición operativa que no es opcional
+porque de ella dependen `H14` y `H17`: el Step 1 de la Task 9 debe verificar, antes de cualquier
+`comments`, que los diez `sample.json` traen `tier` explícito y que los cuatro satélites traen su
+pregunta de contraste. Sigo **sin declarar** nada sobre el lado documental más allá de lo ya dicho en
+`AUD-025` —donde recomendé `APROBADO` para `fase-0/seleccion-referentes`—, ni sobre inventarios,
+transcripciones o análisis, que no existen todavía.
+
+**Límite de esta corrida.** Todo lo verificado es local y determinista: código, pruebas, estado de Git y
+reproducciones con dobles. **Ninguna llamada real a la API de YouTube se ha ejecutado ni se ha
+comprobado**, de modo que el comportamiento del motor frente a la API viva sigue sin evidencia en este
+outbox; la primera ejecución real de la Task 9 será también la primera prueba de campo.
+
+*Corrida real de Claude Code (Opus 5, 1M) del 2026-09-02; horas de encabezado nominales. Local, sin red,
+sin subagentes, sin commits, sin modificar el motor. El único archivo modificado fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, por append estricto al final; los guiones de reproducción viven en el
+scratchpad de la sesión, fuera de ambos repositorios.*
+
+# Vigesimosegunda corrida — reauditoría estrictamente acotada a `AUD-027/H17`
+
+## [2026-09-02 14:00] AUD-028 — cierre de `AUD-027/H17` y confirmación del gate técnico
+
+**Alcance.** Sólo `AUD-027/H17` y su registro. No reabro `AUD-026/H13`, `H15`, `H16` ni el contrato §5,
+salvo para comprobar que el cambio no los rompe. Objeto: commit
+`fd38984 fix: preserve completed satellite comment state` en
+`/Users/user/proyectos/youtube-analyzer/.worktrees/fase-0-engine`.
+
+**Método y límites.** Local, sin red, sin subagentes, sin commits, sin modificar el motor. `git show`,
+`git archive`, lectura de código y pruebas, `.venv/bin/pytest`, y reproducciones de sólo lectura sobre
+directorios temporales con dobles que cuentan llamadas: **cero tráfico real a la API de YouTube**. Mi
+única escritura es este append.
+
+### 1. El commit hace exactamente una cosa, y es la correcta
+
+`git show fd38984 --stat` → tres archivos, `+43/−2`: `phase0_cli.py` (−1 línea),
+`tests/test_phase0_cli.py` (+42) y `DECISIONES-TECNICAS.md` (1 línea reescrita). El cambio de motor es la
+eliminación de una sola condición en la guarda (`phase0_cli.py:163-172`):
+
+```diff
+         if (
+             isinstance(previous_comments, Mapping)
+             and previous_comments.get("status") == "complete"
+-            and previous_comments.get("forced") is True
+         ):
+             return
+```
+
+Es la corrección que sugerí en `AUD-027/H17` —«extender la guarda a cualquier `status == "complete"`, no
+sólo a los forzados»— sin efectos colaterales: no toca el orden de la omisión, ni la lectura de la clave,
+ni la validación de `contrast_question`, ni la ruta núcleo.
+
+### 2. Rojo/verde: verifiqué la fase roja yo mismo, no la di por buena
+
+La resolución de `pendientes.md:64` afirma «RED enfocado 1/1, GREEN suite 112/112». Reconstruí la fase
+roja de forma independiente, sin tocar ningún repositorio: extraje el motor en el commit **anterior**
+(`git archive 1d8c779` → directorio temporal del scratchpad), copié encima la prueba **nueva**
+(`git show fd38984:tests/test_phase0_cli.py`) y la ejecuté con el intérprete del motor:
+
+```text
+E   AssertionError: assert {'status': 's...lite_default'} == {'status': 'c...estion': None}
+E     Differing items:
+E     {'status': 'skipped_satellite_default'} != {'status': 'complete'}
+E     Right contains 2 more items: {'contrast_question': None, 'forced': False}
+tests/test_phase0_cli.py:328: AssertionError
+FAILED tests/test_phase0_cli.py::test_satellite_rerun_preserves_any_completed_comments_record
+1 failed, 16 deselected in 0.44s
+```
+
+La prueba falla contra el código previo **con el síntoma exacto de `H17`**: el estado degradado a
+`skipped_satellite_default` sobre un registro que ya estaba `complete`. Es una prueba genuinamente roja,
+no una que pase en ambos lados. Verde sobre el árbol vigente: `.venv/bin/pytest -q` →
+**112 passed in 0.66s** (111 antes de este commit; baseline Task 6 = 95).
+
+### 3. Cualquier `complete` se preserva — reproducido con el guion que abrió el hallazgo
+
+Mismo `repro3` de `AUD-027`, sin cambios, sobre el árbol de `fd38984`:
+
+```text
+1) comments sobre sample.json legado sin `tier`
+   → {"comments":{"contrast_question":null,"forced":false,"status":"complete"}} · API calls: 1
+2) se regenera como satélite y se re-ejecuta comments sin --force-comments
+   → {"comments":{"contrast_question":null,"forced":false,"status":"complete"}} · API calls: 1
+```
+
+El paso 2 es la línea que en `AUD-027` decía `skipped_satellite_default`. El contador de llamadas no
+avanza: la guarda retorna sin gastar cuota. **Sin regresión en `H13`**: el guion 1 conserva íntegro el
+registro forzado (`forced: true` + pregunta) tras la re-ejecución normal, también con una sola llamada.
+La omisión de un satélite **sin** registro previo sigue escribiendo `skipped_satellite_default` sin tocar
+la API — lo sostiene `test_comments_skip_satellite_by_default_without_calling_the_api`, cuyo doble lanza
+`AssertionError` si alguien adelantara la lectura de la clave, dentro de las 112 verdes.
+
+La prueba nueva (`tests/test_phase0_cli.py:294-333`) modela precisamente la transición núcleo→satélite:
+ejecuta `comments` sobre una muestra sin `tier`, regenera el sobre como satélite, re-ejecuta sin
+`--force-comments` y afirma el estado completo más `assert len(calls) == 1`.
+
+### 4. Registro documental
+
+- **`pendientes.md:64`** contiene la resolución de `AUD-027/H17` como `APLICADO`, con el mismo ID del
+  outbox, evidencia citable (commit `fd38984`, RED enfocado, GREEN 112/112, nombre de la prueba) y fecha
+  2026-09-02. Cumple `docs/auditoria/README.md:23`.
+- **El plan apunta al commit vigente:** `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md:782-785`
+  fija el preflight de la Task 9 como «usar el motor versionado en `youtube-analyzer` hasta el commit
+  `fd38984`, regenerar las diez muestras en esta Task y no reutilizar un `sample.json` legado sin `tier`»,
+  y exige comprobar en los diez sobres que `tier` existe, coincide con la matriz aprobada y que todo
+  satélite conserva su `contrast_question` no vacía. Es exactamente la condición operativa que `AUD-027`
+  dejó como no opcional, y además es la mitigación registrada de `AUD-026/H14`, que sigue `AGENDADO`
+  (`pendientes.md:61`) con responsable y fecha objetivo.
+- **Worktree del motor limpio:** `git status --porcelain` → vacío; `git log --oneline -1` → `fd38984`.
+
+### Hallazgos de esta corrida
+
+**Ninguno.** No abro hallazgo nuevo: revisé el cambio, su prueba, la suite completa, las dos rutas que
+podían regresar y el registro documental, y no encuentro afirmación que no resista reproducción.
+
+## Veredicto — **APROBADO**
+
+**`AUD-027/H17` queda cerrado.** La guarda preserva ahora cualquier `status == "complete"`, la prueba que
+lo fija es genuinamente roja contra el código anterior y verde contra el actual, la suite completa pasa
+112/112, no hay regresión en `H13` ni en la ruta de omisión, y la resolución está registrada con
+evidencia verificable en `pendientes.md:64`.
+
+**Estado del objeto técnico `youtube-analyzer/task-8-tier-engine`: `APROBADO`.** Sobre el conjunto
+`AUD-026`+`AUD-027`+`AUD-028`: cero hallazgos `crítico`, cero `alto`; `H13` `medio` `APLICADO`; `H15`,
+`H16` y `H17` `bajo` `APLICADO`; `H14` `bajo` `AGENDADO` con responsable, fecha objetivo y mitigación ya
+escrita en el plan. El gate de `.claude/commands/auditar.md:18` se satisface y ningún hallazgo abierto
+invalida un criterio de aceptación, por lo que `AGENDADO` no bloquea aquí.
+
+**La Task 9 conserva su autorización técnica.** La condición que puse en `AUD-027` ya no es una
+recomendación suelta: está escrita en el Step 1 de la propia Task 9 (`:782-785`). Mientras ese preflight
+se ejecute —motor en `fd38984`, diez muestras regeneradas, `tier` verificado en los diez sobres y
+`contrast_question` no vacía en los cuatro satélites—, el motor está en condiciones de ejecutar
+inventario y muestra.
+
+**Límite que sigue vigente, sin cambios respecto de `AUD-027`.** Todo lo verificado es local y
+determinista: código, pruebas, estado de Git y reproducciones con dobles. **Ninguna llamada real a la API
+de YouTube se ha ejecutado ni comprobado en ninguna de mis corridas**; la primera ejecución de la Task 9
+será también la primera prueba de campo del motor, y conviene revisar entonces cuota real, paginación y
+errores vivos.
+
+*Corrida real de Claude Code (Opus 5, 1M) del 2026-09-02; horas de encabezado nominales. Local, sin red,
+sin subagentes, sin commits, sin modificar el motor. El único archivo modificado fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, por append estricto al final; la reconstrucción de la fase roja se
+hizo sobre una copia temporal en el scratchpad de la sesión, fuera de ambos repositorios.*

@@ -674,7 +674,7 @@ git commit -m "research: select six channel references"
 - Consumes: `ChannelInventory`, `as_of`, `tier: Literal["core", "satellite"] = "core"`, `contrast_question: str | None = None` (obligatorio sólo si `tier="satellite"`).
 - Produces: `select_sample(inventory, as_of, target_size=30, editorial_labels=None, tier="core", contrast_question=None) -> list[SampleEntry]` con validación de rango por nivel; `sample.json` con `tier` y `contrast_question` en el sobre; CLI `sample --tier {core,satellite} --contrast-question TEXT`; CLI `comments` que omite satélites por defecto salvo `--force-comments`.
 
-- [ ] **Step 1: Escribir pruebas de rango, validación y CLI por nivel**
+- [x] **Step 1: Escribir pruebas de rango, validación y CLI por nivel**
 
 Añadir a `tests/test_sample_selector.py`: `tier="core"` conserva el rango `25–35` ya probado;
 `tier="satellite"` acepta `target_size` entre `8` y `10` y rechaza fuera de rango con `ValueError`;
@@ -690,7 +690,7 @@ core` (o el valor por defecto) escribe `"tier": "core"` y `"contrast_question": 
 --contrast-question "..."` sobre una fila satélite sí ejecuta el muestreo y registra la pregunta que
 lo justifica; el comportamiento de `tier=core` no cambia frente a las pruebas existentes.
 
-- [ ] **Step 2: Ejecutar el fallo inicial**
+- [x] **Step 2: Ejecutar el fallo inicial**
 
 Run:
 
@@ -700,7 +700,7 @@ Run:
 
 Expected: FAIL — `select_sample()` y los comandos CLI no aceptan `tier` ni `contrast_question` todavía.
 
-- [ ] **Step 3: Implementar la validación por nivel**
+- [x] **Step 3: Implementar la validación por nivel**
 
 ```python
 CORE_RANGE = range(25, 36)
@@ -741,7 +741,7 @@ El comando `comments` lee `tier` desde `sample.json`; si `tier == "satellite"` y
 `reference-id` y no llama a la API. `--force-comments` exige `--contrast-question` para dejar
 registrada la hipótesis que justifica el gasto de cuota.
 
-- [ ] **Step 4: Ejecutar pruebas y suite completa**
+- [x] **Step 4: Ejecutar pruebas y suite completa**
 
 Run:
 
@@ -752,7 +752,7 @@ Run:
 
 Expected: todas pasan; el conteo total crece frente al baseline de la Task 6.
 
-- [ ] **Step 5: Documentar y commit**
+- [x] **Step 5: Documentar y commit**
 
 Actualizar `README.md` con `--tier` y `--force-comments`. Run:
 
@@ -778,6 +778,11 @@ git commit -m "feat: add core/satellite tier to sample selection"
   dossier satélite regenerable de 8–10 videos con pregunta de contraste registrada.
 
 - [ ] **Step 1: Ejecutar inventario por cada una de las diez filas aprobadas**
+
+Preflight obligatorio: usar el motor versionado en `youtube-analyzer` hasta el commit `fd38984`, regenerar
+las diez muestras en esta Task y no reutilizar un `sample.json` legado sin `tier`. Antes de ejecutar
+comentarios, comprobar en los diez sobres que `tier` existe, coincide con la matriz aprobada y que
+todo satélite conserva su `contrast_question` no vacía.
 
 Para cada una de las diez filas:
 

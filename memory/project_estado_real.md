@@ -3,7 +3,7 @@
 | Frente | Estado | Evidencia | Siguiente paso |
 |---|---|---|---|
 | Fundación operativa | `FUNDACION_COMPLETA_LOCAL` | Tasks 1–6 integradas por fast-forward; `b863363` es el commit fundacional integrado y `main` contiene además cierres documentales posteriores; pruebas, checker, build y cierre verdes desde la ruta canónica | Mantener la fundación estable mientras se ejecuta Fase 0 |
-| Investigación de referentes | `SELECCION_5X5_APROBADA` | Task 7 documental cerrada por `AUD-025`: longlist 6+6, matriz de 12 candidatos, ledger 77/77 y selección aprobada de 6 núcleos + 4 satélites | Auditar la extensión técnica ya implementada en el motor antes de inventarios |
+| Investigación de referentes | `MOTOR_APROBADO_TASK9_AUTORIZADA` | Task 7 documental cerrada por `AUD-025`; motor por niveles versionado hasta `youtube-analyzer` `fd38984`; `AUD-028` aprobado con 112/112 pruebas y cero hallazgos nuevos | Ejecutar preflight de Task 9 y luego inventariar los diez canales con la API oficial |
 | Web existente | Conservada | Aplicación Vite/React sin cambios de diseño; runbook local en `docs/operaciones/web-local.md` | Ejecutar Fase 0 sin rediseñar |
 | Codex Desktop | `CONFIRMADO_POR_RESPONSABLE` | Confirmación humana recibida el 2026-09-01; no equivale a merge, push ni publicación | Usar sólo como precondición ya satisfecha del gate de integración/publicación |
 | Remote móvil | `CONFIRMADO_POR_RESPONSABLE` | Confirmación humana recibida el 2026-09-01; no equivale a merge, push ni publicación | Usar sólo como precondición ya satisfecha del gate de integración/publicación |
@@ -14,3 +14,4 @@
 
 - Cloud no está verificado por observación humana y sigue opcional. No bloquea la Fase 0 local.
 - La publicación remota sigue pendiente por decisión; no bloquea la investigación documental de Fase 0.
+- La captura viva de Task 9 requiere `YOUTUBE_API_KEY`; al 2026-09-02 no está configurada en el entorno del motor. No bloquea preparar expedientes, pero sí ejecutar inventarios oficiales.
