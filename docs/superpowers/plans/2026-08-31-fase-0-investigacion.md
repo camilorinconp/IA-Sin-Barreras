@@ -2,26 +2,59 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Investigar con evidencia seis referentes —tres en español y tres en inglés— y producir decisiones accionables para el posicionamiento, la arquitectura editorial y el sistema profesional del canal.
+> **Alcance ampliado (2026-09-02):** Camilo aprobó explícitamente: «Apruebo el alcance Fase 0 de
+> 5+5 con seis núcleos y cuatro satélites, incluyendo a Eloísa Wolf como núcleo especializado.» Ver
+> `docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md`. Las menciones de "seis referentes"
+> y "3+3" que persisten en este plan describen el alcance original de Task 7 (2026-08-31) y quedan
+> supersedidas donde el spec 5x5 tiered indique lo contrario; se conservan etiquetadas como historia.
+
+**Goal:** Investigar con evidencia diez referentes —cinco en español y cinco en inglés, organizados
+en dos niveles: seis núcleos de profundidad plena (25–35 piezas cada uno) y cuatro satélites de
+contraste dirigido (8–10 piezas cada uno)— y producir decisiones accionables para el posicionamiento,
+la arquitectura editorial y el sistema profesional del canal.
 
 **Architecture:** `IA-Sin-Barreras` gobierna criterios, evidencia derivada y decisiones; `youtube-analyzer` funciona como motor hermano para inventario, muestreo, transcripción y análisis. Los datos crudos permanecen locales, mientras los snapshots estructurados y análisis trazables se versionan sin transcripciones completas.
 
 **Tech Stack:** Python 3.11+, pytest, YouTube Data API v3, youtube-transcript-api, yt-dlp, Whisper, OpenAI API, Markdown, JSON, CSV, Git.
 
-**Spec:** `docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md`
+**Spec:** `docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md` (fundación y Fase 0 original);
+alcance 5+5 tiered aprobado en `docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md`.
 
 ## Global Constraints
 
-- La selección final es 3 canales en español y 3 en inglés; Eloisa Wolf es candidata, no selección automática.
+- La selección final es 10 referentes: 5 canales en español y 5 en inglés, organizados en dos
+  niveles — 6 núcleos de profundidad plena y 4 satélites de contraste dirigido. Eloísa Wolf es
+  núcleo especializado por aprobación explícita de Camilo, no por puntaje dominante. **(Actualizado
+  2026-09-02; ver Nota histórica al final de esta sección.)**
 - El longlist contiene entre 10 y 15 candidatos con identidad confirmada.
-- El inventario cubre el catálogo público disponible y conserva `captured_at`; ausencia de métricas se representa como `null`, nunca como cero.
-- La muestra profunda contiene 25–35 piezas por canal, salvo catálogo menor documentado, y es regenerable desde un manifiesto.
+- El inventario cubre el catálogo público disponible de los diez referentes y conserva `captured_at`; ausencia de métricas se representa como `null`, nunca como cero.
+- La muestra profunda de los seis referentes núcleo contiene 25–35 piezas por canal, salvo catálogo
+  menor documentado, y es regenerable desde un manifiesto. Los cuatro referentes satélite reciben un
+  dossier dirigido de 8–10 piezas seleccionadas por una pregunta de contraste explícita, también
+  regenerable desde manifiesto; un satélite nunca se presenta como muestra profunda equivalente al
+  núcleo.
 - No se versionan audio, video ni transcripciones completas de terceros.
 - Cada afirmación importante conserva URL y dato de inventario o timestamp.
-- La API oficial se usa para canal, playlist, videos, playlists y comentarios; subtítulos públicos y Whisper se usan únicamente para piezas seleccionadas.
+- La API oficial se usa para canal, playlist, videos, playlists y comentarios; subtítulos públicos y
+  Whisper se usan únicamente para piezas seleccionadas. Los comentarios se muestrean por defecto sólo
+  en referentes núcleo; un satélite sólo los recibe si una hipótesis explícita lo justifica y queda
+  registrada.
 - Los errores son resumibles: el manifiesto conserva éxito, fallo, causa y número de intentos por video.
 - No se añade arquitectura multi-tenant ni UI; esta fase valida una necesidad interna de un proyecto.
 - Claude audita evidencia y escribe solo en `docs/auditoria/CLAUDE-OUTBOX.md`; Camilo aprueba referentes y conclusión final.
+- El motor `youtube-analyzer` debe extender `sample_selector.py`, el CLI y el manifiesto para
+  soportar `tier=core|satellite` (nueva Task 8, TDD) antes de ejecutar inventario o muestra masiva de
+  los diez referentes (Task 9).
+
+**Nota histórica (2026-08-31 → 2026-09-02):** el alcance original de este plan fijaba una selección
+final de 3 canales en español y 3 en inglés (Eloísa Wolf como candidata, no automática) y una muestra
+uniforme de 25–35 piezas por canal para seis referentes en total (150–210 piezas). Task 7 ejecutó ese
+alcance y produjo la propuesta 3+3 documentada en `docs/fase-0/02-matriz-seleccion.md` (a la fecha de
+esta nota, en reauditoría, `EN_AUDITORIA`). El 2026-09-02 Camilo aprobó explícitamente: «Apruebo el
+alcance Fase 0 de 5+5 con seis núcleos y cuatro satélites, incluyendo a Eloísa Wolf como núcleo
+especializado», ampliando el alcance a 5+5 tiered según
+`docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md`. Las Tasks 8–12 de este plan (antes
+8–11) reflejan el alcance ampliado; Task 7 permanece como registro histórico de lo ya ejecutado.
 
 ---
 
@@ -50,8 +83,12 @@
 - `docs/fase-0/00-metodologia.md`: criterios, puntuación, muestreo y trazabilidad.
 - `docs/fase-0/01-longlist-referentes.md`: 10–15 identidades verificadas.
 - `docs/fase-0/02-matriz-seleccion.md`: puntuaciones, justificación y gate de Camilo.
-- `docs/fase-0/referentes/{es-01,es-02,es-03,en-01,en-02,en-03}/`: ficha, inventario, muestra, análisis y auditoría.
-- `docs/fase-0/comparativas/{posicionamiento,formatos-y-series,titulos-y-miniaturas,comunidad-y-distribucion,modelo-operativo}.md`.
+- `docs/fase-0/referentes/{es-dotcsv,es-midudev,es-eloisa-wolf,en-kurzgesagt,en-the-futur,en-statquest}/`
+  (tier `core`): ficha, inventario, muestra 25–35, análisis y auditoría.
+- `docs/fase-0/referentes/{es-quantumfracture,es-la-hiperactina,en-matt-wolfe,en-coldfusion}/` (tier
+  `satellite`): ficha, inventario, dossier dirigido 8–10, pregunta de contraste, análisis y auditoría;
+  sin comentarios por defecto.
+- `docs/fase-0/comparativas/{posicionamiento,formatos-y-series,titulos-y-miniaturas,comunidad-y-distribucion,modelo-operativo,anexo-satelites}.md`.
 - `docs/fase-0/youtube-capacidades-2026.md`: posibilidades verificadas de canal profesional.
 - `docs/fase-0/conclusiones-para-ia-sin-barreras.md`: respuesta a la pregunta de cierre.
 - `docs/fase-0/evidencias/manifest.json`: hashes, fechas, fuentes y estado de lotes.
@@ -569,7 +606,16 @@ git add phase0_cli.py tests/test_phase0_cli.py .gitignore README.md
 git commit -m "feat: orchestrate resumable phase zero batches"
 ```
 
-### Task 7: Formalizar metodología, longlist y selección 3+3
+### Task 7: Formalizar metodología, longlist y selección 3+3 (histórico — completado bajo el alcance original)
+
+> **Estado histórico:** esta Task se ejecutó y quedó auditada bajo el alcance original 3+3
+> (`docs/fase-0/00-metodologia.md` a `03-ledger-evidencia-puntajes.md`, actualmente en revisión 2,
+> `EN_AUDITORIA`). El 2026-09-02 Camilo amplió el alcance a 5+5 tiered (seis núcleos, cuatro
+> satélites) — ver `docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md`. Los pasos de
+> abajo describen lo que ya ocurrió y no se re-ejecutan; la selección estratégica vigente para las
+> Tasks 8–12 es la de esa spec, no la propuesta 3+3 de esta Task. La actualización de los cuatro
+> documentos de Task 7 y del manifiesto para reflejar el 5+5 tiered queda pendiente como trabajo de
+> Codex, fuera del alcance de esta edición.
 
 **Files:**
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/00-metodologia.md`
@@ -609,7 +655,114 @@ git add docs/fase-0/00-metodologia.md docs/fase-0/01-longlist-referentes.md \
 git commit -m "research: select six channel references"
 ```
 
-### Task 8: Inventariar y seleccionar la muestra de los seis canales
+### Task 8: Extender el motor para muestreo por nivel (`tier=core|satellite`)
+
+> **Motivo:** Camilo aprobó el 2026-09-02 el alcance 5+5 tiered
+> (`docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md`). El selector, el CLI y el
+> manifiesto actuales sólo conocen una muestra uniforme de 25–35 piezas sin distinguir núcleo de
+> satélite. Esta Task es puramente de motor (TDD), se ejecuta en el worktree del motor y no toca
+> `IA-Sin-Barreras/docs/fase-0`; los diez inventarios y muestras reales se ejecutan después, en la
+> Task 9.
+
+**Files:**
+- Modify: `/Users/user/proyectos/youtube-analyzer/sample_selector.py`
+- Modify: `/Users/user/proyectos/youtube-analyzer/phase0_cli.py`
+- Modify: `/Users/user/proyectos/youtube-analyzer/tests/test_sample_selector.py`
+- Modify: `/Users/user/proyectos/youtube-analyzer/tests/test_phase0_cli.py`
+- Modify: `/Users/user/proyectos/youtube-analyzer/README.md`
+
+**Interfaces:**
+- Consumes: `ChannelInventory`, `as_of`, `tier: Literal["core", "satellite"] = "core"`, `contrast_question: str | None = None` (obligatorio sólo si `tier="satellite"`).
+- Produces: `select_sample(inventory, as_of, target_size=30, editorial_labels=None, tier="core", contrast_question=None) -> list[SampleEntry]` con validación de rango por nivel; `sample.json` con `tier` y `contrast_question` en el sobre; CLI `sample --tier {core,satellite} --contrast-question TEXT`; CLI `comments` que omite satélites por defecto salvo `--force-comments`.
+
+- [ ] **Step 1: Escribir pruebas de rango, validación y CLI por nivel**
+
+Añadir a `tests/test_sample_selector.py`: `tier="core"` conserva el rango `25–35` ya probado;
+`tier="satellite"` acepta `target_size` entre `8` y `10` y rechaza fuera de rango con `ValueError`;
+`tier="satellite"` sin `contrast_question` (o vacío) lanza `ValueError`; un `tier` fuera de
+`{"core", "satellite"}` lanza `ValueError`; el resultado no cambia de forma (`SampleEntry` sin campos
+nuevos).
+
+Añadir a `tests/test_phase0_cli.py`: `sample --tier satellite --contrast-question "..."` escribe
+`sample.json` con `"tier": "satellite"` y `"contrast_question"` igual al valor dado; `sample --tier
+core` (o el valor por defecto) escribe `"tier": "core"` y `"contrast_question": null`; `comments` sin
+`--force-comments` sobre una fila con `--tier satellite` no llama `commentThreads.list` y registra
+`"status": "skipped_satellite_default"` en `run-state.json`; `comments --force-comments
+--contrast-question "..."` sobre una fila satélite sí ejecuta el muestreo y registra la pregunta que
+lo justifica; el comportamiento de `tier=core` no cambia frente a las pruebas existentes.
+
+- [ ] **Step 2: Ejecutar el fallo inicial**
+
+Run:
+
+```bash
+.venv/bin/pytest tests/test_sample_selector.py tests/test_phase0_cli.py -v
+```
+
+Expected: FAIL — `select_sample()` y los comandos CLI no aceptan `tier` ni `contrast_question` todavía.
+
+- [ ] **Step 3: Implementar la validación por nivel**
+
+```python
+CORE_RANGE = range(25, 36)
+SATELLITE_RANGE = range(8, 11)
+
+def select_sample(
+    inventory: ChannelInventory,
+    as_of: date,
+    target_size: int = 30,
+    editorial_labels: Mapping[str, set[str]] | None = None,
+    tier: str = "core",
+    contrast_question: str | None = None,
+) -> list[SampleEntry]:
+    if tier not in {"core", "satellite"}:
+        raise ValueError("tier must be 'core' or 'satellite'")
+    if tier == "core" and target_size not in CORE_RANGE:
+        raise ValueError("target_size must be between 25 and 35 for tier=core")
+    if tier == "satellite":
+        if target_size not in SATELLITE_RANGE:
+            raise ValueError("target_size must be between 8 and 10 for tier=satellite")
+        if not contrast_question or not contrast_question.strip():
+            raise ValueError("contrast_question is required for tier=satellite")
+    # ... cuerpo existente de estratos y relleno, sin cambios ...
+```
+
+En `phase0_cli.py`, el comando `sample` añade `--tier` (por defecto `core`) y `--contrast-question`, y escribe el sobre:
+
+```python
+sample_payload = {
+    "tier": tier,
+    "contrast_question": contrast_question if tier == "satellite" else None,
+    "entries": [asdict(entry) for entry in entries],
+}
+```
+
+El comando `comments` lee `tier` desde `sample.json`; si `tier == "satellite"` y no se pasó
+`--force-comments`, escribe `{"status": "skipped_satellite_default"}` en `run-state.json` para ese
+`reference-id` y no llama a la API. `--force-comments` exige `--contrast-question` para dejar
+registrada la hipótesis que justifica el gasto de cuota.
+
+- [ ] **Step 4: Ejecutar pruebas y suite completa**
+
+Run:
+
+```bash
+.venv/bin/pytest tests/test_sample_selector.py tests/test_phase0_cli.py -v
+.venv/bin/pytest -q
+```
+
+Expected: todas pasan; el conteo total crece frente al baseline de la Task 6.
+
+- [ ] **Step 5: Documentar y commit**
+
+Actualizar `README.md` con `--tier` y `--force-comments`. Run:
+
+```bash
+git add sample_selector.py phase0_cli.py tests/test_sample_selector.py tests/test_phase0_cli.py README.md
+git commit -m "feat: add core/satellite tier to sample selection"
+```
+
+### Task 9: Inventariar y muestrear los diez referentes (seis núcleos, cuatro satélites)
 
 **Files:**
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/referentes/<reference-id>/ficha.md`
@@ -619,12 +772,15 @@ git commit -m "research: select six channel references"
 - Modify: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/evidencias/manifest.json`
 
 **Interfaces:**
-- Consumes: seis filas aprobadas con `reference_id` y `channel_id`.
-- Produces: inventario contrastado y muestra regenerable de 25–35 videos por referente.
+- Consumes: diez filas aprobadas por Camilo con `reference_id`, `channel_id` y `tier` — núcleos
+  `es-dotcsv`, `es-midudev`, `es-eloisa-wolf`, `en-kurzgesagt`, `en-the-futur`, `en-statquest`;
+  satélites `es-quantumfracture`, `es-la-hiperactina`, `en-matt-wolfe`, `en-coldfusion`.
+- Produces: inventario contrastado de los diez canales; muestra núcleo regenerable de 25–35 videos;
+  dossier satélite regenerable de 8–10 videos con pregunta de contraste registrada.
 
-- [ ] **Step 1: Ejecutar inventario por cada fila aprobada**
+- [ ] **Step 1: Ejecutar inventario por cada una de las diez filas aprobadas**
 
-Para cada fila de la matriz:
+Para cada una de las diez filas:
 
 ```bash
 /Users/user/proyectos/youtube-analyzer/.venv/bin/python \
@@ -635,48 +791,81 @@ Para cada fila de la matriz:
   --captured-at <fecha-UTC-ISO8601>
 ```
 
-Los valores entre ángulos se leen literalmente de la fila aprobada; no se adivinan desde el nombre visible.
+Los valores entre ángulos se leen literalmente de la fila aprobada; no se adivinan desde el nombre
+visible. El inventario se ejecuta completo para los diez, incluidos los cuatro satélites.
 
 - [ ] **Step 2: Contrastar catálogo**
 
-Comparar cantidad inventariada, `declared_public_video_count` y conteo visible. Diferencias se explican como privados, eliminados, restringidos o eventual consistencia; nunca se corrige el snapshot manualmente.
+Comparar cantidad inventariada, `declared_public_video_count` y conteo visible para cada uno de los
+diez canales. Diferencias se explican como privados, eliminados, restringidos o eventual
+consistencia; nunca se corrige el snapshot manualmente.
 
 - [ ] **Step 3: Clasificar formatos de la muestra candidata**
 
-Crear `clasificacion-editorial.json` por `video_id` con etiquetas permitidas: `largo`, `short`, `directo`, `entrevista`, `podcast`, `serie`, `conversion`. Citar playlist, URL o señal visible que respalde cada etiqueta; duración sola no prueba que una pieza sea Short.
+Crear `clasificacion-editorial.json` por `video_id` con etiquetas permitidas: `largo`, `short`,
+`directo`, `entrevista`, `podcast`, `serie`, `conversion`. Citar playlist, URL o señal visible que
+respalde cada etiqueta; duración sola no prueba que una pieza sea Short. Aplica a los diez
+referentes.
 
-- [ ] **Step 4: Generar la muestra**
+- [ ] **Step 4: Generar la muestra según el nivel de cada referente**
+
+Para los seis núcleos:
 
 ```bash
 /Users/user/proyectos/youtube-analyzer/.venv/bin/python \
   /Users/user/proyectos/youtube-analyzer/phase0_cli.py sample \
   --project-root /Users/user/proyectos/IA-Sin-Barreras \
   --reference-id <valor-reference_id-de-la-matriz> \
-  --as-of <fecha-YYYY-MM-DD> --target-size 30
+  --as-of <fecha-YYYY-MM-DD> --target-size 30 --tier core
 ```
 
-Expected: 25–35 IDs únicos o excepción explícita por catálogo menor.
+Para los cuatro satélites, con la pregunta de contraste exacta de cada uno:
+
+```bash
+/Users/user/proyectos/youtube-analyzer/.venv/bin/python \
+  /Users/user/proyectos/youtube-analyzer/phase0_cli.py sample \
+  --project-root /Users/user/proyectos/IA-Sin-Barreras \
+  --reference-id <valor-reference_id-de-la-matriz> \
+  --as-of <fecha-YYYY-MM-DD> --target-size 9 --tier satellite \
+  --contrast-question "<pregunta-de-contraste-de-la-fila>"
+```
+
+Preguntas de contraste fijadas por el spec 5x5 tiered:
+
+| `reference_id` | Pregunta de contraste |
+| --- | --- |
+| `es-quantumfracture` | ¿Qué mecanismos hacen que una explicación de un asunto público complejo conserve rigor y narrativa? |
+| `es-la-hiperactina` | ¿Qué cambia cuando la explicación debe ser especialmente prudente por su posible impacto en salud/servicios sensibles? |
+| `en-matt-wolfe` | ¿Qué arquitectura canal–producto puede adaptarse éticamente y qué tácticas deben quedar fuera? |
+| `en-coldfusion` | ¿Qué elementos de estructura documental hacen entendible un caso tecnológico/organizacional de mayor duración? |
+
+Expected: núcleos con 25–35 IDs únicos o excepción explícita por catálogo menor; satélites con 8–10
+IDs únicos y `contrast_question` no vacía en `sample.json`.
 
 - [ ] **Step 5: Registrar hashes y commit**
 
-El manifest guarda SHA-256, fecha, comando y cantidad por archivo. Ejecutar `git check-ignore` contra un transcript de prueba antes de commitear.
+El manifest guarda SHA-256, fecha, comando, cantidad y `tier` por archivo. Ejecutar `git
+check-ignore` contra un transcript de prueba antes de commitear.
 
 ```bash
 git add docs/fase-0/referentes docs/fase-0/evidencias/manifest.json
-git commit -m "research: inventory and sample six reference channels"
+git commit -m "research: inventory and sample ten reference channels by tier"
 ```
 
-### Task 9: Analizar las piezas y señales de audiencia
+### Task 10: Analizar las piezas y señales de audiencia por nivel
 
 **Files:**
 - Generate: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/referentes/<reference-id>/analisis/<video-id>.md`
-- Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/referentes/<reference-id>/audiencia.md`
-- Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/referentes/<reference-id>/patrones.md`
+- Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/referentes/<reference-id>/audiencia.md` (sólo núcleos)
+- Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/referentes/<reference-id>/patrones.md` (sólo núcleos)
+- Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/referentes/<reference-id>/contraste.md` (sólo satélites)
 - Local only: `/Users/user/proyectos/IA-Sin-Barreras/data/{raw,transcripts}/`
 
 **Interfaces:**
-- Consumes: seis `sample.json`, subtítulos públicos o Whisper temporal, comentarios públicos muestreados.
-- Produces: 150–210 análisis derivados y seis síntesis de audiencia/patrones.
+- Consumes: diez `sample.json` (seis núcleo, cuatro satélite), subtítulos públicos o Whisper
+  temporal, comentarios públicos muestreados sólo para núcleos por defecto.
+- Produces: 150–210 análisis derivados de los núcleos, 32–40 análisis derivados de los satélites,
+  seis síntesis de audiencia/patrones y cuatro fichas de contraste.
 
 - [ ] **Step 1: Ejecutar lotes resumibles por referente**
 
@@ -687,15 +876,18 @@ git commit -m "research: inventory and sample six reference channels"
   --reference-id <valor-reference_id-de-la-matriz> --max-attempts 3
 ```
 
-Reanudar el mismo comando después de fallos. No borrar `run-state.json` para forzar una apariencia de completitud.
+Ejecutar para los diez referentes. Reanudar el mismo comando después de fallos. No borrar
+`run-state.json` para forzar una apariencia de completitud.
 
 - [ ] **Step 2: Auditar cobertura del lote**
 
-Por canal, contabilizar `complete`, `failed` y `pending`. Un fallo conserva video, causa, ruta intentada —subtítulo o Whisper— y fecha. No producir análisis si no existe contenido fuente suficiente.
+Por canal, contabilizar `complete`, `failed` y `pending`. Un fallo conserva video, causa, ruta
+intentada —subtítulo o Whisper— y fecha. No producir análisis si no existe contenido fuente
+suficiente. Aplica a los diez referentes.
 
-- [ ] **Step 3: Muestrear comentarios de forma acotada**
+- [ ] **Step 3: Muestrear comentarios sólo para los núcleos**
 
-Para cada canal ejecutar:
+Para cada uno de los seis núcleos ejecutar:
 
 ```bash
 /Users/user/proyectos/youtube-analyzer/.venv/bin/python \
@@ -704,11 +896,21 @@ Para cada canal ejecutar:
   --reference-id <valor-reference_id-de-la-matriz>
 ```
 
-El comando toma hasta 20 comentarios de 10 videos: 5 de alto impacto, 3 recientes y 2 de conversión. Los comentarios crudos van a `data/raw`; `audiencia.md` conserva patrones agregados, URLs y citas breves.
+El comando toma hasta 20 comentarios de 10 videos: 5 de alto impacto, 3 recientes y 2 de conversión.
+Los comentarios crudos van a `data/raw`; `audiencia.md` conserva patrones agregados, URLs y citas
+breves. Los cuatro satélites **no** reciben este paso por defecto; si una hipótesis explícita lo
+justifica, se ejecuta con `--force-comments --contrast-question "<misma-pregunta-del-sample>"` (Task
+8) y la justificación queda registrada en `run-state.json`.
 
-- [ ] **Step 4: Sintetizar patrones por referente**
+- [ ] **Step 4: Sintetizar patrones (núcleos) y contraste (satélites)**
 
-`patrones.md` contiene: propuesta, formatos, hook/narrativa, evidencia, producción, CTA/ecosistema, prácticas transferibles, prácticas a evitar y vacíos. Cada sección enlaza al menos tres piezas cuando el catálogo lo permita.
+`patrones.md` (núcleos) contiene: propuesta, formatos, hook/narrativa, evidencia, producción,
+CTA/ecosistema, prácticas transferibles, prácticas a evitar y vacíos. Cada sección enlaza al menos
+tres piezas cuando el catálogo lo permita.
+
+`contraste.md` (satélites) responde explícitamente la pregunta de contraste de la fila aprobada,
+citando al menos tres de las 8–10 piezas del dossier cuando el catálogo lo permita, y se marca como
+**evidencia de contraste, no representación exhaustiva del canal**.
 
 - [ ] **Step 5: Verificar propiedad intelectual y commit**
 
@@ -725,10 +927,10 @@ Expected: cero crudos versionados; cualquier coincidencia larga revisada manualm
 
 ```bash
 git add docs/fase-0/referentes docs/fase-0/evidencias/manifest.json
-git commit -m "research: analyze reference channel samples"
+git commit -m "research: analyze ten reference channels by tier"
 ```
 
-### Task 10: Sintetizar YouTube 2026 y la estrategia diferencial
+### Task 11: Sintetizar YouTube 2026 y la estrategia diferencial (seis núcleos + anexo de cuatro satélites)
 
 **Files:**
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/youtube-capacidades-2026.md`
@@ -737,37 +939,51 @@ git commit -m "research: analyze reference channel samples"
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/comparativas/titulos-y-miniaturas.md`
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/comparativas/comunidad-y-distribucion.md`
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/comparativas/modelo-operativo.md`
+- Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/comparativas/anexo-satelites.md`
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/conclusiones-para-ia-sin-barreras.md`
 
 **Interfaces:**
-- Consumes: seis inventarios, muestras, análisis, señales de audiencia y documentación oficial vigente de YouTube.
-- Produces: decisiones `ADOPTAR`, `ADAPTAR`, `RECHAZAR` y el espacio diferencial de IA Sin Barreras.
+- Consumes: diez inventarios, muestras/dossieres, análisis, señales de audiencia (núcleos) y fichas
+  de contraste (satélites), y documentación oficial vigente de YouTube.
+- Produces: decisiones `ADOPTAR`, `ADAPTAR`, `DELIMITAR` o `RECHAZAR` y el espacio diferencial de IA
+  Sin Barreras.
 
 - [ ] **Step 1: Investigar capacidades vigentes en fuentes primarias**
 
 Cubrir formatos, podcasts, directos, Shorts, posts/comunidad, membresías, cursos u ofertas educativas disponibles, analítica, miniaturas/títulos y herramientas de traducción/doblaje que estén oficialmente documentadas en la fecha de captura. Citar ayuda oficial de YouTube/Google; marcar disponibilidad regional o de cuenta.
 
-- [ ] **Step 2: Construir las cinco comparativas**
+- [ ] **Step 2: Construir las cinco comparativas de núcleo y el anexo de satélites**
 
-Cada documento usa una tabla con filas de patrón y columnas para los seis referentes, evidencia y decisión para IA Sin Barreras. Una celda vacía se marca `SIN_EVIDENCIA`, no se interpreta como ausencia real.
+Cada uno de los cinco documentos de comparativa usa una tabla con filas de patrón y **seis**
+columnas —una por núcleo—, evidencia y decisión para IA Sin Barreras. Una celda vacía se marca
+`SIN_EVIDENCIA`, no se interpreta como ausencia real. `anexo-satelites.md` documenta, por cada uno
+de los cuatro satélites, la respuesta a su pregunta de contraste y si esa evidencia confirma, matiza
+o refuta algo de la comparativa de núcleos; nunca sustituye la tabla principal.
 
 - [ ] **Step 3: Responder la pregunta de cierre**
 
-`conclusiones-para-ia-sin-barreras.md` debe responder explícitamente: qué copiar, qué evitar y qué espacio de impacto no ocupa ninguno. Debe conectar el resultado con la promesa “Menos promesas sobre IA. Más soluciones reales, construidas con organizaciones reales y resultados verificables”, y proponer una sola vertical inicial, sin diseñar todavía la parrilla de Fase 1.
+`conclusiones-para-ia-sin-barreras.md` debe responder explícitamente: qué copiar, qué evitar y qué
+espacio de impacto no ocupa ninguno de los diez referentes. Debe conectar el resultado con la
+promesa “Menos promesas sobre IA. Más soluciones reales, construidas con organizaciones reales y
+resultados verificables”, y proponer una sola vertical inicial, sin diseñar todavía la parrilla de
+Fase 1.
 
 - [ ] **Step 4: Crear un registro de decisiones accionables**
 
-Para cada decisión: `ID`, `ADOPTAR|ADAPTAR|RECHAZAR`, evidencia, razón, efecto esperado, costo operativo y gate de validación. Las decisiones estratégicas quedan `PENDIENTE_CAMILO` hasta aprobación explícita.
+Para cada decisión: `ID`, `ADOPTAR|ADAPTAR|DELIMITAR|RECHAZAR`, evidencia, razón, efecto esperado,
+costo operativo y gate de validación. `DELIMITAR` se usa cuando la práctica es útil pero su versión
+comercial/de venta debe quedar fuera (por ejemplo, tácticas de `es-eloisa-wolf`, `en-the-futur` o
+`en-matt-wolfe`). Las decisiones estratégicas quedan `PENDIENTE_CAMILO` hasta aprobación explícita.
 
 - [ ] **Step 5: Commit**
 
 ```bash
 git add docs/fase-0/youtube-capacidades-2026.md docs/fase-0/comparativas \
   docs/fase-0/conclusiones-para-ia-sin-barreras.md
-git commit -m "research: synthesize phase zero channel strategy"
+git commit -m "research: synthesize phase zero channel strategy for ten references"
 ```
 
-### Task 11: Auditar y cerrar la Fase 0
+### Task 12: Auditar y cerrar la Fase 0
 
 **Files:**
 - Modify: `/Users/user/proyectos/IA-Sin-Barreras/docs/auditoria/CLAUDE-OUTBOX.md`
@@ -782,7 +998,11 @@ git commit -m "research: synthesize phase zero channel strategy"
 
 - [ ] **Step 1: Ejecutar controles cuantitativos**
 
-Verificar mediante script o `jq`: 10–15 candidatos; exactamente 3 `es-*` y 3 `en-*`; 25–35 muestras por canal salvo excepción; `captured_at` en inventarios; `source_url` en claims; cero transcripciones rastreadas por Git.
+Verificar mediante script o `jq`: 10–15 candidatos en el longlist; exactamente 5 `es-*` y 5 `en-*`
+entre los diez seleccionados; exactamente seis marcados `tier=core` (incluida `es-eloisa-wolf`) y
+cuatro `tier=satellite`; 25–35 muestras por canal núcleo y 8–10 por dossier satélite salvo excepción
+documentada; cada satélite con `contrast_question` no vacía; `captured_at` en inventarios;
+`source_url` en claims; cero transcripciones rastreadas por Git.
 
 - [ ] **Step 2: Solicitar auditoría integral a Claude**
 
@@ -794,7 +1014,9 @@ Cada hallazgo se reproduce. Codex corrige o refuta con fuente; el ledger registr
 
 - [ ] **Step 4: Obtener aprobación de Camilo**
 
-Presentar un resumen ejecutivo con seis referentes, espacio diferencial, vertical recomendada y cinco decisiones de mayor impacto. Registrar fecha y texto de aprobación o ajustes; sin este gate el estado máximo es `FASE_0_LISTA_PARA_DECISION`.
+Presentar un resumen ejecutivo con diez referentes (seis núcleos, cuatro satélites), espacio
+diferencial, vertical recomendada y cinco decisiones de mayor impacto. Registrar fecha y texto de
+aprobación o ajustes; sin este gate el estado máximo es `FASE_0_LISTA_PARA_DECISION`.
 
 - [ ] **Step 5: Ejecutar cierre técnico**
 
