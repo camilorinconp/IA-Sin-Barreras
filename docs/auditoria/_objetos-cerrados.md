@@ -10,6 +10,8 @@ Un objeto solo se registra aquí tras recorrer `BORRADOR → EN_AUDITORIA → CO
 
 ## Objetos
 
-| Objeto | Estado | Auditoría | Evidencia | Gate humano |
+| Objeto | Estado actual | Auditoría histórica | Evidencia histórica | Gate humano |
 | --- | --- | --- | --- | --- |
-| `fase-0/seleccion-referentes` | `APROBADO` | `AUD-020`, `AUD-021`, `AUD-022` | Metodología, longlist 6+6, matriz y ledger por criterio; 77/77 puntajes 4–5, aritmética y fuentes re-auditadas. | `PENDIENTE_CAMILO`: sólo Camilo puede aprobar o ajustar los seis `reference_id` antes de Task 8. |
+| `fase-0/seleccion-referentes` | `APROBADO` | `AUD-020`–`AUD-025`; revisión 3 cerrada | La revisión 3 conserva metodología, longlist 6+6, matriz, ledger 77/77 y añade selección tiered 5+5. | `APROBADO` el 2026-09-02: seis núcleos, cuatro satélites y Eloísa Wolf como núcleo especializado. |
+
+La fila conserva el cierre histórico y registra el cierre de la revisión 3 recomendado por `AUD-025`.

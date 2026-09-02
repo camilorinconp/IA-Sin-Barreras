@@ -1,7 +1,7 @@
 # IA Sin Barreras — Fundación operativa y Fase 0 de investigación
 
 **Fecha:** 2026-08-31
-**Estado:** FUNDACIÓN IMPLEMENTADA Y CERRADA TÉCNICAMENTE · motor de Fase 0 (Tasks 1–6) completado; Fase 0 en ejecución documental (Task 7); selección 3+3 pendiente de Camilo; integración/publicación aún sujetas a gate explícito
+**Estado:** FUNDACIÓN IMPLEMENTADA Y CERRADA TÉCNICAMENTE · Task 7 documental completada; alcance 5+5 por niveles aprobado por Camilo el 2026-09-02; extensión técnica del motor pendiente; integración/publicación aún sujetas a gate explícito
 **Responsable:** Camilo Rincón
 **Alcance:** fundación del proyecto + investigación profesional de referentes
 
@@ -9,6 +9,11 @@
 > reejecutar; los pasos y comandos correspondientes del plan son registro histórico. Desktop y Remote
 > fueron confirmados por el responsable, lo cual sólo habilita el gate externo de integración/publicación.
 > No hay integración, publicación ni Fase 0 ejecutadas o autorizadas por esa confirmación.
+
+> **Actualización de alcance (2026-09-02):** la propuesta 3+3 de este documento queda como antecedente
+> histórico. La decisión vigente es 5+5 con seis núcleos y cuatro satélites, definida en
+> `docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md` y materializada en
+> `docs/fase-0/02-matriz-seleccion.md`.
 
 ---
 
@@ -311,7 +316,7 @@ cambian.
 
 ### Nivel 2: muestra profunda
 
-Se analizarán aproximadamente 25–35 piezas por canal, entre 150 y 210 en total:
+Se analizarán 25–35 piezas por cada canal núcleo y 8–10 por cada satélite, entre 182 y 250 en total:
 
 - Videos de mayor impacto histórico.
 - Mejores resultados normalizados por antigüedad y tamaño del canal.
@@ -505,14 +510,16 @@ con `finishing-a-development-branch`, sin merge ni push implícitos. Cloud perma
 ### Investigación
 
 - Longlist de 10–15 candidatos con identidad verificada.
-- Tres referentes en español y tres en inglés seleccionados con matriz y aprobación de Camilo.
+- Diez referentes seleccionados con matriz y aprobación de Camilo: cinco en español, cinco en inglés,
+  seis núcleos —incluida Eloísa Wolf— y cuatro satélites.
 - Inventario contrastado contra el conteo público disponible de cada canal.
-- Muestra profunda regenerable de 25–35 piezas por canal, o excepción documentada cuando el catálogo
-  sea menor.
+- Muestra profunda regenerable de 25–35 piezas por canal núcleo y dossier dirigido de 8–10 piezas por
+  canal satélite con `contrast_question` no vacía, o excepción documentada cuando el catálogo sea menor.
+- Comentarios por defecto sólo en núcleos; en satélites requieren una hipótesis explícita registrada.
 - Toda conclusión importante enlazada a video, URL y timestamp o dato de inventario.
 - Estadísticas con fecha de captura.
 - Cero transcripciones completas de terceros en Git.
-- Comparativas y conclusión estratégica completas.
+- Comparativas de seis núcleos, anexo de cuatro satélites y conclusión estratégica completas.
 - Auditoría de Claude cerrada sin hallazgos críticos o altos pendientes.
 - Aprobación final de Camilo antes de iniciar el diseño profesional del canal.
 

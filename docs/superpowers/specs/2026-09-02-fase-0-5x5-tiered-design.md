@@ -32,11 +32,10 @@ Task 7 del plan ejecutó ese alcance 3+3 y produjo la propuesta documentada en
 `03-ledger-evidencia-puntajes.md`, con doce candidatos identity-confirmados (seis ES, seis EN). Esa
 propuesta permanece **como registro histórico** de lo ya ejecutado y auditado (`AUD-020` a
 `AUD-022`); al momento de esta spec, esos cuatro documentos y `docs/fase-0/evidencias/manifest.json`
-están en revisión 2 de Task 7 (`EN_AUDITORIA`, propuesta interna aún `es-dotcsv, es-midudev,
-es-quantumfracture, en-kurzgesagt, en-the-futur, en-statquest`). Esta spec **no edita** esos cinco
-archivos: son propiedad de Codex bajo la gobernanza de `docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md`
-§6, y su actualización para reflejar el 5+5 tiered queda como trabajo pendiente posterior a esta
-aprobación, ejecutado por Codex.
+entraron en revisión 3 de Task 7 (`EN_AUDITORIA`) para incorporar la selección aprobada 5+5. Esos
+cinco archivos son propiedad de Codex bajo la gobernanza de
+`docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md` §6; Codex los actualiza y Claude audita
+exclusivamente mediante su outbox.
 
 Esta spec registra la decisión de alcance que las Tasks 8–12 del plan (numeración posterior a la
 inserción de la Task 8 de motor, ver §5) deben seguir a partir de ahora.
@@ -153,11 +152,10 @@ esta spec para reflejar el 5+5 tiered:
 2. **Gate técnico (Codex + auditoría Claude) — pendiente.** Antes de ejecutar la Task 9 (inventario y
    muestra masiva), la Task 8 de motor debe quedar implementada, con pruebas rojas/verdes y suite
    completa en verde. Claude audita la coherencia del contrato extendido; no decide estrategia.
-3. **Gate de selección estratégica en `docs/fase-0/02-matriz-seleccion.md` — pendiente de Codex.** Esta
-   spec aprueba el *alcance* 5+5 tiered y la membresía núcleo/satélite; no reescribe el objeto de
-   auditoría `fase-0/seleccion-referentes`, que sigue en `EN_AUDITORIA` con su propuesta interna 3+3.
-   Codex debe actualizar ese objeto para reflejar el 5+5 tiered y reabrir su ciclo de auditoría antes
-   de cerrar Task 7 como superseded.
+3. **Gate de selección estratégica — cumplido; auditoría documental pendiente.**
+   `docs/fase-0/02-matriz-seleccion.md` registra el 5+5 tiered aprobado. El objeto
+   `fase-0/seleccion-referentes` permanece `EN_AUDITORIA` hasta que Claude compruebe coherencia,
+   conteos, niveles y trazabilidad de la decisión.
 4. **Task 12 (cierre de Fase 0):** verifica exactamente 5 `es-*` y 5 `en-*` entre los diez
    seleccionados, seis marcados `tier=core` (incluida `es-eloisa-wolf`) y cuatro `tier=satellite`,
    rangos de muestra por nivel, `contrast_question` no vacía en cada satélite, fuente/captura de los

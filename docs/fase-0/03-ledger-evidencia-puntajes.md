@@ -2,7 +2,8 @@
 
 **Fecha de investigación y captura:** 2026-09-01
 **Estado de auditoría:** `APROBADO`
-**Gate de decisión estratégica:** `PENDIENTE_CAMILO`
+**Gate de decisión estratégica:** `APROBADO`
+**Fecha de aprobación:** 2026-09-02
 
 Este ledger antecede la puntuación final de la matriz. Incluye **cada** celda con puntaje 4 o 5; una
 celda 0–3 no se convierte implícitamente en evidencia positiva. `URL directa` apunta a una página,
@@ -49,8 +50,8 @@ canal se etiquetan como tales y no se interpretan como validación independiente
 | `es-quantumfracture` | M | 4 | [sitio oficial](https://quantumfracture.es/) | Sitio oficial | Asocia la marca QuantumFracture con el responsable y sus proyectos públicos. (2026-09-01) |
 | `es-quantumfracture` | K | 5 | [entrevista Cadena SER](https://cadenaser.com/nacional/2025/04/25/quantum-fracture-habla-sin-tapujos-de-los-debates-entre-cientificos-y-terraplanistas-no-estoy-de-acuerdo-cadena-ser/) | Entrevista de medio público | El intercambio reciente confirma continuidad de la voz pública de divulgación; puntuación a contrastar con inventario, no con seguidores. (2026-09-01) |
 | `es-quantumfracture` | D | 5 | [entrevista Cadena SER](https://cadenaser.com/nacional/2025/04/25/quantum-fracture-habla-sin-tapujos-de-los-debates-entre-cientificos-y-terraplanistas-no-estoy-de-acuerdo-cadena-ser/) | Entrevista de medio público | La conversación confronta desinformación y prioriza explicación de evidencia científica. (2026-09-01) |
-| `en-ai-explained` | R | 5 | [AI Futures Forum](https://aiforum.org.uk/links-and-tools/) | Lista/blog externo independiente | La lista externa describe AI Explained como comentario técnico/accesible de novedades importantes de IA y lo vincula con SimpleBench; confirma pertinencia fuera de sus propiedades, sin atribuirle una curaduría institucional. (2026-09-01) |
-| `en-ai-explained` | A | 4 | [AI Futures Forum](https://aiforum.org.uk/links-and-tools/) | Directorio editorial independiente | La organización identifica el canal y su trabajo en SimpleBench; se conserva 4, no 5, porque no equivale a certificación institucional. (2026-09-01) |
+| `en-ai-explained` | R | 4 | [AI Futures Forum](https://aiforum.org.uk/links-and-tools/) | Lista/blog externo independiente | La lista externa describe AI Explained como comentario técnico/accesible de novedades importantes de IA y lo vincula con SimpleBench. Sustenta relevancia general fuerte para IA, pero no evidencia excepcional de aplicación con organizaciones locales o ciudadanía; por eso baja de 5 a 4. (2026-09-01) |
+| `en-ai-explained` | A | 4 | [AI Futures Forum](https://aiforum.org.uk/links-and-tools/) | Lista/blog externo independiente | Una fuente ajena identifica el canal y su trabajo en SimpleBench; se conserva 4, no 5, porque no equivale a certificación institucional. (2026-09-01) |
 | `en-ai-explained` | O | 4 | [LM Council / benchmarks](https://lmcouncil.ai/benchmarks) | Producto oficial del creador | Ofrece una interfaz de comparación y snapshots con fuente/fecha, más allá de comentarios de actualidad. (2026-09-01) |
 | `en-matt-wolfe` | R | 4 | [FutureTools FAQ](https://futuretools.io/faq) | Sitio oficial | Explica una curaduría de herramientas de IA con actualización manual; útil como referencia crítica de utilidad de herramientas. (2026-09-01) |
 | `en-matt-wolfe` | A | 4 | [sitio de Matt Wolfe](https://mattwolfe.com/) | Sitio oficial | Identifica al creador, sus vídeos/podcast y su actividad profesional; no prueba resultados de terceros. (2026-09-01) |

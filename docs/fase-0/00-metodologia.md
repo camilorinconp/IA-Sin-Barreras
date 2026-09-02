@@ -3,14 +3,16 @@
 **Fecha de investigación:** 2026-09-01
 **Objeto:** `fase-0/seleccion-referentes`
 **Estado de auditoría:** `APROBADO`
-**Gate de decisión estratégica:** `PENDIENTE_CAMILO`
+**Gate de decisión estratégica:** `APROBADO`
+**Fecha de aprobación:** 2026-09-02
 
 ## Propósito y límite de esta entrega
 
 Esta etapa selecciona canales para investigar en profundidad; no afirma todavía patrones de sus vídeos ni
 ejecuta inventarios, transcripciones o análisis de comentarios. El resultado usa páginas públicas actuales
-para confirmar identidad y una evaluación comparativa inicial. La adquisición masiva comienza únicamente
-cuando Camilo apruebe o ajuste los seis IDs propuestos.
+para confirmar identidad y una evaluación comparativa inicial. Camilo aprobó el 2026-09-02 diez referentes
+en dos niveles; la adquisición masiva sólo comienza después de extender y auditar el motor para respetar
+esa profundidad diferenciada.
 
 La selección sirve a la arquitectura `Camilo Rincón → IA Sin Barreras → IgoTech`: autoridad personal con
 criterio, un laboratorio público de soluciones verificables y, sólo después, ejecución empresarial. Por
@@ -28,7 +30,7 @@ se enumeran en [el manifiesto de evidencias](evidencias/manifest.json).
 Una identidad que no pudiera demostrar correspondencia inequívoca entre nombre, handle y `channel_id`
 habría quedado como `IDENTIDAD_NO_CONFIRMADA` y fuera de la matriz. En esta longlist no queda ninguna
 fila en ese estado. Las métricas vivas no son insumo de la selección: se capturarán con fecha al inventariar
-los seis canales aprobados.
+los diez canales aprobados.
 
 ## Escala de puntuación
 
@@ -89,18 +91,22 @@ o visualizaciones.
 ## Cómo se toma la decisión
 
 1. Se puntúan las doce identidades confirmadas con las mismas reglas.
-2. Se eligen exactamente tres de cada idioma, buscando capacidades complementarias y no sólo el total más
-   alto: investigación/explicación, arquitectura de canal, educación práctica y conexión responsable con
-   organizaciones.
-3. Se hace explícito el mejor candidato no elegido de cada idioma y la razón de exclusión.
-4. Claude revisa identidad, fuentes, aritmética y sesgos de idioma/comercialización. Su auditoría puede
-   llevar el objeto a `APROBADO`, pero no reemplaza la decisión de Camilo.
-5. El gate se mantiene `PENDIENTE_CAMILO`; sin su texto expreso no se crea inventario ni muestra de los
-   seis canales.
+2. La propuesta histórica 3+3 se utilizó como punto de partida, no como decisión automática.
+3. Camilo aprobó exactamente cinco referentes por idioma, distribuidos en seis núcleos y cuatro satélites,
+   buscando capacidades complementarias. Eloísa Wolf es núcleo especializado por decisión expresa, no por
+   puntaje dominante.
+4. Los núcleos reciben investigación plena; los satélites responden preguntas de contraste fijas. Esta
+   diferencia evita multiplicar costo sin perder diversidad estratégica.
+5. Se documenta el mejor candidato excluido de cada idioma y por qué su capacidad queda cubierta o fuera
+   del propósito local.
+6. Claude revisa identidad, fuentes, aritmética, consistencia documental y sesgos. Su auditoría puede llevar
+   el objeto a `APROBADO`, pero no sustituye la decisión estratégica de Camilo.
 
 ## Qué se investigará después de la aprobación
 
 Para cada `reference_id` aprobado, el motor hermano `youtube-analyzer` registrará el catálogo público con
-`captured_at`, generará una muestra reproducible de 25–35 piezas y conservará sólo resultados derivados
-versionables. No se versionarán vídeo, audio ni transcripciones completas de terceros. Esta metodología no
-autoriza todavía API key, descarga ni procesamiento masivo.
+`captured_at`. Cada núcleo tendrá una muestra reproducible de 25–35 piezas y comentarios por defecto; cada
+satélite tendrá un dossier dirigido de 8–10 piezas, una pregunta de contraste explícita y ningún análisis
+de comentarios por defecto. Sólo se conservarán resultados derivados versionables: no se versionarán vídeo,
+audio ni transcripciones completas de terceros. Esta aprobación no autoriza aún el procesamiento masivo:
+antes debe completarse y auditarse la extensión técnica `tier=core|satellite`.

@@ -3597,3 +3597,577 @@ Telecinco, Innovadoras TIC, Kurzgesagt, GitHub de midudev, 3Cat, Prime Video, Su
 Eloísa Wolf, Patreon de AI Explained). La única escritura de esta corrida es este append estricto al final de
 `docs/auditoria/CLAUDE-OUTBOX.md`: no toqué `docs/fase-0/`, `docs/auditoria/pendientes.md` ni
 `_objetos-cerrados.md`.
+
+# Decimoséptima corrida — auditoría final local del alcance 5+5 tiered (`dc95d68` + diff sin commitear)
+
+## [2026-09-02 09:00] AUD-023 — objeto `fase-0/seleccion-referentes`, revisión 3
+
+**Objeto auditado.** `fase-0/seleccion-referentes` en su revisión 3: el commit `dc95d68`
+(`docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md`,
+`docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`) y el diff sin commitear de diez archivos
+(`DECISIONES-TECNICAS.md`, `docs/auditoria/_objetos-cerrados.md`, `docs/auditoria/pendientes.md`,
+`docs/fase-0/00-metodologia.md`, `01-longlist-referentes.md`, `02-matriz-seleccion.md`,
+`03-ledger-evidencia-puntajes.md`, `docs/fase-0/evidencias/manifest.json`, plan y spec).
+
+**Numeración de hallazgos.** `docs/auditoria/pendientes.md:43-46` ya registra `AUD-023/H1` … `AUD-023/H4`
+como `APLICADO`. Esta corrida **no reutiliza** esos cuatro números: los hallazgos nuevos empiezan en
+`AUD-023/H5`, y el primero de ellos es precisamente sobre esa pre-registración.
+
+**Método y límites.** Corrida local sin red, en el worktree
+`/Users/user/proyectos/IA-Sin-Barreras/.worktrees/fase-0-investigacion` (rama
+`feature/fase-0-investigacion`, HEAD `dc95d68`). Herramientas: `git show`/`git diff`/`git log`, `grep`,
+`sed`, `shasum -a 256` y Python de sólo lectura (`hashlib`, recomputación de las 12 sumas ponderadas,
+conteo y cruce celda a celda matriz↔ledger, parsing de `manifest.json`). Sin subagentes, sin `WebFetch`,
+sin `WebSearch`: **ninguna URL de la matriz, la longlist ni el manifiesto fue reverificada en vivo en esta
+corrida**; su verificación externa sigue siendo la de `AUD-020`–`AUD-022`, no la de hoy. El único archivo
+escrito es este outbox, por append estricto al final.
+
+### Comprobaciones ejecutadas
+
+1. **5 ES / 5 EN — VERIFICADO.** `manifest.json:39-50` (`selected_references`) contiene 10 entradas:
+   `es` = `es-dotcsv`, `es-midudev`, `es-eloisa-wolf`, `es-quantumfracture`, `es-la-hiperactina` (5);
+   `en` = `en-kurzgesagt`, `en-the-futur`, `en-statquest`, `en-matt-wolfe`, `en-coldfusion` (5).
+   Reproducción: `python3 -c "…collections.Counter(s['language'] for s in m['selected_references'])"` →
+   `{'es': 5, 'en': 5}`. La tabla de `02-matriz-seleccion.md:74-85` declara los mismos diez con el mismo
+   idioma, sin discrepancia.
+2. **6 core / 4 satellite — VERIFICADO.** `Counter(tier)` → `{'core': 6, 'satellite': 4}`.
+   Núcleos: `es-dotcsv`, `es-midudev`, `es-eloisa-wolf`, `en-kurzgesagt`, `en-the-futur`, `en-statquest`.
+   Satélites: `es-quantumfracture`, `es-la-hiperactina`, `en-matt-wolfe`, `en-coldfusion`. La matriz
+   marca «Núcleo»/«Núcleo especializado» exactamente en esas seis filas y «Satélite» en las otras cuatro;
+   `01-longlist-referentes.md:41-44` repite la misma partición. Los diez `reference_id` seleccionados son
+   subconjunto de los doce candidatos identity-confirmados (comprobado por conjuntos: diferencia vacía).
+3. **Eloísa núcleo y 69 intacto — VERIFICADO.** `manifest.json:42` la declara `"tier":"core"` con
+   `selection_basis` «puntaje Task 7 conservado en 69/100». `02-matriz-seleccion.md:18` mantiene
+   `3 4 4 3 4 3 4 3 3 3` con fórmula `9+12+8+6+8+6+8+6+3+3` y total **69**, idéntica a la fila previa al
+   diff (`git diff` no toca esa línea). `02-matriz-seleccion.md:78` la clasifica como «Núcleo
+   especializado» y `:90-92` atribuye la entrada a decisión estratégica, no a recalibración.
+4. **4 `contrast_question` — VERIFICADO.** Exactamente 4 entradas tienen `contrast_question` no nula y
+   son las 4 `tier=satellite`; las 6 `core` la tienen `null`. Ninguna cadena está vacía ni en blanco
+   (`sum(1 for s in sel if s.get('contrast_question'))` → 4). Coincide con el criterio de Task 12 del plan
+   (`2026-08-31-fase-0-investigacion.md:947` y siguientes).
+5. **Hashes del manifiesto con `shasum` — VERIFICADO, 4/4.** `shasum -a 256` sobre los cuatro artefactos
+   del árbol de trabajo devuelve exactamente los `sha256` de `manifest.json:18-21`:
+   - `00-metodologia.md` → `8407a7407c3b88a6bf01d28df02133d78b465b2a21b0bcea467fd95785af1c6b`
+   - `01-longlist-referentes.md` → `2f8faa6081c9b20b4b45b30a7aa2afe2da2b32c8c5855119b21259209bc15819`
+   - `02-matriz-seleccion.md` → `fb2215e8a26848037d065ca2b40cffc1bdb7bf04bce517c3968d8098af82e9fd`
+   - `03-ledger-evidencia-puntajes.md` → `5c5cba0cd4aff377f149243a7e7dd65826be8dfd44fb72b544b22465660cc713`
+   Los cuatro `status` del manifiesto son `EN_AUDITORIA`, coherentes con las cabeceras
+   `00-metodologia.md:5`, `01-longlist-referentes.md:4`, `02-matriz-seleccion.md:5` y
+   `03-ledger-evidencia-puntajes.md:4`, y con `manifest.json:8`.
+6. **`DESCARTAR` — VERIFICADO.** Búsqueda literal de `RECHAZAR` en `*.md`/`*.json`/`*.ts`/`*.py`/`*.sh`
+   (excluyendo `node_modules`, `dist`, `.git`): **cero coincidencias**. `DESCARTAR` aparece en el
+   vocabulario de decisiones en `2026-08-31-fase-0-investigacion.md:947` y `:972`. La búsqueda
+   insensible a mayúsculas de `rechaz` sólo deja usos verbales legítimos y ajenos al vocabulario
+   (`:680` «rechaza fuera de rango con `ValueError`»; `2026-08-31-fundacion-fase-0-design.md:251,339`).
+   El verbo queda alineado con la regla adaptar/delimitar/descartar de
+   `00-metodologia.md:73-83`, cuyo ancla enlazada desde `02-matriz-seleccion.md:36` existe.
+7. **Seis pasos históricos de Task 7 en `[x]` — VERIFICADO.** `2026-08-31-fase-0-investigacion.md`
+   Steps 1–6 de la Task 7 están los seis marcados `- [x]`, y la nota de estado histórico (`:611-617`)
+   ya no promete la actualización 5+5 como trabajo futuro fuera de alcance, sino como revisión 3 previa a
+   Task 8. No hay ningún `- [ ]` residual dentro de esa Task.
+8. **Resoluciones `AUD-023/H1`–`H4` en `pendientes.md` — PRESENTES, pero sin hallazgo de origen.** Las
+   cuatro filas existen en `docs/auditoria/pendientes.md:43-46`, con severidad, estado `APLICADO`,
+   evidencia y fecha `2026-09-02`, y su contenido documental **se sostiene** en el árbol: `AUD-021/H1`
+   (`:40`) y `AUD-022` (`:42`) ya narran `R=5→4` y `70→67`; la matriz encierra la lectura 3+3 bajo
+   `02-matriz-seleccion.md:56-58`; `_objetos-cerrados.md:15` conserva la fila histórica con estado
+   reabierto. Lo que no existe es el hallazgo que dicen resolver → ver `AUD-023/H5`.
+
+**Comprobaciones adicionales no pedidas, todas verificadas.** (a) Aritmética de las 12 filas de la
+matriz: las 12 fórmulas suman su total declarado y coinciden con `Σ(puntaje × peso)/5` con los pesos de
+`00-metodologia.md`; ninguna desviación. (b) Cobertura de evidencia 4/5: 77 celdas ≥4 en la matriz y 77
+filas en `03-ledger-evidencia-puntajes.md`, con **cruce celda a celda exacto** — cero faltantes, cero
+sobrantes, cero puntajes discrepantes; el cambio `en-ai-explained R=5→4` conserva la celda dentro del
+ledger, por lo que el 77/77 no se altera y la afirmación de `_objetos-cerrados.md:15` es correcta.
+(c) Longlist: 12 filas, 6 ES + 6 EN, coincidentes con los 12 `candidates` del manifiesto.
+(d) `historical_proposal_3x3` (`manifest.json:38`) conserva la propuesta 3+3 sin borrarla.
+(e) Ningún script de `scripts/`, `tests/`, `src/`, `.claude/` ni `.Codex/` consume `manifest.json`,
+`proposed_selection` ni `schema_version`: el renombrado `proposed_selection → historical_proposal_3x3` y
+el salto `1.1 → 1.2` no rompen ningún guard existente.
+
+---
+
+## [2026-09-02 09:05] AUD-023/H5 medio — docs/auditoria/pendientes.md:43
+
+**Afirmación cuestionada.** El ledger registra `AUD-023/H1` (`alto`), `AUD-023/H2`, `AUD-023/H3` y
+`AUD-023/H4` (`medio`) como `APLICADO` el 2026-09-02, citando un ID de auditoría que **no existe en este
+outbox**.
+
+**Reproducción.** `grep -n "AUD-023" docs/auditoria/CLAUDE-OUTBOX.md` sobre el archivo previo a este
+append → **cero coincidencias**. El último hallazgo registrado era
+`## [2026-09-01 23:58] AUD-022 bajo — docs/fase-0/03-ledger-evidencia-puntajes.md:52` (`:3469`), y el
+archivo terminaba en la línea 3599 con la constancia de esa corrida. `git log --oneline -- docs/auditoria/CLAUDE-OUTBOX.md`
+→ último commit `a9e5fe1`; `git diff HEAD -- docs/auditoria/CLAUDE-OUTBOX.md` → vacío: el outbox no
+cambió desde entonces. Búsqueda de `5+5`, `tiered` y `dc95d68` en el outbox previo → ninguna coincidencia
+referida a este objeto.
+
+**Por qué es un hallazgo.** `docs/auditoria/README.md:5` fija el flujo: «Claude registra hallazgos
+reproducibles en el outbox; Codex conserva la resolución y su evidencia en el ledger». `:23` exige que
+cada hallazgo tenga «ID, severidad, `ruta:línea`, afirmación cuestionada, pasos de reproducción y
+evidencia o fuente», y que cada resolución «cite el mismo ID». Aquí la resolución precede y sustituye al
+hallazgo: nadie puede leer qué afirmaba `AUD-023/H1`, dónde, ni cómo se reproducía. En la práctica, un
+hallazgo `alto` queda cerrado por el mismo autor del artefacto, sin traza independiente. No cuestiono el
+*contenido* de las cuatro correcciones —lo verifiqué en la comprobación 8 y se sostiene—, sino que el
+control de auditoría quede satisfecho por un registro que no puede auditarse.
+
+**Efecto.** Debilita el gate de `.claude/commands/auditar.md:18` y de `docs/auditoria/README.md:13`: si
+una fila `alto` puede aparecer ya resuelta sin hallazgo de origen, el conteo de críticos/altos deja de ser
+evidencia de revisión independiente. No invalida ninguna afirmación sustantiva del objeto.
+
+**Corrección sugerida (de Codex, no del auditor).** Reetiquetar esas cuatro filas para que digan lo que
+realmente son —correcciones de consistencia iniciadas por Codex durante la revisión 3, no resoluciones de
+hallazgos de auditoría— o dejar constancia explícita de que su origen fue una revisión de taller no
+registrada en el outbox. No borrar las filas: el problema es la atribución, no el contenido.
+
+---
+
+## [2026-09-02 09:10] AUD-023/H6 medio — docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md:4
+
+**Afirmación cuestionada.** La primera fuente de verdad listada en `AGENTS.md:5` y `CLAUDE.md:5` declara
+en su línea de estado: «Fase 0 en ejecución documental (Task 7); **selección 3+3 pendiente de Camilo**».
+
+**Reproducción.** `sed -n '4p' docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md`. Contrastar
+con `docs/fase-0/02-matriz-seleccion.md:6` (`APROBADO_2026-09-02`), `manifest.json:9`
+(`human_selection_gate: APROBADO_2026-09-02`), `DECISIONES-TECNICAS.md:10` y la cita literal de Camilo en
+`02-matriz-seleccion.md:87-88`. La revisión 3 actualizó ocho superficies y dejó ésta atrás; el archivo no
+aparece en `git status --porcelain`.
+
+**Efecto.** Un lector que entre por el índice —el orden que `AGENTS.md` y `CLAUDE.md` imponen— lee primero
+que el gate estratégico sigue pendiente y que el alcance es 3+3. Es exactamente la clase de contradicción
+entre superficies vivas que `AUD-020` abrió y cerró para metodología/matriz/manifiesto, reaparecida un
+nivel más arriba. Severidad `medio`, no `alto`, porque el alcance vigente está correctamente declarado en
+las cinco superficies del objeto y en la spec 5+5, y ningún guard automatizado lee esta línea.
+
+---
+
+## [2026-09-02 09:15] AUD-023/H7 medio — memory/project_estado_real.md:6
+
+**Afirmación cuestionada.** La fila «Investigación de referentes» declara estado `LISTA_PARA_INICIAR` y
+evidencia «Plan de Fase 0 disponible; **sin longlist ni matriz aún**».
+
+**Reproducción.** `sed -n '6p' memory/project_estado_real.md`. En el árbol existen y están hasheados en el
+manifiesto `docs/fase-0/01-longlist-referentes.md` (12 filas, 6 ES + 6 EN) y
+`docs/fase-0/02-matriz-seleccion.md` (12 filas puntuadas, aritmética verificada), más
+`03-ledger-evidencia-puntajes.md` con 77 filas de evidencia. Task 7 está marcada `[x]` en sus seis pasos
+y el gate humano está aprobado.
+
+**Efecto.** `memory/project_estado_real.md` es «Estado real» según `AGENTS.md:14` y `CLAUDE.md:11`: es la
+superficie que una sesión nueva lee para saber qué existe. Hoy afirma la ausencia de dos artefactos que sí
+existen, auditados y aprobados por Camilo. El riesgo concreto es un reinicio de Task 7 o una sesión que
+concluya que la Fase 0 no ha empezado. Mismo patrón que `AUD-017` (superficie viva que describe un estado
+anterior al real), por lo que existe precedente de corrección.
+
+---
+
+## [2026-09-02 09:20] AUD-023/H8 bajo — docs/auditoria/_objetos-cerrados.md:15
+
+**Afirmación cuestionada.** La revisión 3 introduce dos tokens de estado nuevos —`REABIERTO_EN_AUDITORIA`
+(`_objetos-cerrados.md:15`) y `APROBADO_2026-09-02` (`00-metodologia.md:6`, `01-longlist-referentes.md:5`,
+`02-matriz-seleccion.md:6`, `03-ledger-evidencia-puntajes.md:5`, `manifest.json:9` y `:37`)— sin añadirlos
+a ningún vocabulario declarado.
+
+**Reproducción.** `docs/auditoria/README.md:9` define el ciclo cerrado
+`BORRADOR → EN_AUDITORIA → CORREGIDO | REFUTADO_CON_EVIDENCIA → APROBADO`; ninguno de los dos tokens
+aparece ahí. `docs/operaciones/codex-desktop-mobile.md:9-27` dice «Usar únicamente estos estados» y
+tampoco los incluye. Además `APROBADO_2026-09-02` empotra una fecha dentro del token, de modo que
+sustituye un valor estable (`PENDIENTE_CAMILO`) por uno que cambia con cada aprobación.
+
+**Efecto.** Bajo, y por ahora sólo documental: verifiqué que ningún script de `scripts/`, `tests/`,
+`src/`, `.claude/` ni `.Codex/` lee esos campos, así que nada se rompe hoy. Pero `AUD-019` fijó el
+precedente contrario —`NO_PUBLICAR_AUN` se admitió sólo tras incorporarlo al vocabulario cerrado con sus
+límites— y la Task 12 del plan prevé una verificación automatizada del manifiesto, que sí tendría que
+igualar cadenas. Sugerencia: declarar ambos tokens (o separar `gate: APROBADO` + `gate_date: 2026-09-02`).
+
+---
+
+## [2026-09-02 09:25] AUD-023/H9 bajo — docs/fase-0/evidencias/manifest.json:37
+
+**Afirmación cuestionada.** `"audit": {"latest_audit_id":"AUD-022", "status":"EN_AUDITORIA", …}` mientras
+`docs/auditoria/_objetos-cerrados.md:15` declara «revisión 3 `AUD-023` en curso» y
+`docs/auditoria/pendientes.md:43-46` ya registra cuatro resoluciones bajo `AUD-023`.
+
+**Reproducción.** Comparar `manifest.json:37` con `_objetos-cerrados.md:15` y `pendientes.md:43-46`.
+
+**Efecto.** Bajo. `latest_audit_id` puede leerse legítimamente como «última auditoría concluida», pero
+entonces el manifiesto es la única de las tres superficies que no menciona la revisión abierta, y un
+lector automatizado que use el manifiesto como índice de auditoría no encontrará `AUD-023`. Se resuelve
+con un campo explícito (`open_audit_id` o equivalente) o con una nota, no con un cambio de semántica.
+
+---
+
+## Observaciones sin hallazgo
+
+- **«La matriz mantiene los puntajes originales» (`02-matriz-seleccion.md:90`)** es ambiguo leído aislado,
+  porque `en-ai-explained` sí cambió `R=5→4` y `70→67`. No lo elevo a hallazgo: el párrafo inmediatamente
+  anterior (`:36-40`) atribuye ese cambio a la revisión 2 y lo distingue de la decisión 5+5, y la frase se
+  refiere a que la aprobación de Camilo no recalibró puntajes. Precisarlo («la aprobación 5+5 no modificó
+  ningún puntaje») eliminaría la ambigüedad.
+- **Gobernanza de roles.** `DECISIONES-TECNICAS.md:11` reconoce por escrito que la spec 5+5 y la primera
+  edición del plan se escribieron mediante Claude en `dc95d68`, apartándose de la gobernanza, y restablece
+  a Codex como autor exclusivo. El trailer del commit (`Co-Authored-By: Claude Sonnet 5`) corrobora el
+  hecho. Registro que la desviación está declarada y no oculta; no abro hallazgo. Esta corrida respeta la
+  regla restablecida: no modifiqué ningún archivo fuera de este outbox.
+- **Fuentes externas.** No revalidé ninguna URL: esta corrida es local y sin red por instrucción expresa.
+  Las tres URL nuevas o recalibradas del objeto siguen respaldadas únicamente por la verificación en vivo
+  de `AUD-021`/`AUD-022` (2026-09-01), no por evidencia de hoy.
+
+## Veredicto — AUD-023
+
+**Las ocho comprobaciones solicitadas se verifican sin desviación:** 5 ES / 5 EN; 6 `core` / 4
+`satellite`; `es-eloisa-wolf` en `tier=core` con su puntaje 69/100 intacto en matriz y manifiesto; 4
+`contrast_question` no vacías, exactamente en los 4 satélites; los 4 `sha256` del manifiesto reproducidos
+con `shasum -a 256`; `RECHAZAR` erradicado y `DESCARTAR` en su lugar; los seis pasos históricos de Task 7
+en `[x]`; y las cuatro filas `AUD-023/H1`–`H4` presentes en `pendientes.md` con contenido que se sostiene
+en el árbol. Añado, verificadas: aritmética correcta en las 12 filas de la matriz y cobertura de evidencia
+77/77 con cruce celda a celda exacto.
+
+**Hallazgos abiertos por esta corrida: cinco — ninguno `crítico`, ninguno `alto`.** `AUD-023/H5`
+(`medio`, trazabilidad: resoluciones sin hallazgo de origen en el outbox), `AUD-023/H6` (`medio`, spec
+fundacional aún declara «selección 3+3 pendiente de Camilo»), `AUD-023/H7` (`medio`, `project_estado_real`
+afirma que no hay longlist ni matriz), `AUD-023/H8` (`bajo`, tokens de estado fuera de vocabulario) y
+`AUD-023/H9` (`bajo`, `latest_audit_id` no refleja la revisión abierta).
+
+**Gate de `.claude/commands/auditar.md:18`.** No queda ningún hallazgo `crítico` ni `alto` sin resolución
+registrada: `AUD-001`…`AUD-022` la tienen en `pendientes.md:19-46`, y los cinco hallazgos de esta corrida
+son `medio` o `bajo`. Por tanto el gate de severidad **no bloquea** `APROBADO`.
+
+**Estado que reconozco y estado que no.** Reconozco como verificado que **el alcance 5+5 tiered está
+correctamente materializado en las cinco superficies del objeto**, que **Camilo aprobó la selección el
+2026-09-02** (`APROBADO_2026-09-02` en las cuatro cabeceras y en `manifest.json:9`, con su cita literal en
+`02-matriz-seleccion.md:87-88`), y que el objeto está declarado `EN_AUDITORIA` de forma coherente en los
+cuatro artefactos y el manifiesto.
+
+**No recomiendo todavía `APROBADO` para el objeto `fase-0/seleccion-referentes`.** El gate de severidad
+no lo impide, pero `AUD-023/H5` toca la integridad del propio canal de auditoría —un `alto` cerrado sin
+hallazgo auditable— y `AUD-023/H6` y `H7` dejan dos superficies vivas afirmando lo contrario del estado
+real. Recomiendo que Codex resuelva los tres `medio` y luego una reauditoría acotada a esas tres
+resoluciones; con eso, y sin nuevos hallazgos, el objeto queda en condiciones de `APROBADO`.
+
+**No declaro habilitada la Task 9 (inventario/muestra masiva).** El gate técnico que las propias
+superficies fijan —extender y auditar `tier=core|satellite` en el motor: `00-metodologia.md:107-111`,
+`02-matriz-seleccion.md:7` y `manifest.json:15`— sigue sin ejecutarse, y esta auditoría no lo sustituye.
+
+*Corrida real de Claude Code (Opus 5, 1M) del 2026-09-02; horas de encabezado nominales. Local, sin red,
+sin subagentes, sin commits. El único archivo modificado fue `docs/auditoria/CLAUDE-OUTBOX.md`, por append
+estricto al final: no toqué `docs/fase-0/`, `docs/auditoria/pendientes.md`, `_objetos-cerrados.md`,
+`DECISIONES-TECNICAS.md`, `memory/` ni `docs/superpowers/`.*
+
+# Decimoctava corrida — reauditoría acotada de las resoluciones `AUD-023/H5`–`H9`
+
+## [2026-09-02 10:00] AUD-024 — reauditoría acotada del objeto `fase-0/seleccion-referentes`
+
+**Alcance.** Exclusivamente las cinco resoluciones registradas en `docs/auditoria/pendientes.md:47-51`
+para `AUD-023/H5` … `AUD-023/H9`, más la reverificación de los `sha256` del manifiesto, que cambiaron
+al editarse los cuatro artefactos. No reabro las comprobaciones ya cerradas en `AUD-023` salvo las que
+el propio diff podía haber roto (aritmética, cobertura 77/77, conteos por idioma y nivel), que sí
+recomprobé por seguridad.
+
+**Método y límites.** Corrida local, sin red, sin subagentes, sin commits, en
+`feature/fase-0-investigacion` (HEAD `dc95d68`; 13 archivos modificados sin commitear, incluidos los tres
+que Codex tocó para estas resoluciones: `docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md`,
+`memory/project_estado_real.md` y `docs/auditoria/pendientes.md`). Herramientas: `git diff`, `grep`,
+`sed`, `shasum -a 256`, Python de sólo lectura y una ejecución de `bash scripts/check_foundation.sh`.
+Ninguna URL fue reverificada: sigue sin haber evidencia externa posterior a `AUD-021`/`AUD-022`.
+
+### Resolución por resolución
+
+1. **`AUD-023/H5` (trazabilidad) — RESUELTO.** Las cuatro filas `AUD-023/H1`–`H4` ya no existen; en su
+   lugar `pendientes.md:43-46` registra `COD-REV3/C1`–`C4`, cada una con el texto explícito «Corrección de
+   consistencia iniciada por Codex … No corresponde a un hallazgo de Claude». La historia se conserva y la
+   atribución falsa desaparece, que era exactamente la corrección sugerida: reetiquetar, no borrar. La
+   nueva fila `AUD-023/H5` (`:47`) cita como evidencia «Este ledger; outbox `AUD-023/H5`», y ese hallazgo
+   sí existe en este archivo. Ya no queda ninguna fila `alto` cerrada sin hallazgo de origen: `grep -n "AUD-023" docs/auditoria/pendientes.md`
+   devuelve sólo las cinco filas `H5`–`H9`, todas con contraparte en el outbox.
+2. **`AUD-023/H6` (spec fundacional) — RESUELTO SÓLO EN PARTE.** La línea de estado `:4` ya no dice
+   «selección 3+3 pendiente de Camilo»: declara «Task 7 documental completada; alcance 5+5 por niveles
+   aprobado por Camilo el 2026-09-02; extensión técnica del motor pendiente», y `:13-16` añade un aviso de
+   actualización de alcance que remite a la spec 5+5 y a la matriz. Eso corrige el defecto reportado. Pero
+   el cuerpo del documento conserva el 3+3 como requisito operativo, incluido un criterio de aceptación
+   → ver `AUD-024/H10`.
+3. **`AUD-023/H7` (`memory/project_estado_real.md`) — RESUELTO.** `:6` pasó de `LISTA_PARA_INICIAR` con
+   «sin longlist ni matriz aún» a `SELECCION_5X5_EN_REAUDITORIA` con «Task 7 documental completada:
+   longlist 6+6, matriz de 12 candidatos, ledger 77/77 y selección aprobada de 6 núcleos + 4 satélites», y
+   como siguiente paso «Cerrar reauditoría acotada de `AUD-023/H5`–`H9`; después extender y auditar el
+   motor antes de inventarios». Verifiqué las cuatro cifras contra el árbol: longlist 12 filas (6 ES + 6
+   EN), matriz 12 filas puntuadas, ledger 77 filas, selección 6 `core` + 4 `satellite`. La afirmación es
+   exacta y el siguiente paso describe correctamente esta misma corrida. No hay contradicción con
+   `memory/session_handover.md`, que sólo declara la Fase 0 habilitada localmente.
+4. **`AUD-023/H8` (vocabulario de estados) — RESUELTO.** Búsqueda literal de `REABIERTO_EN_AUDITORIA` y
+   `APROBADO_2026-09-02` en `*.md`/`*.json`/`*.yml` (excluyendo este outbox, `node_modules`, `dist` y
+   `.git`): **cero coincidencias**. El objeto usa ahora `EN_AUDITORIA` (`_objetos-cerrados.md:15`), token
+   del ciclo declarado en `docs/auditoria/README.md:9`; el gate usa `APROBADO` con la fecha en campo
+   aparte: `**Fecha de aprobación:** 2026-09-02` en `00-metodologia.md:7`, `01-longlist-referentes.md:6`,
+   `02-matriz-seleccion.md:7` y `03-ledger-evidencia-puntajes.md:6`, y
+   `"human_selection_gate":"APROBADO"` + `"human_selection_gate_at":"2026-09-02"` en el manifiesto
+   (`:9-10` y dentro del bloque `audit`). La fecha deja de estar empotrada en el token, que era el riesgo
+   concreto para una verificación automatizada futura. `PENDIENTE_CAMILO` sobrevive sólo en
+   `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md:975`, referido a decisiones futuras de
+   Task 11, no al gate de selección: uso correcto, no residuo.
+5. **`AUD-023/H9` (`latest_audit_id`) — RESUELTO.** El bloque `audit` del manifiesto declara
+   `"latest_audit_id":"AUD-023"` con `"status":"EN_AUDITORIA"`, y `_objetos-cerrados.md:15` lista
+   `AUD-020`, `AUD-021`, `AUD-022`, `AUD-023` con «reauditoría acotada pendiente». Las tres superficies
+   —manifiesto, ledger y objetos— coinciden ahora en qué auditoría fue la última concluida y en que el
+   objeto sigue abierto.
+
+### Reverificación de invariantes tras los cambios
+
+- **Hashes — 4/4 correctos.** Los cuatro artefactos cambiaron y el manifiesto se actualizó en
+  consecuencia. `shasum -a 256` reproduce exactamente `manifest.json:19-22`:
+  `00-metodologia.md` → `6456f36614cacda14b6ad679e65936edf52b080e5955526b8dbc588d4809894c`;
+  `01-longlist-referentes.md` → `14f51c210da8c5f056b3d6ae6f0c2ac37842348db2dfb9f08a520efada650897`;
+  `02-matriz-seleccion.md` → `dd2ac25b871c2f47bd04eea6cb49cb4b931af570910c42e4382eb93b83a9ae37`;
+  `03-ledger-evidencia-puntajes.md` → `3c88a9377672e58df831209ffae9cc3cd1960620cefa10fcbbf96c9604a1beef`.
+  Ningún artefacto quedó con hash obsoleto, que es el modo de fallo típico tras una edición de cabeceras.
+- **Selección — sin deriva.** 10 referentes, `{'es': 5, 'en': 5}`, `{'core': 6, 'satellite': 4}`; las 4
+  `contrast_question` no vacías siguen coincidiendo exactamente con las 4 `satellite` y las 6 `core` en
+  `null`; `es-eloisa-wolf` sigue `tier=core` con `3 4 4 3 4 3 4 3 3 3` → **69** en `02-matriz-seleccion.md:19`.
+- **Aritmética y cobertura — sin deriva.** Las 12 filas de la matriz vuelven a cuadrar con
+  `Σ(puntaje × peso)/5` y con su fórmula desglosada; cruce celda a celda matriz↔ledger: 77 y 77, cero
+  faltantes, cero sobrantes, cero puntajes discrepantes.
+- **Guard local — verde.** `bash scripts/check_foundation.sh` → `foundation: OK`, `exit=0`. Comprobé además
+  por qué: su lector de IDs (`scripts/check_foundation.sh:39-56`) sólo reconoce encabezados
+  `## [...] AUD-NNN ` seguidos de espacio, de modo que los subencabezados `AUD-0NN/Hn` no cuentan como IDs
+  duplicados; `AUD-023` y `AUD-024` quedan como IDs únicos y crecientes.
+
+---
+
+## [2026-09-02 10:10] AUD-024/H10 medio — docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md:513
+
+**Afirmación cuestionada.** El criterio de aceptación de investigación sigue exigiendo «**Tres referentes
+en español y tres en inglés** seleccionados con matriz y aprobación de Camilo» y «Muestra profunda
+regenerable de **25–35 piezas por canal**», sin excepción por nivel.
+
+**Reproducción.** `sed -n '503,520p' docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md`.
+Contrastar con la decisión vigente: `02-matriz-seleccion.md:75-86` (10 referentes, 6 núcleos + 4
+satélites), `00-metodologia.md:107-111` (núcleo 25–35 piezas con comentarios; satélite dossier de 8–10 sin
+comentarios) y la verificación de cierre de Task 12 en
+`docs/superpowers/plans/2026-08-31-fase-0-investigacion.md` (5 `es-*` y 5 `en-*`, seis `tier=core`, cuatro
+`tier=satellite`, rangos de muestra por nivel). Los mismos números 3+3 persisten en `:254`, `:263`
+(«ninguno de los seis referentes») y `:292` («La selección final incluirá tres canales en español y tres
+en inglés»).
+
+**Por qué sigue abierto.** La resolución de `AUD-023/H6` corrigió la línea de estado y añadió el aviso de
+`:13-16`, que basta para el cuerpo narrativo (`:254`, `:263`, `:292`, que describen el diseño original).
+No basta para `:513`: un criterio de aceptación no es narración, es la lista contra la que se declara
+cerrada la Fase 0. Hoy esa lista pide 3+3 y una muestra uniforme de 25–35 por canal, mientras el plan
+verificará 5+5 tiered con dossieres de 8–10 en los satélites. Quien cierre Fase 0 leyendo esta spec
+—`AGENTS.md:5` y `CLAUDE.md:5` la ponen primera— o declara incumplido lo que sí se cumplió, o ejecuta
+muestras de 25–35 en los cuatro satélites, que es precisamente el costo que el diseño tiered evita.
+
+**Severidad `medio`, no `alto`.** No hay guard automatizado que lea estos criterios y la decisión vigente
+está correctamente declarada en las cinco superficies del objeto y en la spec 5+5; el daño es un cierre
+mal evaluado más adelante, no una afirmación falsa hoy sobre el objeto auditado.
+
+**Corrección sugerida (de Codex).** Reescribir los dos bullets de la sección «Investigación» en términos
+del alcance vigente —diez referentes 5+5, seis núcleos con 25–35 piezas, cuatro satélites con dossier de
+8–10 y `contrast_question`— o marcar la sección completa como criterio histórico y remitir a los
+criterios de Task 12 del plan. Alcanza con eso; `:254`, `:263` y `:292` quedan cubiertos por el aviso.
+
+---
+
+## [2026-09-02 10:15] AUD-024/H11 bajo — docs/auditoria/pendientes.md:43
+
+**Afirmación cuestionada.** La resolución de `AUD-023/H5` introduce un espacio de IDs nuevo
+(`COD-REV3/C1`–`C4`) y un valor de severidad nuevo (`interno`) en el ledger, sin declararlos en el
+encabezado del propio archivo.
+
+**Reproducción.** `sed -n '1,18p' docs/auditoria/pendientes.md`: el «Propósito» (`:5`) define el ledger
+como registro de «la resolución verificable de **cada hallazgo de auditoría**», y la única sección de
+vocabulario (`:7-13`) enumera estados (`APLICADO`, `DESCARTADO`, `AGENDADO`), no severidades. Antes de
+esta revisión la columna `severidad` sólo contenía `alto`, `medio` y `bajo`. `tests/test_foundation.sh:123`
+fija la cabecera de la tabla como contrato verificado, de modo que la columna es superficie con guard,
+aunque hoy no se valide su contenido.
+
+**Por qué lo registro.** Es el mismo patrón que motivó `AUD-023/H8` y, antes, `AUD-019`: un token nuevo
+entra en circulación sin quedar declarado. Aquí es menor porque las cuatro filas se autoexplican en su
+propio texto y porque la corrección va en la dirección correcta —fue la que yo mismo sugerí—, pero el
+ledger queda conteniendo filas que, según su Propósito literal, no le corresponden.
+
+**Corrección sugerida (de Codex).** Dos líneas en el encabezado: que el ledger también admite
+correcciones internas de Codex con prefijo `COD-REV*` y severidad `interno`, y que esas filas no
+provienen del outbox ni cuentan para el gate de críticos/altos.
+
+## Observaciones sin hallazgo
+
+- **`SELECCION_5X5_EN_REAUDITORIA`** (`memory/project_estado_real.md:6`) es otro token ad hoc, pero la
+  columna «Estado» de esa tabla ya usaba etiquetas libres de proyecto (`LISTA_PARA_INICIAR`,
+  `FUNDACION_COMPLETA_LOCAL`, `Conservada`) y no el vocabulario de auditoría. No lo elevo a hallazgo: es
+  coherente con la práctica establecida del archivo y describe con exactitud el estado real.
+- **`_objetos-cerrados.md` sigue albergando un objeto no cerrado.** Su Propósito (`:5`) y su Regla (`:9`)
+  siguen redactados sólo para objetos que alcanzaron `APROBADO`. La nota de `:17-18` lo advierte y el
+  estado declarado ya está dentro del vocabulario, así que el riesgo de lectura errónea es bajo; lo dejo
+  como observación por si Codex prefiere admitir explícitamente la reapertura en la Regla de cierre.
+
+## Veredicto — AUD-024
+
+**Cuatro de las cinco resoluciones se sostienen y las cierro: `AUD-023/H5`, `H7`, `H8` y `H9`.** La
+trazabilidad quedó reparada sin borrar historia; el estado real dice la verdad y sus cuatro cifras
+resisten comprobación; los dos tokens ad hoc desaparecieron del árbol y la fecha del gate vive en un campo
+propio; y las tres superficies coinciden sobre cuál fue la última auditoría concluida. Los `sha256` se
+actualizaron correctamente tras editar los cuatro artefactos —4/4 reproducidos con `shasum`— y ninguna
+invariante derivó: 5 ES / 5 EN, 6 `core` / 4 `satellite`, Eloísa Wolf `core` con 69/100, cuatro
+`contrast_question` en los cuatro satélites, aritmética correcta en las 12 filas y cobertura 77/77 con
+cruce celda a celda exacto. `scripts/check_foundation.sh` devuelve `foundation: OK`.
+
+**`AUD-023/H6` queda resuelto sólo en parte** y lo reabro acotado como `AUD-024/H10` (`medio`): la línea
+de estado y el aviso de alcance están bien, pero el criterio de aceptación de `:513` sigue exigiendo 3+3 y
+muestra uniforme de 25–35 por canal, en contradicción con el diseño tiered aprobado. Añado `AUD-024/H11`
+(`bajo`) por el vocabulario no declarado que introdujo la propia corrección de `H5`.
+
+**Gate de `.claude/commands/auditar.md:18`.** No existe ningún hallazgo `crítico` ni `alto` sin resolución
+registrada: `AUD-001`…`AUD-023` la tienen en `docs/auditoria/pendientes.md:19-51`, y los dos hallazgos de
+esta corrida son `medio` y `bajo`. El gate de severidad **no bloquea** `APROBADO`.
+
+**Recomendación explícita.** El objeto `fase-0/seleccion-referentes` está a un solo arreglo documental de
+poder cerrarse. Resuelto `AUD-024/H10` —y, si Codex quiere dejarlo impecable, `AUD-024/H11`—, **recomendaré
+`APROBADO`** en una reauditoría acotada a esas dos resoluciones, sin necesidad de reabrir contenido,
+puntajes ni evidencia. A esta fecha **todavía no lo recomiendo**, porque el criterio de cierre de la Fase 0
+sigue escrito para un alcance que ya no es el aprobado.
+
+**No declaro habilitada la Task 9.** El gate técnico `tier=core|satellite`
+(`00-metodologia.md:111-112`, `02-matriz-seleccion.md:8`, `manifest.json:16`) sigue sin ejecutarse, y ni esta
+reauditoría ni la anterior lo sustituyen.
+
+*Corrida real de Claude Code (Opus 5, 1M) del 2026-09-02; horas de encabezado nominales. Local, sin red,
+sin subagentes, sin commits, sin implementar nada. El único archivo modificado fue
+`docs/auditoria/CLAUDE-OUTBOX.md`, por append estricto al final.*
+
+# Decimonovena corrida — reauditoría acotada de las resoluciones `AUD-024/H10` y `AUD-024/H11`
+
+## [2026-09-02 11:00] AUD-025 — cierre de la reauditoría del objeto `fase-0/seleccion-referentes`
+
+**Alcance.** Exclusivamente las dos resoluciones de `docs/auditoria/pendientes.md:57-58`
+(`AUD-024/H10`, `AUD-024/H11`), con verificación explícita de que **no introducen contradicciones**
+nuevas, más una reverificación de los invariantes del objeto y de los `sha256` del manifiesto.
+
+**Método y límites.** Local, sin red, sin subagentes, sin commits. `git diff`, `grep`, `sed`,
+`shasum -a 256`, Python de sólo lectura y `bash scripts/check_foundation.sh`. Trece archivos modificados
+sin commitear, los mismos de `AUD-024`: ningún archivo nuevo entró al lote. Ninguna URL fue reverificada;
+la evidencia externa del objeto sigue siendo la de `AUD-021`/`AUD-022` (2026-09-01).
+
+### `AUD-024/H10` — criterios de aceptación de la spec fundacional: RESUELTO
+
+`docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md:510-524` («### Investigación») ya no
+encierra el alcance 3+3. El diff sustituye los tres bullets que lo encodaban y añade uno:
+
+- `:513-514` — «Diez referentes seleccionados con matriz y aprobación de Camilo: cinco en español, cinco
+  en inglés, seis núcleos —incluida Eloísa Wolf— y cuatro satélites.» Coincide exactamente con
+  `manifest.json` (`{'es': 5, 'en': 5}`, `{'core': 6, 'satellite': 4}`, `es-eloisa-wolf` en `core`).
+- `:516-517` — «25–35 piezas por canal núcleo y dossier dirigido de 8–10 piezas por canal satélite con
+  `contrast_question` no vacía, o excepción documentada cuando el catálogo sea menor.» Coincide con
+  `docs/fase-0/00-metodologia.md:108-110` y conserva la cláusula de catálogo pequeño del texto original.
+- `:518` — «Comentarios por defecto sólo en núcleos; en satélites requieren una hipótesis explícita
+  registrada.» Es el mismo criterio que `2026-09-02-fase-0-5x5-tiered-design.md:176` y que
+  `2026-08-31-fase-0-investigacion.md:39-40` y `:900-901`. No contradice
+  `00-metodologia.md:108-110` («ningún análisis de comentarios por defecto» en satélites): uno fija el
+  defecto, el otro la excepción con hipótesis registrada.
+- `:522` — «Comparativas de seis núcleos, anexo de cuatro satélites y conclusión estratégica completas.»
+  Coincide con `2026-09-02-fase-0-5x5-tiered-design.md:181` y con la Task 11 del plan (`:932`, `:941`,
+  `:954-958`, que crea `docs/fase-0/comparativas/anexo-satelites.md`).
+
+El criterio con el que se declara cerrada la Fase 0 ya no pide 3+3 ni muestra uniforme; el motivo por el
+que retuve `APROBADO` en `AUD-024` desaparece. Verifiqué además que los cuatro bullets nuevos son
+copia fiel de criterios ya aprobados en la spec 5+5 y en el plan, no invenciones de esta corrección.
+
+### `AUD-024/H11` — vocabulario del ledger: RESUELTO
+
+`docs/auditoria/pendientes.md:5-10` declara ahora ambos elementos: el Propósito cubre «cada hallazgo de
+auditoría **y las correcciones internas de consistencia que deban conservar trazabilidad**», y `:9-10`
+añade «Las correcciones internas usan IDs `COD-REV*/C*` y severidad `interno`; no provienen del outbox ni
+cuentan para el gate de hallazgos críticos o altos». Comprobaciones de no-contradicción:
+
+- No colisiona con `.claude/commands/auditar.md:18` ni con `docs/auditoria/README.md:13`: ambos hablan de
+  hallazgos críticos y altos, y la exclusión declarada sólo alcanza a filas `interno`, que por definición
+  no tienen esa severidad. Las cuatro filas `COD-REV3/C1`–`C4` (`:43-46`) siguen en `APLICADO`.
+- No rompe el contrato con guard: la cabecera de tabla que `tests/test_foundation.sh:123` exige literalmente
+  (`| ID | severidad | estado | resolución | evidencia | fecha |`) sigue intacta en `pendientes.md:22`, y
+  la sección «Estados permitidos para críticos y altos» no se tocó.
+- No contradice `README.md:5`, que sigue reservando el outbox a Claude y el ledger a Codex.
+
+### Reverificación de invariantes
+
+- **Hashes — 4/4.** Los cuatro artefactos no cambiaron en esta ronda y sus `sha256` siguen reproduciendo
+  `manifest.json:19-22` con `shasum -a 256`.
+- **Selección — sin deriva.** 10 referentes, 5 ES / 5 EN, 6 `core` / 4 `satellite`, las 4
+  `contrast_question` exactamente en los 4 satélites, `es-eloisa-wolf` `core` con **69**
+  (`02-matriz-seleccion.md:19`).
+- **Manifiesto coherente.** `status: EN_AUDITORIA`, `human_selection_gate: APROBADO`,
+  `human_selection_gate_at: 2026-09-02`, `latest_audit_id: AUD-023`; `_objetos-cerrados.md:15` concuerda.
+- **Guard local — verde.** `bash scripts/check_foundation.sh` → `foundation: OK`.
+
+---
+
+## [2026-09-02 11:10] AUD-025/H12 bajo — docs/superpowers/specs/2026-08-31-fundacion-fase-0-design.md:319
+
+**Afirmación cuestionada.** «Se analizarán aproximadamente 25–35 piezas por canal, **entre 150 y 210 en
+total**» (§9, «Nivel 2: muestra profunda»).
+
+**Reproducción.** `sed -n '319p'`. Bajo el alcance vigente que el mismo documento ya declara en
+`:513-517`: seis núcleos × 25–35 = 150–210, más cuatro satélites × 8–10 = 32–40, es decir **182–250
+piezas**, y los satélites no reciben 25–35 «por canal». Ninguna lectura hace verdadero el total de
+`:319`.
+
+**Por qué lo registro ahora y no antes.** Es una contradicción **creada por la resolución de
+`AUD-024/H10`**, y por eso entra en el alcance de esta reauditoría: antes del arreglo, `:319` y el
+criterio de aceptación coincidían en el alcance 3+3; ahora el criterio dice tiered y `:319` sigue
+diciendo 150–210. En `AUD-024` acoté el hallazgo a `:513` y declaré cubiertos por el aviso de `:13-16`
+los pasajes narrativos `:254`, `:263` y `:292`; **no nombré `:319`**, que es el único de esos pasajes que
+contiene una cifra agregada, no una descripción.
+
+**Efecto.** Bajo. `:319` describe método de muestreo, no criterio de cierre; el aviso de alcance de
+`:13-16` cubre la intención y ningún guard lee la cifra. **No pertenece al objeto auditado**
+`fase-0/seleccion-referentes` —cuyos cinco archivos están limpios— sino a la spec fundacional.
+
+**Corrección sugerida (de Codex).** Una línea: «25–35 piezas por canal núcleo y 8–10 por satélite, entre
+182 y 250 en total», o remitir el conteo a `2026-09-02-fase-0-5x5-tiered-design.md`. Igual tratamiento
+opcional para `:254`, `:274` y `:292`, que siguen narrando el 3+3 original bajo el aviso de `:13-16`.
+
+## Veredicto — AUD-025
+
+**Las dos resoluciones se sostienen y las cierro.** `AUD-024/H10` alineó los criterios de aceptación con
+el alcance 5+5 tiered, copiando criterios ya aprobados en la spec 5+5 y en el plan, sin inventar reglas
+nuevas y sin contradecir la metodología. `AUD-024/H11` declaró el espacio `COD-REV*/C*` y la severidad
+`interno` en el encabezado del ledger, con exclusión explícita del gate, sin romper el contrato de tabla
+que verifica `tests/test_foundation.sh` ni la propiedad de archivos de `README.md`.
+
+**Hallazgo nuevo: uno, `bajo`** (`AUD-025/H12`), en la spec fundacional, no en el objeto auditado.
+
+**Gate de `.claude/commands/auditar.md:18`.** Cero hallazgos `crítico` o `alto` sin resolución:
+`AUD-001`…`AUD-024` la tienen registrada en `docs/auditoria/pendientes.md:19-58`, y el único hallazgo
+abierto de esta corrida es `bajo`.
+
+### Recomendación explícita: **`APROBADO`**
+
+**Recomiendo llevar el objeto `fase-0/seleccion-referentes` a `APROBADO`.** Es la primera vez que lo
+recomiendo, y lo hago con esta base acumulada y reproducida localmente:
+
+- **Contenido:** los `sha256` de los cuatro artefactos reproducen el manifiesto (4/4); la aritmética de
+  las 12 filas de la matriz cuadra con la fórmula ponderada; la cobertura de evidencia 4/5 es 77/77 con
+  cruce celda a celda exacto, sin faltantes, sobrantes ni discrepancias.
+- **Alcance aprobado:** 5 ES / 5 EN, 6 `core` / 4 `satellite`, `contrast_question` no vacía exactamente
+  en los cuatro satélites, `es-eloisa-wolf` como núcleo especializado con su puntaje 69/100 intacto y su
+  inclusión atribuida a decisión estratégica, no a recalibración.
+- **Trazabilidad:** ya no existe ninguna fila cerrada sin hallazgo de origen; las correcciones internas
+  quedaron reetiquetadas, declaradas en el vocabulario y excluidas del gate.
+- **Coherencia entre superficies vivas:** metodología, longlist, matriz, ledger, manifiesto,
+  `_objetos-cerrados.md`, `memory/project_estado_real.md` y la spec fundacional dicen hoy lo mismo sobre
+  el alcance, el gate humano y el estado de auditoría.
+
+**Límites que esta aprobación no cubre, y que Camilo debe leer antes de firmarla.**
+
+1. **No hay evidencia externa nueva.** Las cuatro corridas locales (`AUD-023`–`AUD-025`) no consultaron la
+   red: verifican coherencia documental, aritmética y trazabilidad, no la vigencia de las URL. El respaldo
+   externo sigue siendo el de `AUD-021`/`AUD-022`, del 2026-09-01.
+2. **`APROBADO` es del objeto documental, no autorización de Task 9.** El gate técnico
+   `tier=core|satellite` (`00-metodologia.md:111-112`, `02-matriz-seleccion.md:8`, `manifest.json:16`)
+   sigue sin ejecutarse; sin él no hay inventario ni muestra.
+3. **`AUD-025/H12` queda abierto** en la spec fundacional. Es `bajo` y externo al objeto, así que no
+   bloquea, pero conviene cerrarlo antes de usar esa spec para evaluar el cierre de la Fase 0.
+4. **Trampa operativa al registrar el cierre.** Marcar `APROBADO` implicará editar
+   `**Estado de auditoría:**` en los cuatro artefactos, lo que **invalida los cuatro `sha256`**. El
+   manifiesto debe recalcularse con `shasum -a 256` en el mismo cambio, junto con `status`,
+   `artifacts[].status`, `latest_audit_id: AUD-025` y la fila de `_objetos-cerrados.md`. Un cierre que
+   olvide los hashes dejaría el objeto aprobado con un manifiesto falso.
+
+*Corrida real de Claude Code (Opus 5, 1M) del 2026-09-02; horas de encabezado nominales. Local, sin red,
+sin subagentes, sin commits. El único archivo modificado fue `docs/auditoria/CLAUDE-OUTBOX.md`, por
+append estricto al final.*

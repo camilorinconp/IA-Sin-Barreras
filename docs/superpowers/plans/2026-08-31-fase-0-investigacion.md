@@ -609,13 +609,12 @@ git commit -m "feat: orchestrate resumable phase zero batches"
 ### Task 7: Formalizar metodología, longlist y selección 3+3 (histórico — completado bajo el alcance original)
 
 > **Estado histórico:** esta Task se ejecutó y quedó auditada bajo el alcance original 3+3
-> (`docs/fase-0/00-metodologia.md` a `03-ledger-evidencia-puntajes.md`, actualmente en revisión 2,
+> (`docs/fase-0/00-metodologia.md` a `03-ledger-evidencia-puntajes.md`, actualmente en revisión 3,
 > `EN_AUDITORIA`). El 2026-09-02 Camilo amplió el alcance a 5+5 tiered (seis núcleos, cuatro
 > satélites) — ver `docs/superpowers/specs/2026-09-02-fase-0-5x5-tiered-design.md`. Los pasos de
 > abajo describen lo que ya ocurrió y no se re-ejecutan; la selección estratégica vigente para las
 > Tasks 8–12 es la de esa spec, no la propuesta 3+3 de esta Task. La actualización de los cuatro
-> documentos de Task 7 y del manifiesto para reflejar el 5+5 tiered queda pendiente como trabajo de
-> Codex, fuera del alcance de esta edición.
+> documentos de Task 7 y del manifiesto se ejecuta en la revisión 3, antes de la Task 8.
 
 **Files:**
 - Create: `/Users/user/proyectos/IA-Sin-Barreras/docs/fase-0/00-metodologia.md`
@@ -625,29 +624,29 @@ git commit -m "feat: orchestrate resumable phase zero batches"
 
 **Interfaces:**
 - Consumes: fuentes públicas actuales y criterios de la spec.
-- Produces: 10–15 candidatos identificados por `channel_id`, puntuación 0–5 en diez criterios, 3+3 seleccionados y aprobación explícita de Camilo.
+- Produces (histórico): 10–15 candidatos identificados por `channel_id`, puntuación 0–5 en diez criterios y propuesta 3+3 posteriormente sustituida por la aprobación 5+5.
 
-- [ ] **Step 1: Escribir la metodología antes de investigar candidatos**
+- [x] **Step 1: Escribir la metodología antes de investigar candidatos**
 
 Definir escala común: `0` sin evidencia, `1` débil, `2` limitada, `3` competente, `4` fuerte, `5` excepcional. Pesos: impacto verificable 15%; relevancia 15%; autoridad 10%; originalidad 10%; formatos 10%; comunidad 10%; marca personal 10%; conexión empresarial 10%; consistencia 5%; educación frente a promoción 5%. Guardar fórmula y fecha.
 
-- [ ] **Step 2: Investigar 10–15 candidatos con identidad inequívoca**
+- [x] **Step 2: Investigar 10–15 candidatos con identidad inequívoca**
 
 Para cada candidato registrar idioma, nombre, URL, `channel_id`, razón de inclusión y al menos dos fuentes públicas. Si URL/handle no resuelve a un ID único, marcar `IDENTIDAD_NO_CONFIRMADA` y excluirlo de la puntuación final hasta resolverlo.
 
-- [ ] **Step 3: Puntuar con evidencia, no por fama**
+- [x] **Step 3: Puntuar con evidencia, no por fama**
 
 Cada celda 4–5 debe tener nota o enlace que la justifique. La matriz calcula total ponderado y añade `capacidad_referente`: por ejemplo comunidad, narrativa, formatos, prueba de impacto o conexión empresa-contenido.
 
-- [ ] **Step 4: Proponer 3+3 y pedir el gate de Camilo**
+- [x] **Step 4: Proponer 3+3 y pedir el gate de Camilo**
 
 La propuesta debe explicar por qué cada finalista añade una capacidad distinta y por qué el siguiente candidato queda fuera. No ejecutar inventarios masivos hasta que Camilo escriba su aprobación o ajuste.
 
-- [ ] **Step 5: Abrir auditoría de selección**
+- [x] **Step 5: Abrir auditoría de selección**
 
 Cambiar estado a `EN_AUDITORIA`, pedir a Claude verificar identidad, fuentes, aritmética y sesgos lingüísticos/comerciales. Resolver críticos/altos antes de registrar `APROBADO`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add docs/fase-0/00-metodologia.md docs/fase-0/01-longlist-referentes.md \
@@ -945,7 +944,7 @@ git commit -m "research: analyze ten reference channels by tier"
 **Interfaces:**
 - Consumes: diez inventarios, muestras/dossieres, análisis, señales de audiencia (núcleos) y fichas
   de contraste (satélites), y documentación oficial vigente de YouTube.
-- Produces: decisiones `ADOPTAR`, `ADAPTAR`, `DELIMITAR` o `RECHAZAR` y el espacio diferencial de IA
+- Produces: decisiones `ADOPTAR`, `ADAPTAR`, `DELIMITAR` o `DESCARTAR` y el espacio diferencial de IA
   Sin Barreras.
 
 - [ ] **Step 1: Investigar capacidades vigentes en fuentes primarias**
@@ -970,7 +969,7 @@ Fase 1.
 
 - [ ] **Step 4: Crear un registro de decisiones accionables**
 
-Para cada decisión: `ID`, `ADOPTAR|ADAPTAR|DELIMITAR|RECHAZAR`, evidencia, razón, efecto esperado,
+Para cada decisión: `ID`, `ADOPTAR|ADAPTAR|DELIMITAR|DESCARTAR`, evidencia, razón, efecto esperado,
 costo operativo y gate de validación. `DELIMITAR` se usa cuando la práctica es útil pero su versión
 comercial/de venta debe quedar fuera (por ejemplo, tácticas de `es-eloisa-wolf`, `en-the-futur` o
 `en-matt-wolfe`). Las decisiones estratégicas quedan `PENDIENTE_CAMILO` hasta aprobación explícita.

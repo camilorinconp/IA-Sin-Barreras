@@ -2,7 +2,8 @@
 
 **Investigada:** 2026-09-01
 **Estado de auditoría:** `APROBADO`
-**Estado de identidad:** `IDENTIDADES_CONFIRMADAS` · selección estratégica `PENDIENTE_CAMILO`
+**Estado de identidad:** `IDENTIDADES_CONFIRMADAS` · selección estratégica `APROBADO`
+**Fecha de aprobación:** 2026-09-02
 
 Los nombres no son claves operativas: los futuros comandos consumen exclusivamente `reference_id` y
 `channel_id`. Los enlaces `YT-ID` son las anclas de identidad; `Fuente 2` aporta una segunda evidencia
@@ -34,8 +35,22 @@ marca/empresa porque IA Sin Barreras debe estudiar un sistema de canal, no copia
 - Eloísa Wolf permanece en la longlist por la instrucción inicial y por evidencia de estrategia de canal;
   no recibió selección automática.
 
+## Selección estratégica aprobada
+
+Camilo aprobó cinco referentes en español y cinco en inglés, con dos niveles de profundidad:
+
+- **Núcleos:** `es-dotcsv`, `es-midudev`, `es-eloisa-wolf`, `en-kurzgesagt`, `en-the-futur`,
+  `en-statquest`.
+- **Satélites:** `es-quantumfracture`, `es-la-hiperactina`, `en-matt-wolfe`, `en-coldfusion`.
+- **Fuera de la Fase 0:** `es-cdeciencia` y `en-ai-explained`; permanecen en la longlist como
+  alternativas documentadas, pero no se inventariarán en este alcance.
+
+La inclusión de Eloísa Wolf como núcleo especializado responde a la decisión explícita de Camilo y a su
+valor para estudiar arquitectura YouTube–marca–negocio. No altera su puntaje ni la convierte en patrón
+editorial rector; sus tácticas comerciales se evaluarán con la regla adaptar/delimitar/descartar.
+
 ## Límites de la evidencia de esta etapa
 
 Estas fuentes confirman identidad y justifican la hipótesis de estudio. No prueban todavía frecuencia,
 catálogo, formatos predominantes, resultados de audiencia ni impacto de cada vídeo; esos datos requerirán
-el inventario reproducible posterior al gate de Camilo.
+el inventario reproducible posterior al gate técnico del motor y su auditoría.

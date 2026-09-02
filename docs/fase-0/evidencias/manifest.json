@@ -1,21 +1,25 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
+  "schema_version_note": "1.2 añade selected_references, tier y contrast_question al manifiesto documental 1.1.",
   "object_id": "fase-0/seleccion-referentes",
   "captured_at": "2026-09-01T00:00:00Z",
+  "captured_at_precision": "date_normalized",
+  "captured_at_note": "La investigación registró la fecha 2026-09-01, no una hora medida. 00:00:00Z es una normalización de fecha, no un instante de captura afirmado; aplica a cada fuente de este manifiesto.",
   "status": "APROBADO",
-  "human_selection_gate": "PENDIENTE_CAMILO",
+  "human_selection_gate": "APROBADO",
+  "human_selection_gate_at": "2026-09-02",
   "scope": {
-    "phase": "Task 7: metodología, longlist y propuesta 3+3",
+    "phase": "Task 7 revisión 3: selección aprobada 5+5 por niveles",
     "mass_inventory_executed": false,
     "sample_executed": false,
     "raw_third_party_content_versioned": false,
-    "note": "Las URL identifican y sustentan la propuesta. Las métricas y catálogos se capturarán sólo tras la aprobación explícita de Camilo."
+    "note": "Las URL identifican y sustentan la selección. Las métricas y catálogos se capturarán sólo después de implementar y auditar el soporte tier=core|satellite del motor."
   },
   "artifacts": [
-    {"path": "docs/fase-0/00-metodologia.md", "sha256": "f29f4b71c9c75ab507191250f782cb7e3dbcde8c951f0010ace8a92189575a0b", "status": "APROBADO"},
-    {"path": "docs/fase-0/01-longlist-referentes.md", "sha256": "fcc60831741b5ffcbde4b350d48a8b2fb6a7a386334c863b829cef5bfd43463e", "status": "APROBADO"},
-    {"path": "docs/fase-0/02-matriz-seleccion.md", "sha256": "e809d44c618da10c97c0faaf635d486ca8744b8b00e9eb0bc8c20d44a87e9ebc", "status": "APROBADO"},
-    {"path": "docs/fase-0/03-ledger-evidencia-puntajes.md", "sha256": "920166af8c58fc5a9c5265dc880bcb9c4d3bbde73aae5ec1b52c2fd002954dd5", "status": "APROBADO"}
+    {"path": "docs/fase-0/00-metodologia.md", "sha256": "55db921c6c81c2124dfc296bb38461ad096eb8d5b7c04b392d9c980fc71e5335", "status": "APROBADO"},
+    {"path": "docs/fase-0/01-longlist-referentes.md", "sha256": "b98bc5cabb827c3fcf1e385a41628babfe4114426af91f67d80f6ad6e8eca62e", "status": "APROBADO"},
+    {"path": "docs/fase-0/02-matriz-seleccion.md", "sha256": "4e1f3f6e6d652236f58e94461f5359a3fd8aa491e5c02e859ae3ff49788b8047", "status": "APROBADO"},
+    {"path": "docs/fase-0/03-ledger-evidencia-puntajes.md", "sha256": "35d9ce85641cb1573777ecabe7b541133e1492e9b8e44d21ad102843e90b6288", "status": "APROBADO"}
   ],
   "candidates": [
     {"reference_id":"es-eloisa-wolf","language":"es","channel_name":"Eloísa Wolf","channel_id":"UCpvfWuv-RJ5YbpMl0dLz67Q","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UCpvfWuv-RJ5YbpMl0dLz67Q","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://podscan.fm/podcasts/10ampro/episodes/e222-youtube-shorts-es-mas-grande-que-instagram-eloisa-wolf","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"independent podcast listing"},{"url":"https://eloisawolf.substack.com/p/estrategia-youtube-monetizacion-alex-hormozi","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official analysis"}]},
@@ -24,13 +28,25 @@
     {"reference_id":"es-cdeciencia","language":"es","channel_name":"CdeCiencia","channel_id":"UC52hytXteCKmuOzMViTK8_w","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UC52hytXteCKmuOzMViTK8_w","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://cdeciencia.itch.io/","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official creator profile"},{"url":"https://puntoedu.pucp.edu.pe/investigaciones/investigacion/divulgacion-cientifica-aldo-bartra-y-marti-montferrer-science-talks-pucp/","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"university interview"}]},
     {"reference_id":"es-la-hiperactina","language":"es","channel_name":"La Hiperactina","channel_id":"UCV5G678sZwW5IcF3pCfRbHQ","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UCV5G678sZwW5IcF3pCfRbHQ","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://www.telecinco.es/noticias/ciencia-y-tecnologia/20240613/sandra-ortonobes-cientifica-youtube-viral-trabajo-pl4y_18_012742775.html","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"media interview"},{"url":"https://innovadorastic.org/wp-content/uploads/2021/libros/2020%20Versi%C3%B3n%20web-LIBRO%20INNOVADORAS%20TIC-CIBERVOLUNTARIOS.pdf","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"institutional profile"}]},
     {"reference_id":"es-quantumfracture","language":"es","channel_name":"QuantumFracture","channel_id":"UCbdSYaPD-lr1kW27UJuk8Pw","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UCbdSYaPD-lr1kW27UJuk8Pw","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://quantumfracture.es/","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official site"},{"url":"https://cadenaser.com/nacional/2025/04/25/quantum-fracture-habla-sin-tapujos-de-los-debates-entre-cientificos-y-terraplanistas-no-estoy-de-acuerdo-cadena-ser/","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"media interview"}]},
-    {"reference_id":"en-ai-explained","language":"en","channel_name":"AI Explained","channel_id":"UCNJ1Ymd5yFuUPtn21xtRbbw","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UCNJ1Ymd5yFuUPtn21xtRbbw","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://aiforum.org.uk/links-and-tools/","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"independent editorial directory"},{"url":"https://lmcouncil.ai/benchmarks","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official product"}]},
+    {"reference_id":"en-ai-explained","language":"en","channel_name":"AI Explained","channel_id":"UCNJ1Ymd5yFuUPtn21xtRbbw","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UCNJ1Ymd5yFuUPtn21xtRbbw","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://aiforum.org.uk/links-and-tools/","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"independent external list/blog"},{"url":"https://lmcouncil.ai/benchmarks","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official product"}]},
     {"reference_id":"en-matt-wolfe","language":"en","channel_name":"Matt Wolfe","channel_id":"UChpleBmo18P08aKCIgti38g","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UChpleBmo18P08aKCIgti38g","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://mattwolfe.com/","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official site"},{"url":"https://futuretools.io/faq","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official product FAQ"}]},
     {"reference_id":"en-statquest","language":"en","channel_name":"StatQuest with Josh Starmer","channel_id":"UCtYLUTtgS3k1Fg4y5tAhLbw","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UCtYLUTtgS3k1Fg4y5tAhLbw","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://statquest.org/about","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official about"}]},
     {"reference_id":"en-kurzgesagt","language":"en","channel_name":"Kurzgesagt – In a Nutshell","channel_id":"UCsXVk37bltHxD1rDPwtNM8Q","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UCsXVk37bltHxD1rDPwtNM8Q","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://kurzgesagt.org/what-we-do?visit=videos","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official process"}]},
     {"reference_id":"en-coldfusion","language":"en","channel_name":"ColdFusion","channel_id":"UC4QZ_LsYcvcq7qOsOhpAX4A","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UC4QZ_LsYcvcq7qOsOhpAX4A","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://www.patreon.com/ColdFusion_TV/about?l=fr","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official creator profile"},{"url":"https://www.primevideo.com/-/fi/detail/0TBPX5LUGF5KY9LU2WFZ8DBP6B","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"distributor listing"}]},
     {"reference_id":"en-the-futur","language":"en","channel_name":"The Futur","channel_id":"UC-b3c7kxa5vU-bnmaROgvog","status":"IDENTIDAD_CONFIRMADA","sources":[{"url":"https://www.youtube.com/channel/UC-b3c7kxa5vU-bnmaROgvog","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"YouTube canonical"},{"url":"https://thefutur.com/our-story","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official mission"},{"url":"https://thefutur.com/watch/how-the-futur-got-1-million-youtube-subscribers","captured_at":"2026-09-01T00:00:00Z","status":"VERIFICADO_PUBLICO","type":"official video page"}]}
   ],
-  "audit": {"latest_audit_id":"AUD-022","status":"APROBADO","approved_by":"Codex tras auditoría independiente de Claude Code","approved_at":"2026-09-01T00:00:00Z","basis":"AUD-021 altos/medio aplicados y AUD-022 confirma cero Critical/High; precisión baja aplicada.","human_selection_gate":"PENDIENTE_CAMILO"},
-  "proposed_selection":["es-dotcsv","es-midudev","es-quantumfracture","en-kurzgesagt","en-the-futur","en-statquest"]
+  "audit": {"latest_audit_id":"AUD-025","status":"APROBADO","reopened_by":"Codex","reopened_at":"2026-09-02T00:00:00Z","reason":"Revisión 3: incorporar la aprobación 5+5, niveles core/satellite y trazabilidad de Eloísa Wolf como núcleo especializado.","human_selection_gate":"APROBADO","human_selection_gate_at":"2026-09-02"},
+  "historical_proposal_3x3":["es-dotcsv","es-midudev","es-quantumfracture","en-kurzgesagt","en-the-futur","en-statquest"],
+  "selected_references":[
+    {"reference_id":"es-dotcsv","language":"es","tier":"core","contrast_question":null},
+    {"reference_id":"es-midudev","language":"es","tier":"core","contrast_question":null},
+    {"reference_id":"es-eloisa-wolf","language":"es","tier":"core","contrast_question":null,"selection_basis":"Aprobación estratégica explícita como núcleo especializado; puntaje Task 7 conservado en 69/100."},
+    {"reference_id":"es-quantumfracture","language":"es","tier":"satellite","contrast_question":"¿Qué mecanismos hacen que una explicación de un asunto público complejo conserve rigor y narrativa?"},
+    {"reference_id":"es-la-hiperactina","language":"es","tier":"satellite","contrast_question":"¿Qué cambia cuando la explicación debe ser especialmente prudente por su posible impacto en salud/servicios sensibles?"},
+    {"reference_id":"en-kurzgesagt","language":"en","tier":"core","contrast_question":null},
+    {"reference_id":"en-the-futur","language":"en","tier":"core","contrast_question":null},
+    {"reference_id":"en-statquest","language":"en","tier":"core","contrast_question":null},
+    {"reference_id":"en-matt-wolfe","language":"en","tier":"satellite","contrast_question":"¿Qué arquitectura canal–producto puede adaptarse éticamente y qué tácticas deben quedar fuera?"},
+    {"reference_id":"en-coldfusion","language":"en","tier":"satellite","contrast_question":"¿Qué elementos de estructura documental hacen entendible un caso tecnológico/organizacional de mayor duración?"}
+  ]
 }
