@@ -19,11 +19,16 @@
 - Las muestras cumplen nivel, tamaño, unicidad y elegibilidad, pero aún no incorporan clasificación
   editorial. No se han ejecutado comentarios ni análisis profundo.
 - No se hizo push ni se modificó la web.
+- Camilo aprobó el veredicto del LLM Council: clasificación determinista sobre inventario completo,
+  evidencia literal, `conversion` transversal, `largo` descriptivo y piloto Dot CSV auditado antes de
+  escalar. Contrato: `docs/fase-0/05-contrato-clasificacion-editorial.md`.
 
 ## SIGUIENTE ACCIÓN INMEDIATA — 2026-09-02
 
-- Construir `clasificacion-editorial.json` para los diez catálogos, resolver los deltas entre contador
-  declarado y playlist cuando sean materiales, y regenerar las diez muestras finales antes de comentarios.
+- El piloto Dot CSV fue ejecutado y `AUD-031` lo dejó **BLOQUEADO**: 8/42 falsos positivos semánticos
+  (19,0 %) superan el límite contractual de 10 %. Corregir H28–H33 en el motor aislado, regenerar sólo
+  Dot CSV y solicitar auditoría ciega sobre submuestra distinta. No clasificar ni regenerar los otros
+  nueve canales hasta aprobar ese gate.
 
 ## DELTA — 2026-09-01
 

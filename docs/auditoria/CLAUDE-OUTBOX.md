@@ -4729,3 +4729,72 @@ cuatro preguntas satélite; y marque como candidatas las muestras previas a clas
 
 *Corrida real de Claude Code (Fable 5.1) del 2026-09-02. Dictamen emitido por Claude y anexado por
 Codex sin alterar su sentido; local, sin red, sin subagentes y sin acceso a secretos.*
+
+# Vigesimoquinta corrida — auditoría ciega del piloto editorial Dot CSV
+
+## [2026-09-02 21:21] AUD-031 alto — docs/fase-0/referentes/es-dotcsv/clasificacion-editorial.json:204
+
+**Alcance.** Auditoría ciega e independiente del piloto `es-dotcsv` contra el contrato
+`docs/fase-0/05-contrato-clasificacion-editorial.md`. Objetos: contrato, `inventario.json`,
+`clasificacion-editorial.json`, `sample.json` y `manifest.json`. Claude trabajó localmente, sin red,
+sin `.env`, cambios de código ni commits. El sandbox bloqueó la escritura del outbox; Codex transcribe
+este dictamen desde la transcripción local de Claude sin alterar su sentido.
+
+**Lo que se reproduce y cumple.** SHA-256 de los artefactos coincide con `manifest.json`; los hash de
+inventario coinciden entre clasificación y muestra. `captured_at` y `engine_commit=a287bbd` son
+consistentes. La clasificación contiene 231 IDs únicos, iguales al inventario; la muestra contiene 30
+IDs únicos presentes en el inventario y excluye `S34mHkQ8yoI`. No hay etiquetas fuera de vocabulario;
+las 42 etiquetas positivas tienen URL canónica y cita literal presente en el campo citado. La muestra
+conserva 28/30 IDs de la candidata (6,67 % de cambio), como declara el manifiesto.
+
+### Hallazgos
+
+- **AUD-031/H28 — alto — `clasificacion-editorial.json:204`.** 8 de 42 etiquetas (19,0 %) son falsos
+  positivos: la cita literal describe otro objeto y no el vídeo clasificado, superando el umbral de
+  bloqueo de 10 % del contrato. Reproducción: leer título/descripción del ID y contexto de la cita.
+  `CIz1uaAamLs` recibe `entrevista` por una fuente externa; `JVT7ITIZY7I`, `aL-EmKuB078` y
+  `Sfnu5OmAITA` reciben `podcast` por enlaces a podcasts ajenos; `Ko7WFx4rUw0` recibe `entrevista` por
+  `interview` dentro del slug de una URL; `iFLTkgA5q6A` es resumen de un directo; `dnLWyi1KwQc` anuncia
+  un directo futuro; `0BW9W9cuwR0` enlaza un directo de otro canal. Causa observable: coincidencias en
+  cualquier posición de descripción, incluidas URLs y líneas de enlaces, sin exigir que la señal
+  predique del vídeo propio.
+
+- **AUD-031/H29 — alto — `sample.json:91`.** Tres de las seis entradas del estrato `editorial` dependen
+  de etiquetas de H28: `CIz1uaAamLs` (`entrevista`), `aL-EmKuB078` (`podcast`) y `Ko7WFx4rUw0`
+  (`entrevista`). La diversidad editorial declarada no existe en los datos.
+
+- **AUD-031/H30 — alto — `clasificacion-editorial.json:259`.** `serie` tiene cero etiquetas pese a
+  evidencia literal del propio canal: `Sb8XVheowVQ`, `MRIv2IwFTPg`, `uwbHOpp9xkc`, `eNIqz_noix8`,
+  `M5QHwkkHgAA`, `Tg1MjMIVArc` y `RkYuH_K7Fx4` dicen «serie de vídeos»; `yAF3bopYMGk` dice
+  «nueva temporada de DotCSV». Además hay títulos de colecciones con secuencia (`DATA COFFEE #`,
+  `IA NOTEBOOK #`, `Parte N`). El contrato exige reconocer series nombradas explícitamente.
+
+- **AUD-031/H31 — medio — `clasificacion-editorial.json:953`.** Sólo hay una `conversion`, pero existen
+  CTA verificables no etiquetados: curso (`d0g1EviDyWM`), hackathon (`nqXn1JSEHGo`), datathon
+  (`DnrmpgKJPsY`), Patreon (`tVcrxfK5RE0`), Discord (`90QDe6DQXF4`), códigos de compra
+  (`LL_yju7CxdI`, `JxIVgWQSv_c`) y patrocinios. Se debe decidir expresamente el tratamiento de Patreon
+  sin verbo de acción antes de escalar.
+
+- **AUD-031/H32 — bajo — `clasificacion-editorial.json:381`.** La regla acepta `Q&A` sin el requisito
+  contractual de «Q&A en vivo»; no produjo una etiqueta errónea en la submuestra, pero la evidencia
+  citada no es la señal más fuerte disponible.
+
+- **AUD-031/H33 — bajo — `clasificacion-editorial.json:12`.** `classified_at` y `observed_at` son
+  `2026-09-02T00:00:00Z`, previos a `captured_at=2026-09-02T20:28:51Z`, sin nota de normalización.
+  Además el manifiesto conserva un estado global candidato mientras declara el piloto en auditoría;
+  requiere distinción consistente por referencia.
+
+## Veredicto — **BLOQUEADO**
+
+La estructura cumple, pero la semántica falla: 19,0 % de etiquetas duras falsas supera el 10 % que el
+contrato define como bloqueo; tres de seis piezas editoriales dependen de ellas y `serie` queda vacía con
+evidencia literal visible. No escalar a los nueve canales con `youtube-analyzer@a287bbd`.
+
+Condiciones para reabrir: (1) ignorar coincidencias en URL/líneas de enlace y exigir señal que predique
+del vídeo; (2) reconocer «serie de vídeos», «temporada» y colección nombrada más índice; (3) conversión
+con verbos de acción y patrocinio, documentando Patreon; (4) fecha observada medida o normalizada de
+forma explícita; (5) regenerar artefactos y solicitar auditoría ciega sobre una submuestra distinta.
+
+*Corrida real de Claude Code (Fable 5.1) del 2026-09-02. Dictamen emitido por Claude y transcrito por
+Codex debido a denegación de escritura del sandbox; local, sin red, sin subagentes, sin secretos y sin
+modificar ningún otro archivo.*

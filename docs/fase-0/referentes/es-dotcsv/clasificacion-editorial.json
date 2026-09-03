@@ -1,0 +1,2790 @@
+{
+  "allowed_labels": [
+    "largo",
+    "short",
+    "directo",
+    "entrevista",
+    "podcast",
+    "serie",
+    "conversion"
+  ],
+  "classifier": {
+    "classified_at": "2026-09-02T00:00:00Z",
+    "engine_commit": "a287bbd",
+    "method": "deterministic_human_editorial"
+  },
+  "reference_id": "es-dotcsv",
+  "schema_version": "1.0",
+  "source_inventory": {
+    "captured_at": "2026-09-02T20:28:51Z",
+    "inventory_sha256": "8511653596ab0fd11f06c830f987171a9d6891db4f6577a18e5f58b25cf09c6e",
+    "path": "inventario.json"
+  },
+  "videos": [
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "i1wGMQ3TjzA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "PbS9h1scD6Q"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "oT3arRRB2Cw"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "3VXjqzlF7gc"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "yth1hXDfJ-g"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "KytW151dpqU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "W9jrzZ6pia0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "LBDCSGrybVg"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Sb8XVheowVQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "bMDpMRB7CEs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Z3F9DHpuPS8"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "k964_uNn3l0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "w2RJ1D6kz-o"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "XQdt04iTfVI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "lPyogLghTKo"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "JoQx39CoXW8"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "A6FiCDoz8_4"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "entrevista",
+          "source": "https://www.youtube.com/watch?v=CIz1uaAamLs",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "entrevista"
+      ],
+      "video_id": "CIz1uaAamLs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "-_A_AAxqzCg"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Q&A",
+          "source": "https://www.youtube.com/watch?v=sBGw7h5WsKw",
+          "type": "title"
+        },
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "DIRECTO",
+          "source": "https://www.youtube.com/watch?v=sBGw7h5WsKw",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "sBGw7h5WsKw"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "MRIv2IwFTPg"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ZW8zbJp_s0Q"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Q&A",
+          "source": "https://www.youtube.com/watch?v=7cYDpfVJ8Us",
+          "type": "title"
+        },
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=7cYDpfVJ8Us",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "7cYDpfVJ8Us"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "YQ1RXoQG1gU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "uwbHOpp9xkc"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Q&A",
+          "source": "https://www.youtube.com/watch?v=LTJbqERH3So",
+          "type": "title"
+        },
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=LTJbqERH3So",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "LTJbqERH3So"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "FVozZVUNOOA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "KjNYVnZQyYo"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "nNSz3naoq00"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Q&A",
+          "source": "https://www.youtube.com/watch?v=z9a-GywUXzA",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "z9a-GywUXzA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Y4jjqVx9TjA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "eNIqz_noix8"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "M5QHwkkHgAA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "W8AeOXa_FqU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "CTazANzywSA"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Directo",
+          "source": "https://www.youtube.com/watch?v=RJgybFhHIEw",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "RJgybFhHIEw"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "1TxHicGgkqs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "-BG6WZcRJCg"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Directo",
+          "source": "https://www.youtube.com/watch?v=Yd9R2LwLDN4",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "Yd9R2LwLDN4"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "conversion",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "ÚNETE A LA NUEVA COMUNIDAD",
+          "source": "https://www.youtube.com/watch?v=yd4UfYcMx1k",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "conversion"
+      ],
+      "video_id": "yd4UfYcMx1k"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "7-6X3DTt3R8"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "a6zh0fIZvuI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "DBJh4cfq0ro"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "OQ9Zp3hz2XQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "_XNAnCKmubA"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Directo",
+          "source": "https://www.youtube.com/watch?v=PlhH-NcJg2U",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "PlhH-NcJg2U"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "podcast",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Podcast",
+          "source": "https://www.youtube.com/watch?v=JVT7ITIZY7I",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "podcast"
+      ],
+      "video_id": "JVT7ITIZY7I"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "wHLshgKr8ms"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ZmLKqZYlYUI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "6mHe8PM6yt4"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "GmRNpvASiPk"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "pTXCs3A6NEM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "PMrpwQxhWFo"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "M3nn3K7u1R4"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "GKBF3MepwdU"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "DIRECTO",
+          "source": "https://www.youtube.com/watch?v=ZyzfhvxidjI",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "ZyzfhvxidjI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "qTNUbPkR2ao"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "wEgn_sDMzoo"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "bu4MHnGwaWg"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ysEjAqnHp64"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "YsrMGcgfETY"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "QaZKKYEvT7s"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Directo",
+          "source": "https://www.youtube.com/watch?v=AOy0VHe4a0w",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "AOy0VHe4a0w"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "C_wSHKG8_fg"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "BerOC6n8j9Q"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "5SkQuT3kZOc"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Hm5aPYYx1Ho"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "IrUPkZ8oBhw"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "em6eNugcDYA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "jYWfdx0OKvI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ULh2lXR-6O4"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "dPYwr8fihH0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "MmsWVxZlE-s"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "iFGgq6btits"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "0dzzHxzYh-s"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "rr7FjhhvEes"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "omMcrvVGTMs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "qPtKv9fSHZY"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "d0g1EviDyWM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "IKFmxP2HLXs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "TCg6M6UfgA4"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "cTQiN9dewIg"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "-op_yOXBNEY"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Tg1MjMIVArc"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "RkYuH_K7Fx4"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "otvqkWFvUZU"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=iFLTkgA5q6A",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "iFLTkgA5q6A"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "d35Yjz_tpBA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "3UJtwDEZRIo"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "RbIwIY3dEks"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "1d8bNxbVV6o"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "p1tXIZTahCk"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "V8j1oENVz00"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "sW2m7m-ZhTQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Jlbxj182bhg"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Entrevista",
+          "source": "https://www.youtube.com/watch?v=7s3u4ehu9gI",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "entrevista"
+      ],
+      "video_id": "7s3u4ehu9gI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Uz7ucmqjZ08"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ztvtcKDrSwM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "23JYox8N5CI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ysqpl6w6Wzg"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "tVcrxfK5RE0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "_I-Aa5eBeF4"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=dnLWyi1KwQc",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "dnLWyi1KwQc"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Directo",
+          "source": "https://www.youtube.com/watch?v=0BW9W9cuwR0",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "0BW9W9cuwR0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ApkN9DsQL9w"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Entrevista",
+          "source": "https://www.youtube.com/watch?v=UsG52AywMLI",
+          "type": "title"
+        },
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Entrevista",
+          "source": "https://www.youtube.com/watch?v=UsG52AywMLI",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "entrevista"
+      ],
+      "video_id": "UsG52AywMLI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "hBcHTLjJ0H8"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "V9Kr2SujqHw"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "90QDe6DQXF4"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "uCpE6z999Uk"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "vN7tk0ufLTM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ApKUtfjpxFo"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "xKxim55h1UI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "DnrmpgKJPsY"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "podcast",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "podcast",
+          "source": "https://www.youtube.com/watch?v=aL-EmKuB078",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "podcast"
+      ],
+      "video_id": "aL-EmKuB078"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "DvBRFxzoUTM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "xi94v_jl26U"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "C1eOiOkD_8A"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Oh2mCgimsHs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "vCOy-US2NkU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "lfAGGhnH-aE"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Ubw2ymYvBVQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "B7CgWjf6HnE"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "AO6ID_xoqq4"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "FQqwynsDs7A"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "gSmnrXqHpiI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "JZXRhzr2V9s"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "-1Dz9Izq8Vs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "cYZHtkq4f-8"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "nqXn1JSEHGo"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "bP8HRYLd0lE"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "EoZFxj-qhUY"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Sz4qacFBHLk"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "entrevista",
+          "source": "https://www.youtube.com/watch?v=Lln4e5fcTcw",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "entrevista"
+      ],
+      "video_id": "Lln4e5fcTcw"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "interview",
+          "source": "https://www.youtube.com/watch?v=Ko7WFx4rUw0",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "entrevista"
+      ],
+      "video_id": "Ko7WFx4rUw0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "_0GzTdr-EYs"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "DIRECTO",
+          "source": "https://www.youtube.com/watch?v=5z223SxlAcA",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "5z223SxlAcA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ITqc0QxeVFY"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=hZNrlHmA4WQ",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "hZNrlHmA4WQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "y0K49yStY38"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "-x7W5ZkhDtA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "i4MFvhHVOZc"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=AQFPTQxO1Ls",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "AQFPTQxO1Ls"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "rgKBjRLvjLs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "JuMEmF-2FsA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Lr8CsMVuL4Q"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "c_PqM5lPvjY"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "j8Bxdp60lo8"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ndT-3ACvnsQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "fDnPsLfY2H0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "rKJdwLkPPPM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "7V4E_GK1dt8"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "ENTREVISTA",
+          "source": "https://www.youtube.com/watch?v=LbWjVNjlpjA",
+          "type": "title"
+        },
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "entrevista",
+          "source": "https://www.youtube.com/watch?v=LbWjVNjlpjA",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "entrevista"
+      ],
+      "video_id": "LbWjVNjlpjA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "J_drohqaASk"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Fyd3wcoUtRg"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=XfQFi21S03U",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "XfQFi21S03U"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "XYT1TxINbuM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "lPY8QnbsVio"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "VZQJuY-cL8w"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "owHKDZMoWIM"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=aNep_aklBEI",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "aNep_aklBEI"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=QAUIMIQ1HBw",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "QAUIMIQ1HBw"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "DIRECTO",
+          "source": "https://www.youtube.com/watch?v=KoswX3uaLYk",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "KoswX3uaLYk"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "hTPDeG6AW2k"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=M56AQ3mKHDM",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "M56AQ3mKHDM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "rXU9pkk0dQI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "NmwC393cg_o"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=QN7daU02VFc",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "QN7daU02VFc"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "SGEUGEGghqQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "9NFiE3HdP5g"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=ySbVqsAyfrc",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "ySbVqsAyfrc"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "vTKxoe0LvKw"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "PtR3MI89bK4"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ZwIuMd2nAWU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "NMez-ZKIuaw"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "CVeM3TG3lMg"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "vgbMR0lDQBI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "cS3-5vMxjVE"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Fm97x4-kSl0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "yAF3bopYMGk"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "dzyzmX16xUc"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "BqSasOxC6R0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "oDxt2Omfrnk"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "_vPwiPuBDnU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "mu0pCB6ZgWI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "2RoAz3BFOMM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "qjnCYN3fhOA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "poRq8sDqzMg"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "hLYw06LYWIU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "d5sJX8mkKEQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "F6DTEcjpuEU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "sc_zOsnmMx0"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=l4Ypi8wqUjk",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "l4Ypi8wqUjk"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "u2Q7ASSJI6U"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "podcast",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Podcast",
+          "source": "https://www.youtube.com/watch?v=Sfnu5OmAITA",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "podcast"
+      ],
+      "video_id": "Sfnu5OmAITA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "4goxXl2Lk_M"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "entrevista",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "Entrevista",
+          "source": "https://www.youtube.com/watch?v=ekK_nwwMd4U",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "entrevista"
+      ],
+      "video_id": "ekK_nwwMd4U"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ibue3mFBh5c"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "oypdocrbTOE"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=i4t7L2oKWkQ",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "i4t7L2oKWkQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "DbPTmR3N_XU"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "nubNmOQLgxQ"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "zOruB29TAtY"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "8B7JIVWTr6g"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "qbkAK00k080"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "4mkudbx-1qI"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "upcoming",
+          "source": "https://www.youtube.com/watch?v=S34mHkQ8yoI",
+          "type": "channel_signal"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "S34mHkQ8yoI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "ITpyjyZDwcs"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Ne5K7V0U77M"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "fppHDoDDBCw"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=LrcN9Fs7s9U",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "LrcN9Fs7s9U"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "4hUop8jWPJE"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=fqkXPgqzps0",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "fqkXPgqzps0"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "VjZ51nIcy1I"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=Zg-5SAESkDA",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "Zg-5SAESkDA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "UeZCZu0mi3w"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=VpmvofqVpiI",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "VpmvofqVpiI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "Ye7cERMKZDY"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "HmeHRKRQE6c"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "casgCc2pQIM"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "jPmrIh8uLzw"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "XMxSmkblzkA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "p_S6NIEfu-U"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "-6sVrQv_vHE"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "UmZqyn885Sg"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "DIRECTO",
+          "source": "https://www.youtube.com/watch?v=JxIVgWQSv_c",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "JxIVgWQSv_c"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-02T00:00:00Z",
+          "quote": "directo",
+          "source": "https://www.youtube.com/watch?v=LL_yju7CxdI",
+          "type": "description"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
+      "video_id": "LL_yju7CxdI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "0VKqY8af-OA"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "P5HbSqZcClo"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "GOhMh__Z4xI"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
+      "video_id": "5KFqIaREyPw"
+    }
+  ]
+}

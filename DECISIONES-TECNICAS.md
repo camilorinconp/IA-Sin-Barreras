@@ -9,6 +9,7 @@
 | Entornos de dependencias aislados | Node usa dependencias locales instaladas con `npm ci`, nunca paquetes globales de aplicación. Cualquier script Python de Fase 0 debe ejecutarse desde `.venv`; esta separación evita que versiones locales o globales alteren resultados reproducibles. | 2026-09-01 |
 | Alcance Fase 0 en dos niveles | Camilo aprobó 5 referentes en español y 5 en inglés: 6 núcleos con muestra de 25–35 piezas y comentarios por defecto, y 4 satélites con dossier de 8–10 piezas, pregunta de contraste fija y sin comentarios por defecto. Eloísa Wolf es núcleo especializado por decisión estratégica, sin alterar su puntaje de 69/100. | 2026-09-02 |
 | Restablecimiento de roles Codex–Claude | La spec 5+5 y su primera edición del plan fueron escritas excepcionalmente mediante Claude durante el workshop, en el commit `dc95d68`, lo que se apartó de la gobernanza aprobada. No se reescribe la historia: se conserva el commit como evidencia y desde esta revisión Codex vuelve a ser autor exclusivo de código/documentación; Claude sólo audita y sólo modifica `docs/auditoria/CLAUDE-OUTBOX.md`. | 2026-09-02 |
+| Clasificación editorial tras LLM Council | El council de Claude concluyó que clasificar sólo las 216 piezas candidatas sería circular. Camilo aprobó clasificar el inventario completo con evidencia literal, vacíos explícitos y un piloto Dot CSV auditado a ciegas antes de escalar. `conversion` es transversal y `largo` queda como metadato, fuera de las seis etiquetas de diversidad del selector. | 2026-09-02 |
 
 ## DESCARTADO
 

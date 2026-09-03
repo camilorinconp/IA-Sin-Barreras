@@ -804,14 +804,19 @@ Comparar cantidad inventariada, `declared_public_video_count` y conteo visible p
 diez canales. Diferencias se explican como privados, eliminados, restringidos o eventual
 consistencia; nunca se corrige el snapshot manualmente.
 
-- [ ] **Step 3: Clasificar formatos de la muestra candidata**
+- [ ] **Step 3: Clasificar formatos del inventario completo**
 
-Crear `clasificacion-editorial.json` por `video_id` con etiquetas permitidas: `largo`, `short`,
-`directo`, `entrevista`, `podcast`, `serie`, `conversion`. Citar playlist, URL o señal visible que
-respalde cada etiqueta; duración sola no prueba que una pieza sea Short. Aplica a los diez
-referentes.
+Crear `clasificacion-editorial.json` por `video_id` para el catálogo completo de cada referente, conforme
+al [contrato editorial aprobado](../../fase-0/05-contrato-clasificacion-editorial.md). Las etiquetas
+permitidas son `largo`, `short`, `directo`, `entrevista`, `podcast`, `serie`, `conversion`; cada una cita
+playlist, URL o señal visible. Duración sola no prueba una etiqueta. Las 216 piezas candidatas anteriores
+se preservan sólo como línea base para comparar el efecto del muestreo regenerado.
 
 - [ ] **Step 4: Generar la muestra según el nivel de cada referente**
+
+Antes de escalar, ejecutar y validar el piloto Dot CSV: persistir `as_of`, hash de inventario y commit del
+motor; verificar cobertura, elegibilidad, unicidad y trazabilidad; y solicitar auditoría ciega de Claude.
+La regeneración de los otros nueve canales queda bloqueada hasta cerrar ese piloto.
 
 Para los seis núcleos:
 
