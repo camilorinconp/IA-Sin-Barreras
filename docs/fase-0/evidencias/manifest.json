@@ -5,16 +5,16 @@
   "captured_at": "2026-09-01T00:00:00Z",
   "captured_at_precision": "date_normalized",
   "captured_at_note": "La investigación registró la fecha 2026-09-01, no una hora medida. 00:00:00Z es una normalización de fecha, no un instante de captura afirmado; aplica a cada fuente de este manifiesto.",
-  "status": "BLOQUEADO",
+  "status": "EN_AUDITORIA",
   "human_selection_gate": "APROBADO",
   "human_selection_gate_at": "2026-09-02",
   "scope": {
     "phase": "Task 7 revisión 3: selección aprobada 5+5 por niveles",
     "mass_inventory_executed": true,
     "sample_executed": true,
-    "sample_status": "PILOTO_DOTCSV_CLASIFICADO_BLOQUEADO",
+    "sample_status": "DOTCSV_MUESTRA_NEUTRAL_EN_AUDITORIA_AUD035",
     "raw_third_party_content_versioned": false,
-    "note": "Los diez inventarios se capturaron con youtube-analyzer@7a18849. Dot CSV es el único piloto clasificado; AUD-031 bloqueó su escalamiento por 8/42 falsos positivos semánticos. Los otros nueve conservan muestras candidatas."
+    "note": "Los diez inventarios se capturaron con youtube-analyzer@7a18849. Tras AUD-033 se retiró el estrato editorial de Dot CSV y se regeneró una muestra neutral; AUD-035 mantiene el objeto en auditoría por cobertura parcial de subtítulos. Los otros nueve conservan muestras candidatas."
   },
   "artifacts": [
     {"path": "docs/fase-0/00-metodologia.md", "sha256": "55db921c6c81c2124dfc296bb38461ad096eb8d5b7c04b392d9c980fc71e5335", "status": "APROBADO"},
@@ -43,7 +43,7 @@
     "sample_command": "phase0_cli.py sample --project-root <project-root> --reference-id <reference-id> --as-of 2026-09-02 --target-size <30|9> --tier <core|satellite> [--contrast-question <question>]",
     "sample_status": "CANDIDATA_PRECLASIFICACION_EDITORIAL",
     "references": [
-      {"reference_id":"es-dotcsv","captured_at":"2026-09-02T20:28:51Z","declared_count":230,"inventory_count":231,"sample_count":30,"tier":"core","contrast_question":null,"editorial_classification":{"status":"BLOQUEADO_AUD-031","engine_commit":"a287bbd","classified_at":"2026-09-02T00:00:00Z","labelled_videos":42,"editorial_entries":6,"sample_change_rate_pct":6.67,"comparison":"28 de 30 IDs (93.33 %) se conservan respecto de la muestra candidata anterior; el estrato editorial no produjo una diferencia material superior al 30 %, sin forzar sustituciones.","blocker":"AUD-031/H28 detectó 8/42 falsos positivos semánticos (19,0 %), por encima del umbral contractual de 10 %."},"sha256":{"ficha.md":"ec40aff21994a84d5d9d3d627fb91354b5ce8cf9e9af67393f9146a998a1a9d2","inventario.json":"8511653596ab0fd11f06c830f987171a9d6891db4f6577a18e5f58b25cf09c6e","inventario.csv":"b2e037d5b02778a710cd6af2ec73c273934a4148b247e0c6141bb66ee79a5e56","clasificacion-editorial.json":"737455cf173058c18920ff1a45910ef70d7bc12604f45d99f899ce64ae95baca","sample.json":"98fb9c0e4f4cc33fea94b49bdb5070e97fc84e7e3b946ffacb900d0d073c3519"}},
+      {"reference_id":"es-dotcsv","captured_at":"2026-09-02T20:28:51Z","declared_count":230,"inventory_count":231,"sample_count":30,"tier":"core","contrast_question":null,"editorial_classification":{"status":"ESTRATO_RETIRADO","engine_commit":"2957aa9","classified_at":"2026-09-03T10:36:27Z","labelled_videos":67,"label_counts":{"directo":54,"entrevista":3,"serie":10},"editorial_entries":0,"method":"R4 archival record; excluded from active sampling"},"analysis":{"status":"PARCIAL_EN_AUDITORIA_AUD035","complete":14,"failed_ipblocked":13,"pending_neutral":3,"comments":{"videos":8,"items":160}},"sha256":{"ficha.md":"ec40aff21994a84d5d9d3d627fb91354b5ce8cf9e9af67393f9146a998a1a9d2","inventario.json":"8511653596ab0fd11f06c830f987171a9d6891db4f6577a18e5f58b25cf09c6e","inventario.csv":"b2e037d5b02778a710cd6af2ec73c273934a4148b247e0c6141bb66ee79a5e56","clasificacion-editorial-retirada.json":"4ce1da97cb3134353d5878b4d4462b518fa419aff5038cf434210ad0758a1e20","sample.json":"0858f9a7cd6959b93ac2c88f618cdca96ba596866e4cd2f297f1d43e905fbe79","audiencia.md":"93e4fbdf734196a70fd944e8f70d869907575da0d60a7204fecdaa8ac6b64967","patrones.md":"385ecfa61aca67c2535cd8be3ad15438597759616d4239bd3b99246248e76611"}},
       {"reference_id":"es-midudev","captured_at":"2026-09-02T20:54:40Z","declared_count":1231,"inventory_count":1231,"sample_count":30,"tier":"core","contrast_question":null,"sha256":{"ficha.md":"f52b80931c24d177cdee3873e190a60a5ae616640afd4dcb751fda931244d495","inventario.json":"0da32af22dfb8c608fdcfa731697471aecdcde8aa9cec8e5bdf6127e4ed02afa","inventario.csv":"60d8aafa4bdec4c06e75a7842d3dbede3b47bc4d22429beefe2cef42e003fe4e","sample.json":"ca2da676c85ead0ccddb5997e9fc2000a16016a19b557f60b41cda35f883c840"}},
       {"reference_id":"es-eloisa-wolf","captured_at":"2026-09-02T20:58:54Z","declared_count":72,"inventory_count":74,"sample_count":30,"tier":"core","contrast_question":null,"sha256":{"ficha.md":"95d6358ae794992ee44952d3e63affff8213adb90313e82a1c97db825eb57f48","inventario.json":"bba97e18ed9f5e8702bf2f933d258e34f9a4cc2f45590962463c44e50eb0a9cd","inventario.csv":"73e1546d3cd65faf33d0d82df0f0cf539c1b076c2f212103ac76046eb2a145c6","sample.json":"c3f669d7bb05aec1a2f05cf4ec26d639856c380abb0470e061ce759b37e17ad6"}},
       {"reference_id":"es-quantumfracture","captured_at":"2026-09-02T20:59:04Z","declared_count":620,"inventory_count":601,"sample_count":9,"tier":"satellite","contrast_question":"¿Qué mecanismos hacen que una explicación de un asunto público complejo conserve rigor y narrativa?","sha256":{"ficha.md":"ed845d21b3a2e526862c9d42fda6c1817d7d8e104c7423e13648dafa199ab446","inventario.json":"b59d1c34fcef466b879475b78f14b7c1273a235396860b2d6bc9aa430ef11536","inventario.csv":"005f8da84f1cad826e883919edbf258a1d4d5ebd98d94ebf30f56ae8ffedd0ae","sample.json":"5bf3448957f908e4bbfb21bc0579a1080fdb35671c7d6f9e66dd5f417c2c9a4f"}},
@@ -55,7 +55,7 @@
       {"reference_id":"en-coldfusion","captured_at":"2026-09-02T21:01:44Z","declared_count":583,"inventory_count":582,"sample_count":9,"tier":"satellite","contrast_question":"¿Qué elementos de estructura documental hacen entendible un caso tecnológico/organizacional de mayor duración?","sha256":{"ficha.md":"317501b31467a739e6a76fbbe1a2c0b6d3145bce1635b449bdc4ab11850abea2","inventario.json":"a04e9cedcde6400e5586fc49ff311d5d6abc0442853d13c6d048f87b697630c1","inventario.csv":"10461a6240268a03e3c753e4480baf40764ae8db5cf781e23bb5a4a2495930d1","sample.json":"54799c06b6d5d7053a818ff58154ea9dc52f0b9c81175296753bd6aeb66cadf3"}}
     ]
   },
-  "audit": {"latest_audit_id":"AUD-031","status":"BLOQUEADO","reopened_by":"Codex","reopened_at":"2026-09-02T00:00:00Z","reason":"AUD-031: 8/42 falsos positivos semánticos (19,0 %) exceden el umbral contractual de 10 %; se prohíbe escalar antes de corregir y reauditar.","human_selection_gate":"APROBADO","human_selection_gate_at":"2026-09-02"},
+  "audit": {"latest_audit_id":"AUD-035","status":"EN_AUDITORIA","reopened_by":"Codex","reopened_at":"2026-09-03","reason":"AUD-035 confirmó evidencia parcial de Dot CSV, pero exige reconciliar la muestra neutral, trazabilidad de fallos y cobertura de subtítulos.","human_selection_gate":"APROBADO","human_selection_gate_at":"2026-09-02"},
   "historical_proposal_3x3":["es-dotcsv","es-midudev","es-quantumfracture","en-kurzgesagt","en-the-futur","en-statquest"],
   "selected_references":[
     {"reference_id":"es-dotcsv","language":"es","tier":"core","contrast_question":null},

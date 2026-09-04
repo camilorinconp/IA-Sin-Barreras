@@ -1,20 +1,20 @@
 {
-  "as_of": "2026-09-02",
+  "as_of": "2026-09-03",
   "catalog_smaller_than_target": false,
   "classification": {
-    "engine_commit": "a287bbd",
+    "engine_commit": null,
     "inventory_sha256": "8511653596ab0fd11f06c830f987171a9d6891db4f6577a18e5f58b25cf09c6e",
-    "status": "available"
+    "status": "missing"
   },
   "contrast_question": null,
-  "engine_commit": "a287bbd",
+  "engine_commit": null,
   "entries": [
     {
       "metrics_snapshot": {
-        "age_days": 1928,
+        "age_days": 1929,
         "comments": 2866,
         "views": 2210792,
-        "views_per_day": 1146.676348547718
+        "views_per_day": 1146.0819077242095
       },
       "rank_reason": "top_views, velocity, fill_by_views",
       "strata": [
@@ -26,10 +26,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 2352,
+        "age_days": 2353,
         "comments": 1350,
         "views": 1296782,
-        "views_per_day": 551.3528911564625
+        "views_per_day": 551.1185720356991
       },
       "rank_reason": "top_views, fill_by_views",
       "strata": [
@@ -40,10 +40,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 2507,
+        "age_days": 2508,
         "comments": 1127,
         "views": 1197116,
-        "views_per_day": 477.50937375349025
+        "views_per_day": 477.3189792663477
       },
       "rank_reason": "top_views, fill_by_views",
       "strata": [
@@ -54,10 +54,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 1407,
+        "age_days": 1408,
         "comments": 3629,
         "views": 1150163,
-        "views_per_day": 817.457711442786
+        "views_per_day": 816.8771306818181
       },
       "rank_reason": "top_views, velocity, fill_by_views",
       "strata": [
@@ -69,10 +69,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 2591,
+        "age_days": 2592,
         "comments": 1153,
         "views": 1145564,
-        "views_per_day": 442.13199536858355
+        "views_per_day": 441.96141975308643
       },
       "rank_reason": "top_views, fill_by_views",
       "strata": [
@@ -83,25 +83,24 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 3124,
+        "age_days": 3125,
         "comments": 1722,
         "views": 1018919,
-        "views_per_day": 326.15845070422534
+        "views_per_day": 326.05408
       },
-      "rank_reason": "top_views, editorial, fill_by_views",
+      "rank_reason": "top_views, fill_by_views",
       "strata": [
         "top_views",
-        "editorial",
         "fill_by_views"
       ],
       "video_id": "CIz1uaAamLs"
     },
     {
       "metrics_snapshot": {
-        "age_days": 1219,
+        "age_days": 1220,
         "comments": 1747,
         "views": 944906,
-        "views_per_day": 775.1484823625923
+        "views_per_day": 774.5131147540984
       },
       "rank_reason": "top_views, velocity, fill_by_views",
       "strata": [
@@ -113,10 +112,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 1357,
+        "age_days": 1358,
         "comments": 1578,
         "views": 941604,
-        "views_per_day": 693.8865143699337
+        "views_per_day": 693.3755522827688
       },
       "rank_reason": "top_views, velocity, fill_by_views",
       "strata": [
@@ -128,10 +127,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 104,
+        "age_days": 105,
         "comments": 96,
         "views": 60718,
-        "views_per_day": 583.8269230769231
+        "views_per_day": 578.2666666666667
       },
       "rank_reason": "recent, velocity",
       "strata": [
@@ -142,10 +141,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 149,
+        "age_days": 150,
         "comments": 521,
         "views": 191526,
-        "views_per_day": 1285.4093959731545
+        "views_per_day": 1276.84
       },
       "rank_reason": "recent, velocity",
       "strata": [
@@ -156,10 +155,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 243,
+        "age_days": 244,
         "comments": 86,
         "views": 38258,
-        "views_per_day": 157.440329218107
+        "views_per_day": 156.79508196721312
       },
       "rank_reason": "recent",
       "strata": [
@@ -169,10 +168,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 344,
+        "age_days": 345,
         "comments": 598,
         "views": 185333,
-        "views_per_day": 538.7587209302326
+        "views_per_day": 537.1971014492754
       },
       "rank_reason": "recent",
       "strata": [
@@ -182,10 +181,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 358,
+        "age_days": 359,
         "comments": 82,
         "views": 40063,
-        "views_per_day": 111.90782122905028
+        "views_per_day": 111.59610027855153
       },
       "rank_reason": "recent",
       "strata": [
@@ -195,10 +194,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 391,
+        "age_days": 392,
         "comments": 205,
         "views": 99944,
-        "views_per_day": 255.61125319693096
+        "views_per_day": 254.9591836734694
       },
       "rank_reason": "recent",
       "strata": [
@@ -208,10 +207,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 2941,
+        "age_days": 2942,
         "comments": 9,
         "views": 5993,
-        "views_per_day": 2.037742264535872
+        "views_per_day": 2.037049626104691
       },
       "rank_reason": "low_performance",
       "strata": [
@@ -221,10 +220,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 2853,
+        "age_days": 2854,
         "comments": 15,
         "views": 9054,
-        "views_per_day": 3.173501577287066
+        "views_per_day": 3.172389628591451
       },
       "rank_reason": "low_performance",
       "strata": [
@@ -234,10 +233,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 2757,
+        "age_days": 2758,
         "comments": 24,
         "views": 10075,
-        "views_per_day": 3.654334421472615
+        "views_per_day": 3.6530094271211024
       },
       "rank_reason": "low_performance",
       "strata": [
@@ -247,10 +246,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 3008,
+        "age_days": 3009,
         "comments": 26,
         "views": 12075,
-        "views_per_day": 4.0142952127659575
+        "views_per_day": 4.01296111665005
       },
       "rank_reason": "low_performance",
       "strata": [
@@ -260,78 +259,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 1001,
-        "comments": 402,
-        "views": 494621,
-        "views_per_day": 494.12687312687314
-      },
-      "rank_reason": "editorial, fill_by_views",
-      "strata": [
-        "editorial",
-        "fill_by_views"
-      ],
-      "video_id": "l4Ypi8wqUjk"
-    },
-    {
-      "metrics_snapshot": {
-        "age_days": 1801,
-        "comments": 556,
-        "views": 389673,
-        "views_per_day": 216.364797334814
-      },
-      "rank_reason": "editorial",
-      "strata": [
-        "editorial"
-      ],
-      "video_id": "aL-EmKuB078"
-    },
-    {
-      "metrics_snapshot": {
-        "age_days": 2800,
-        "comments": 88,
-        "views": 25543,
-        "views_per_day": 9.1225
-      },
-      "rank_reason": "editorial",
-      "strata": [
-        "editorial"
-      ],
-      "video_id": "yd4UfYcMx1k"
-    },
-    {
-      "metrics_snapshot": {
-        "age_days": 1540,
-        "comments": 2764,
-        "views": 551179,
-        "views_per_day": 357.90844155844155
-      },
-      "rank_reason": "editorial, fill_by_views",
-      "strata": [
-        "editorial",
-        "fill_by_views"
-      ],
-      "video_id": "Ko7WFx4rUw0"
-    },
-    {
-      "metrics_snapshot": {
-        "age_days": 1464,
-        "comments": 1080,
-        "views": 475101,
-        "views_per_day": 324.5225409836066
-      },
-      "rank_reason": "editorial, fill_by_views",
-      "strata": [
-        "editorial",
-        "fill_by_views"
-      ],
-      "video_id": "5z223SxlAcA"
-    },
-    {
-      "metrics_snapshot": {
-        "age_days": 3089,
+        "age_days": 3090,
         "comments": 532,
         "views": 865842,
-        "views_per_day": 280.2984784719974
+        "views_per_day": 280.20776699029125
       },
       "rank_reason": "fill_by_views",
       "strata": [
@@ -341,10 +272,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 2396,
+        "age_days": 2397,
         "comments": 1047,
         "views": 846938,
-        "views_per_day": 353.47996661101837
+        "views_per_day": 353.3324989570296
       },
       "rank_reason": "fill_by_views",
       "strata": [
@@ -354,10 +285,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 1723,
+        "age_days": 1724,
         "comments": 819,
         "views": 771919,
-        "views_per_day": 448.0087057457922
+        "views_per_day": 447.7488399071926
       },
       "rank_reason": "fill_by_views",
       "strata": [
@@ -367,10 +298,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 3227,
+        "age_days": 3228,
         "comments": 335,
         "views": 677963,
-        "views_per_day": 210.09079640533002
+        "views_per_day": 210.02571251548946
       },
       "rank_reason": "fill_by_views",
       "strata": [
@@ -380,10 +311,10 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 1473,
+        "age_days": 1474,
         "comments": 1161,
         "views": 597805,
-        "views_per_day": 405.8418194161575
+        "views_per_day": 405.5664857530529
       },
       "rank_reason": "fill_by_views",
       "strata": [
@@ -393,10 +324,23 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 1816,
+        "age_days": 1541,
+        "comments": 2764,
+        "views": 551179,
+        "views_per_day": 357.67618429591175
+      },
+      "rank_reason": "fill_by_views",
+      "strata": [
+        "fill_by_views"
+      ],
+      "video_id": "Ko7WFx4rUw0"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1817,
         "comments": 621,
         "views": 546028,
-        "views_per_day": 300.6762114537445
+        "views_per_day": 300.51073197578427
       },
       "rank_reason": "fill_by_views",
       "strata": [
@@ -406,16 +350,68 @@
     },
     {
       "metrics_snapshot": {
-        "age_days": 1746,
+        "age_days": 1747,
         "comments": 919,
         "views": 520951,
-        "views_per_day": 298.3682703321879
+        "views_per_day": 298.19748139668
       },
       "rank_reason": "fill_by_views",
       "strata": [
         "fill_by_views"
       ],
       "video_id": "C1eOiOkD_8A"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1002,
+        "comments": 402,
+        "views": 494621,
+        "views_per_day": 493.6337325349301
+      },
+      "rank_reason": "fill_by_views",
+      "strata": [
+        "fill_by_views"
+      ],
+      "video_id": "l4Ypi8wqUjk"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 1465,
+        "comments": 1080,
+        "views": 475101,
+        "views_per_day": 324.30102389078496
+      },
+      "rank_reason": "fill_by_views",
+      "strata": [
+        "fill_by_views"
+      ],
+      "video_id": "5z223SxlAcA"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 2695,
+        "comments": 714,
+        "views": 468481,
+        "views_per_day": 173.8333951762523
+      },
+      "rank_reason": "fill_by_views",
+      "strata": [
+        "fill_by_views"
+      ],
+      "video_id": "pTXCs3A6NEM"
+    },
+    {
+      "metrics_snapshot": {
+        "age_days": 3183,
+        "comments": 549,
+        "views": 454062,
+        "views_per_day": 142.6522148916117
+      },
+      "rank_reason": "fill_by_views",
+      "strata": [
+        "fill_by_views"
+      ],
+      "video_id": "k964_uNn3l0"
     }
   ],
   "inventory_sha256": "8511653596ab0fd11f06c830f987171a9d6891db4f6577a18e5f58b25cf09c6e",

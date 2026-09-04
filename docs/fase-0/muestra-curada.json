@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-09-03",
+  "method": "curated-phase-0-v1",
+  "basis": "09-enmienda-muestreo-curado.md",
+  "references": {
+    "es-dotcsv": ["V9Kr2SujqHw", "0dzzHxzYh-s", "5SkQuT3kZOc", "rgKBjRLvjLs", "ysEjAqnHp64", "CIz1uaAamLs", "5KFqIaREyPw", "GOhMh__Z4xI", "P5HbSqZcClo", "z9a-GywUXzA"],
+    "es-midudev": ["xnVykQ3x1qU", "TkN2i-_4N4g", "2aN_-m1uU4k", "p0OH206z9Wg", "nzZllQF5l2Y", "wTpuKOhGfJE", "pOCxSPVFP7Y", "1L4hKZ81Be4", "1VAH6U0LLBQ", "LeZuywD3fj0"],
+    "es-eloisa-wolf": ["ggN2hskx8Ds", "uiPixprrZMw", "gf3X0NDW8ww", "fEomqZHQ-E8", "mgs4lgtve1Y", "E_Xj5zP-hg8", "1yvILVfEpRQ", "wRr-MAhq_EE", "DYLMsIAbeHs", "a4-1dYA0ZDc"],
+    "en-kurzgesagt": ["BtN-goy9VOY", "zQGOcOUBi6s", "9tbxDgcv74c", "h6fcK_fRYaI", "3mnSDifDSxQ", "sNhhvQGsMEc", "tZ8i1RxGSYM", "EqkRVbaBxtg", "YqAI0oqtt7w", "Cyl3X88KEgg"],
+    "en-the-futur": ["TxeEzZvVGUc", "S98s1Gd53y4", "C6IxevS4zwc", "3W_nyrFhyOw", "RKXZ7t_RiOE", "sO4te2QNsHY", "FFPaVFBEIhI", "mzYHBzbmIb8", "X82KS5SZ_0I", "DmKgsjbWw8o"],
+    "en-statquest": ["FgakZw6K1QQ", "yIYKR4sgzI8", "4b5d3muPQmA", "rzFX5NWojp0", "4jRBRDbJemM", "sDv4f4s2SB8", "Yx-ZkLftybY", "lgD9lNB9Ums", "h5o1n1QMcmM", "zxQyTK8quyY"],
+    "es-quantumfracture": ["aysZXuno4uc", "7ee3lQwCvG4", "oa0QTbJ9y_M"],
+    "es-la-hiperactina": ["jlUK_eqKJuc", "uVwaEYr4oCU", "JS4xsVQeSh4"],
+    "en-matt-wolfe": ["2V9VjbcjQuw", "aaKKN4X9QRA", "-goIBDS9UNU"],
+    "en-coldfusion": ["5OLtteIwwNs", "3CccfnRpPtM", "IBZ7TqauY_4"]
+  }
+}

@@ -4798,3 +4798,81 @@ forma explícita; (5) regenerar artefactos y solicitar auditoría ciega sobre un
 *Corrida real de Claude Code (Fable 5.1) del 2026-09-02. Dictamen emitido por Claude y transcrito por
 Codex debido a denegación de escritura del sandbox; local, sin red, sin subagentes, sin secretos y sin
 modificar ningún otro archivo.*
+
+# Vigesimosexta corrida — segunda auditoría ciega del piloto editorial Dot CSV corregido
+
+## [2026-09-02 21:56] AUD-032 alto — `clasificacion-editorial.json:1368`
+
+**Alcance.** Auditoría ciega del piloto Dot CSV reclasificado con `youtube-analyzer@e612782` contra
+contrato, inventario, clasificación, muestra y manifiesto. Claude trabajó localmente, sin red, `.env`,
+cambios de código ni commits. El sandbox denegó escritura del outbox; Codex transcribe el dictamen desde
+la transcripción local sin alterar su sentido.
+
+**Submuestra ciega.** Diecisiete IDs distintos de los ocho revisados en H28, cubriendo cada etiqueta,
+tipo de evidencia y estrato editorial. Resultado: 15/17 correctas; `V9Kr2SujqHw` y `5SkQuT3kZOc`
+falsas (11,8 %, superior a 10 %). Contraste de catálogo: 8/52 etiquetas falsas (15,4 %) y 2 con
+evidencia mal atribuida (19,2 %).
+
+**Lo que se reproduce y cumple.** Hashes, 231 IDs de clasificación, 30 IDs únicos en muestra,
+vocabulario, trazabilidad, fecha posterior a captura, exclusión de `S34mHkQ8yoI`, retirada de Q&A
+aislado y estado por referencia cumplen. La muestra conserva 28/30 IDs frente al piloto bloqueado.
+
+### Hallazgos
+
+- **AUD-032/H34 — alto — `clasificacion-editorial.json:1368`.** `V9Kr2SujqHw` recibe `serie` por
+  «Serie» dentro de «Serie de vídeos de criptocosas de QuantumFracture» más URL: serie ajena, no del
+  vídeo propio. Es la primera entrada editorial.
+- **AUD-032/H35 — alto — `clasificacion-editorial.json:861`.** `5SkQuT3kZOc` recibe `conversion` por
+  «aplica» dentro de «al aplicarlos a entornos de aprendizaje reforzados»: subcadena narrativa, sin CTA
+  ni destino. Es la entrada conversion del estrato editorial.
+- **AUD-032/H36 — alto.** Persisten seis falsos positivos de H28: `CIz1uaAamLs`/`entrevista`,
+  `JVT7ITIZY7I`/`podcast`, `Sfnu5OmAITA`/`podcast`, `iFLTkgA5q6A`/`directo`,
+  `dnLWyi1KwQc`/`directo`, `0BW9W9cuwR0`/`directo`. Siguen describiendo fuente, enlace o emisión
+  externa. La condición de exigir señal que predique del vídeo propio no está reflejada en el artefacto.
+- **AUD-032/H37 — alto.** Cuatro de seis entradas editoriales dependen de etiquetas falsas:
+  `V9Kr2SujqHw`, `5SkQuT3kZOc`, `CIz1uaAamLs` y `Sfnu5OmAITA`; no existe podcast verdadero en el
+  catálogo.
+- **AUD-032/H38 — medio.** «Serie de vídeos» se reconoce, pero `temporada` y colecciones indexadas
+  siguen incompletas: `yAF3bopYMGk` y 23 de 28 títulos de colección siguen sin `serie`.
+- **AUD-032/H39 — medio.** Patrocinio explícito, código/registro con destino y CTA verificables siguen
+  ampliamente sin `conversion`; de 49 candidatos sólo dos etiquetas son válidas.
+- **AUD-032/H40 — bajo.** Citas de un solo token ocultan el contexto. Deben registrar línea u oración
+  completa; el estado global de muestra del manifiesto también debe evitar contradicción con el estado
+  por referencia.
+
+## Veredicto — **BLOQUEADO**
+
+No escalar a los nueve canales con `e612782`. La submuestra nueva (11,8 %) y el catálogo (15,4 %; 19,2 %
+incluyendo evidencia mal atribuida) exceden el límite contractual. Para reabrir: eliminar toda coincidencia
+de enlaces/recursos ajenos con regresión para H28, H34 y H35; usar palabra completa (`aplica` no
+`aplicarlos`); reconocer temporada/colección indexada; cubrir patrocinio y código/registro con destino;
+citar una línea u oración completa; regenerar y solicitar tercera auditoría con submuestra diferente.
+
+*Corrida real de Claude Code (Fable 5.1) del 2026-09-02. Dictamen emitido por Claude y transcrito por
+Codex debido a denegación de escritura del sandbox; local, sin red, sin subagentes, sin secretos y sin
+modificar ningún archivo.*
+
+# Vigésimosexta corrida — AUD-033, cierre R4 Dot CSV
+
+## [2026-09-03] AUD-033 — decisión `ESTRATO_RETIRADO`
+
+Claude auditó las 67 etiquetas R4: 54 `directo`, 3 `entrevista` y 10 `serie`, además de las regresiones
+negativas previas. La precisión fue 1/67 falso positivo (1,5 %), pero fallaron cobertura real de series y
+el límite contractual de cola humana (166 en vez de ≤30). Conforme a la enmienda R4, se decide
+**`ESTRATO_RETIRADO`**, sin quinta ronda regex. Los inventarios y muestras de Fase 0 siguen siendo
+válidos; el estrato editorial deja de bloquear el análisis de referentes. Dictamen completo recuperado de
+la transcripción local de Claude; sin red, secretos, cambios de código ni commits.
+
+# Vigésimoseptima corrida — AUD-035, evidencia parcial de Dot CSV
+
+## [2026-09-03] AUD-035 — **NO APROBADO**, `EN_AUDITORIA`
+
+Claude confirmó la integridad de 14 análisis completos, 16 fallos `IpBlocked` y 160 comentarios públicos
+de ocho videos; las síntesis no inventan monetización ni analítica. Hallazgos altos: **H41**, dos análisis
+contenían segundos no presentes en los transcripts; **H42**, la decisión `ESTRATO_RETIRADO` no estaba en
+el artefacto de clasificación y la muestra aún conserva seis cupos editoriales heredados. Hallazgos medios:
+el estado no registra ruta/fecha de fallos, `IpBlocked` no llega al fallback actual y deben distinguirse
+artefactos ASR de observaciones. No usar este corte para aprobar Fase 0 ni diseñar Fase 1.
+
+*Corrida real de Claude Code del 2026-09-03. Dictamen transcrito por Codex debido a la restricción de
+escritura del sandbox de Claude; sin red, secretos ni cambios de Claude.*

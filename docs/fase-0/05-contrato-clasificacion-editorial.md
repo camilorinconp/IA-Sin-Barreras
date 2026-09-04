@@ -4,6 +4,9 @@
 **Fecha:** 2026-09-02  
 **Origen:** veredicto del LLM Council de Claude (cinco asesores, revisión cruzada y chairman) y aprobación posterior de Camilo.
 
+**Enmienda vigente:** [R4 — reducción de fuentes y taxonomía](06-enmienda-contrato-clasificacion-r4.md),
+aprobada por Camilo el 2026-09-03. Cuando exista conflicto, R4 prevalece sobre las reglas originales.
+
 ## Propósito
 
 Clasificar el catálogo público completo de cada uno de los diez referentes con reglas conservadoras,

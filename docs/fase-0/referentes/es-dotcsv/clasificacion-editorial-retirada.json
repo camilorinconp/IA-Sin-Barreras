@@ -1,4 +1,5 @@
 {
+  "lifecycle_status": "ESTRATO_RETIRADO",
   "allowed_labels": [
     "largo",
     "short",
@@ -9,8 +10,8 @@
     "conversion"
   ],
   "classifier": {
-    "classified_at": "2026-09-02T00:00:00Z",
-    "engine_commit": "a287bbd",
+    "classified_at": "2026-09-03T10:36:27Z",
+    "engine_commit": "2957aa9",
     "method": "deterministic_human_editorial"
   },
   "reference_id": "es-dotcsv",
@@ -143,12 +144,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "IA NOTEBOOK #1 | Regresión Lineal y Mínimos Cuadrados Ordinarios | Programando IA",
+          "source": "https://www.youtube.com/watch?v=w2RJ1D6kz-o",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "serie"
+      ],
       "video_id": "w2RJ1D6kz-o"
     },
     {
@@ -173,12 +184,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "IA NOTEBOOK #2 | Ataques adversarios, cómo romper una RED NEURONAL | Programando IA",
+          "source": "https://www.youtube.com/watch?v=JoQx39CoXW8",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "serie"
+      ],
       "video_id": "JoQx39CoXW8"
     },
     {
@@ -193,32 +214,32 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
-      },
-      "evidence": [
-        {
-          "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "entrevista",
-          "source": "https://www.youtube.com/watch?v=CIz1uaAamLs",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "entrevista"
-      ],
-      "video_id": "CIz1uaAamLs"
-    },
-    {
-      "ambiguity": {
         "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
         "resolution": "human_review",
         "status": "ambiguous"
       },
       "evidence": [],
       "labels": [],
+      "video_id": "CIz1uaAamLs"
+    },
+    {
+      "ambiguity": {
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
+      },
+      "evidence": [
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "IA NOTEBOOK #3 | Descenso del Gradiente (Gradient Descent) | Programando IA",
+          "source": "https://www.youtube.com/watch?v=-_A_AAxqzCg",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "serie"
+      ],
       "video_id": "-_A_AAxqzCg"
     },
     {
@@ -230,17 +251,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Q&A",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "Q&A sobre Inteligencia Artificial - Especial DIRECTO 5000 subs! - #DotEnDirecto",
           "source": "https://www.youtube.com/watch?v=sBGw7h5WsKw",
           "type": "title"
-        },
-        {
-          "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "DIRECTO",
-          "source": "https://www.youtube.com/watch?v=sBGw7h5WsKw",
-          "type": "description"
         }
       ],
       "labels": [
@@ -250,12 +264,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "¿Qué es una Red Neuronal?  Parte 1 : La Neurona | DotCSV",
+          "source": "https://www.youtube.com/watch?v=MRIv2IwFTPg",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "serie"
+      ],
       "video_id": "MRIv2IwFTPg"
     },
     {
@@ -270,29 +294,12 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Q&A",
-          "source": "https://www.youtube.com/watch?v=7cYDpfVJ8Us",
-          "type": "title"
-        },
-        {
-          "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
-          "source": "https://www.youtube.com/watch?v=7cYDpfVJ8Us",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "directo"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "7cYDpfVJ8Us"
     },
     {
@@ -307,39 +314,32 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
-      },
-      "evidence": [],
-      "labels": [],
-      "video_id": "uwbHOpp9xkc"
-    },
-    {
-      "ambiguity": {
         "reason": "",
         "resolution": "unclassified",
         "status": "none"
       },
       "evidence": [
         {
-          "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Q&A",
-          "source": "https://www.youtube.com/watch?v=LTJbqERH3So",
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "¿Qué es una Red Neuronal? Parte 2 : La Red | DotCSV",
+          "source": "https://www.youtube.com/watch?v=uwbHOpp9xkc",
           "type": "title"
-        },
-        {
-          "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
-          "source": "https://www.youtube.com/watch?v=LTJbqERH3So",
-          "type": "description"
         }
       ],
       "labels": [
-        "directo"
+        "serie"
       ],
+      "video_id": "uwbHOpp9xkc"
+    },
+    {
+      "ambiguity": {
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
+      },
+      "evidence": [],
+      "labels": [],
       "video_id": "LTJbqERH3So"
     },
     {
@@ -381,8 +381,8 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Q&A",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "Q&A sobre Inteligencia Artificial - Directo Improvisado!",
           "source": "https://www.youtube.com/watch?v=z9a-GywUXzA",
           "type": "title"
         }
@@ -404,32 +404,62 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "¿Qué es una Red Neuronal? Parte 3 : Backpropagation | DotCSV",
+          "source": "https://www.youtube.com/watch?v=eNIqz_noix8",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "serie"
+      ],
       "video_id": "eNIqz_noix8"
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "¿Qué es una Red Neuronal? Parte 3.",
+          "source": "https://www.youtube.com/watch?v=M5QHwkkHgAA",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "serie"
+      ],
       "video_id": "M5QHwkkHgAA"
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "IA NOTEBOOK #4 | Programando Red Neuronal desde Cero! | Programando IA",
+          "source": "https://www.youtube.com/watch?v=W8AeOXa_FqU",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "serie"
+      ],
       "video_id": "W8AeOXa_FqU"
     },
     {
@@ -451,8 +481,8 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "Directo Noviembre - Q&A de Inteligencia Artificial",
           "source": "https://www.youtube.com/watch?v=RJgybFhHIEw",
           "type": "title"
         }
@@ -491,8 +521,8 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "Experimento en Directo - ¿Nos escucha Google?  | Preguntas y Respuestas IA - Directo Navideño",
           "source": "https://www.youtube.com/watch?v=Yd9R2LwLDN4",
           "type": "title"
         }
@@ -504,22 +534,12 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "conversion",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "ÚNETE A LA NUEVA COMUNIDAD",
-          "source": "https://www.youtube.com/watch?v=yd4UfYcMx1k",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "conversion"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "yd4UfYcMx1k"
     },
     {
@@ -581,8 +601,8 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "Directo Febrero - Q&A de Inteligencia Artificial",
           "source": "https://www.youtube.com/watch?v=PlhH-NcJg2U",
           "type": "title"
         }
@@ -594,22 +614,12 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "podcast",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Podcast",
-          "source": "https://www.youtube.com/watch?v=JVT7ITIZY7I",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "podcast"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "JVT7ITIZY7I"
     },
     {
@@ -701,8 +711,8 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "DIRECTO",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "IA + Cuántica + Nanotecnología - DIRECTO feat.",
           "source": "https://www.youtube.com/watch?v=ZyzfhvxidjI",
           "type": "title"
         }
@@ -781,8 +791,8 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "Directo Inteligencia Artificial y Coches Autónomos.",
           "source": "https://www.youtube.com/watch?v=AOy0VHe4a0w",
           "type": "title"
         }
@@ -994,22 +1004,58 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 INTRO al Natural Language Processing (NLP) #1 - ¡De PALABRAS a VECTORES!",
+          "source": "https://www.youtube.com/watch?v=Tg1MjMIVArc",
+          "type": "title"
+        },
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 INTRO al Natural Language Processing (NLP) #1 - ¡De PALABRAS a VECTORES!",
+          "source": "https://www.youtube.com/watch?v=Tg1MjMIVArc",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo",
+        "serie"
+      ],
       "video_id": "Tg1MjMIVArc"
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 INTRO al Natural Language Processing (NLP) #2 - ¿Qué es un EMBEDDING?",
+          "source": "https://www.youtube.com/watch?v=RkYuH_K7Fx4",
+          "type": "title"
+        },
+        {
+          "label": "serie",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 INTRO al Natural Language Processing (NLP) #2 - ¿Qué es un EMBEDDING?",
+          "source": "https://www.youtube.com/watch?v=RkYuH_K7Fx4",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo",
+        "serie"
+      ],
       "video_id": "RkYuH_K7Fx4"
     },
     {
@@ -1024,22 +1070,12 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
-          "source": "https://www.youtube.com/watch?v=iFLTkgA5q6A",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "directo"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "iFLTkgA5q6A"
     },
     {
@@ -1131,8 +1167,8 @@
       "evidence": [
         {
           "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Entrevista",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "¡Entrevista a ANDRES TORRUBIA! - Kaggle Master, Educación y el Futuro de la IA 🔥",
           "source": "https://www.youtube.com/watch?v=7s3u4ehu9gI",
           "type": "title"
         }
@@ -1204,42 +1240,22 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
-          "source": "https://www.youtube.com/watch?v=dnLWyi1KwQc",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "directo"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "dnLWyi1KwQc"
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Directo",
-          "source": "https://www.youtube.com/watch?v=0BW9W9cuwR0",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "directo"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "0BW9W9cuwR0"
     },
     {
@@ -1261,17 +1277,10 @@
       "evidence": [
         {
           "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Entrevista",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "¿Cómo Desarrollar una APP de Inteligencia Artificial? - Entrevista a AvatART",
           "source": "https://www.youtube.com/watch?v=UsG52AywMLI",
           "type": "title"
-        },
-        {
-          "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Entrevista",
-          "source": "https://www.youtube.com/watch?v=UsG52AywMLI",
-          "type": "description"
         }
       ],
       "labels": [
@@ -1361,22 +1370,12 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "podcast",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "podcast",
-          "source": "https://www.youtube.com/watch?v=aL-EmKuB078",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "podcast"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "aL-EmKuB078"
     },
     {
@@ -1561,42 +1560,22 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "entrevista",
-          "source": "https://www.youtube.com/watch?v=Lln4e5fcTcw",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "entrevista"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "Lln4e5fcTcw"
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "interview",
-          "source": "https://www.youtube.com/watch?v=Ko7WFx4rUw0",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "entrevista"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "Ko7WFx4rUw0"
     },
     {
@@ -1618,10 +1597,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "DIRECTO",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Stable Diffusion: GUÍA COMPLETA - Instalación y uso GRATIS, Trucos y Consejos, Nuevas apps y más!",
           "source": "https://www.youtube.com/watch?v=5z223SxlAcA",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -1648,10 +1627,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡He ENTRENADO a Stable Diffusion con MI CARA! Ahora puedo CREAR lo que quiera 🤯 (DreamBooth)",
           "source": "https://www.youtube.com/watch?v=hZNrlHmA4WQ",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -1661,22 +1640,42 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡Aquí Está el TESLA BOT OPTIMUS! - Cobertura Tesla AI DAY 2022",
+          "source": "https://www.youtube.com/watch?v=y0K49yStY38",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "y0K49yStY38"
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Analizando la IA en 2022 (PaLM, DALL·E 2, Stable Diffusion, Whisper, .",
+          "source": "https://www.youtube.com/watch?v=-x7W5ZkhDtA",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "-x7W5ZkhDtA"
     },
     {
@@ -1698,10 +1697,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡Edita IMÁGENES en SEGUNDOS con Inteligencia Artificial! (Stable Diffusion Prompt-to-prompt)",
           "source": "https://www.youtube.com/watch?v=AQFPTQxO1Ls",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -1731,22 +1730,42 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 MIDJOURNEY v4 es SUPERIOR a DALL·E 2 y Stable Diffusion - Feat.",
+          "source": "https://www.youtube.com/watch?v=Lr8CsMVuL4Q",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "Lr8CsMVuL4Q"
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡Probando el CHATBOT más POTENTE DEL MUNDO! - ChatGPT es una revolución!",
+          "source": "https://www.youtube.com/watch?v=c_PqM5lPvjY",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "c_PqM5lPvjY"
     },
     {
@@ -1808,17 +1827,10 @@
       "evidence": [
         {
           "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "ENTREVISTA",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "Resumen ENTREVISTA a Sam Altman, CEO de OpenAI (GPT-4, ChatGPT, AGI)",
           "source": "https://www.youtube.com/watch?v=LbWjVNjlpjA",
           "type": "title"
-        },
-        {
-          "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "entrevista",
-          "source": "https://www.youtube.com/watch?v=LbWjVNjlpjA",
-          "type": "description"
         }
       ],
       "labels": [
@@ -1838,12 +1850,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Así será el FUTURO ChatGPT - Noticias, papers y más!",
+          "source": "https://www.youtube.com/watch?v=Fyd3wcoUtRg",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "Fyd3wcoUtRg"
     },
     {
@@ -1855,10 +1877,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Microsoft Bing vs Google Search - Nuevo ChatGPT, Bard y más!",
           "source": "https://www.youtube.com/watch?v=XfQFi21S03U",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -1878,12 +1900,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Bing Chat, la IA de Microsoft que es SUPERIOR a ChatGPT!",
+          "source": "https://www.youtube.com/watch?v=lPY8QnbsVio",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "lPY8QnbsVio"
     },
     {
@@ -1915,10 +1947,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 GPT-4 de OpenAI - Primeras impresiones.",
           "source": "https://www.youtube.com/watch?v=aNep_aklBEI",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -1935,10 +1967,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 PROBANDO GPT-4 - ¿Es mejor que ChatGPT? ¿Programa mejor? (DEMO)",
           "source": "https://www.youtube.com/watch?v=QAUIMIQ1HBw",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -1955,10 +1987,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "DIRECTO",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 El Futuro del Trabajo con GPT4 y OFFICE COPILOT (Cobertura Evento Microsoft)",
           "source": "https://www.youtube.com/watch?v=KoswX3uaLYk",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -1968,12 +2000,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Keynote NVIDIA GTC 2023 - Últimos avances en IA, Hardware, Robótica, Gráficos.",
+          "source": "https://www.youtube.com/watch?v=hTPDeG6AW2k",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "hTPDeG6AW2k"
     },
     {
@@ -1985,10 +2027,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¿Debemos PAUSAR a la Inteligencia Artificial? - El futuro tras GPT-4",
           "source": "https://www.youtube.com/watch?v=M56AQ3mKHDM",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2025,10 +2067,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ChatGPT Plugins: DEMO Y CÓMO PROGRAMAR UN PLUGIN",
           "source": "https://www.youtube.com/watch?v=QN7daU02VFc",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2065,10 +2107,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 GOOGLE I/O 2023: El Gran Evento de IA de Google (Novedades, Bard y mucho más!)",
           "source": "https://www.youtube.com/watch?v=ySbVqsAyfrc",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2078,12 +2120,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Nuevo Google Bard vs ChatGPT ¿Qué IA es mejor AHORA?",
+          "source": "https://www.youtube.com/watch?v=vTKxoe0LvKw",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "vTKxoe0LvKw"
     },
     {
@@ -2118,12 +2170,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Nuevo ChatGPT Code Interpreter: ES MUY POTENTE!",
+          "source": "https://www.youtube.com/watch?v=CVeM3TG3lMg",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "CVeM3TG3lMg"
     },
     {
@@ -2148,12 +2210,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 El Futuro Tecnológico, Laboral y Social tras la IA | Feat.",
+          "source": "https://www.youtube.com/watch?v=Fm97x4-kSl0",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "Fm97x4-kSl0"
     },
     {
@@ -2168,12 +2240,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 OpenAI anuncia DALL-E 3!!! (Primeras impresiones)",
+          "source": "https://www.youtube.com/watch?v=dzyzmX16xUc",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "dzyzmX16xUc"
     },
     {
@@ -2188,12 +2270,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 PROBANDO DALL-E 3 ¿Un nuevo éxito de OpenAI?",
+          "source": "https://www.youtube.com/watch?v=oDxt2Omfrnk",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "oDxt2Omfrnk"
     },
     {
@@ -2218,12 +2310,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡GPT-4 VISION! Así funcionan los ojos de ChatGPT",
+          "source": "https://www.youtube.com/watch?v=2RoAz3BFOMM",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "2RoAz3BFOMM"
     },
     {
@@ -2238,12 +2340,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 EVENTO OPENAI DEVDAY: ¡Novedades de ChatGPT, API, GPT-4 Turbo y más!",
+          "source": "https://www.youtube.com/watch?v=poRq8sDqzMg",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "poRq8sDqzMg"
     },
     {
@@ -2258,22 +2370,42 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡GENERACIÓN DE IMÁGENES en TIEMPO REAL! 🔥Probamos Krea.",
+          "source": "https://www.youtube.com/watch?v=d5sJX8mkKEQ",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "d5sJX8mkKEQ"
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¿Por qué SAM ALTMAN fue despedido de OPENAI? (aunque al final ha vuelto)",
+          "source": "https://www.youtube.com/watch?v=F6DTEcjpuEU",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "F6DTEcjpuEU"
     },
     {
@@ -2295,10 +2427,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡¡GOOGLE GEMINI YA ESTÁ AQUÍ!! - Primeras impresiones 😮",
           "source": "https://www.youtube.com/watch?v=l4Ypi8wqUjk",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2318,22 +2450,12 @@
     },
     {
       "ambiguity": {
-        "reason": "",
-        "resolution": "unclassified",
-        "status": "none"
+        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
+        "resolution": "human_review",
+        "status": "ambiguous"
       },
-      "evidence": [
-        {
-          "label": "podcast",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Podcast",
-          "source": "https://www.youtube.com/watch?v=Sfnu5OmAITA",
-          "type": "description"
-        }
-      ],
-      "labels": [
-        "podcast"
-      ],
+      "evidence": [],
+      "labels": [],
       "video_id": "Sfnu5OmAITA"
     },
     {
@@ -2354,15 +2476,15 @@
       },
       "evidence": [
         {
-          "label": "entrevista",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "Entrevista",
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡Más calidad que MIDJOURNEY! | Entrevista al Co-fundador de Magnific",
           "source": "https://www.youtube.com/watch?v=ekK_nwwMd4U",
           "type": "title"
         }
       ],
       "labels": [
-        "entrevista"
+        "directo"
       ],
       "video_id": "ekK_nwwMd4U"
     },
@@ -2395,10 +2517,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 SORA: El NUEVO MODELO de GENERACIÓN de VÍDEO de OPENAI",
           "source": "https://www.youtube.com/watch?v=i4t7L2oKWkQ",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2448,12 +2570,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Hablemos de la situación actual de la IA.",
+          "source": "https://www.youtube.com/watch?v=qbkAK00k080",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "qbkAK00k080"
     },
     {
@@ -2475,7 +2607,7 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
+          "observed_at": "2026-09-03T10:36:27Z",
           "quote": "upcoming",
           "source": "https://www.youtube.com/watch?v=S34mHkQ8yoI",
           "type": "channel_signal"
@@ -2488,12 +2620,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 LLAMA 3 - ¡META Vuelve a REVOLUCIONAR el mundo de la IA!",
+          "source": "https://www.youtube.com/watch?v=ITpyjyZDwcs",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "ITpyjyZDwcs"
     },
     {
@@ -2508,12 +2650,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡Actualización ESPECTACULAR de ChatGPT y GPT-4o! ✨ (Evento OpenAI)",
+          "source": "https://www.youtube.com/watch?v=fppHDoDDBCw",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "fppHDoDDBCw"
     },
     {
@@ -2525,10 +2677,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 EVENTO MICROSOFT BUILD: ¡Novedades de IA en Windows Copilot!",
           "source": "https://www.youtube.com/watch?v=LrcN9Fs7s9U",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2555,10 +2707,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡NUEVO CLAUDE SONNET 3.",
           "source": "https://www.youtube.com/watch?v=fqkXPgqzps0",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2585,10 +2737,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡FILTRADO el PRÓXIMO AVANCE de OPENAI! - ¿Qué es Q*? ¿Strawberry? ¿Es GPT-5?",
           "source": "https://www.youtube.com/watch?v=Zg-5SAESkDA",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2598,12 +2750,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 LLAMA 3.",
+          "source": "https://www.youtube.com/watch?v=UeZCZu0mi3w",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "UeZCZu0mi3w"
     },
     {
@@ -2615,10 +2777,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ¡Pruebo la VOZ AVANZADA de CHATGPT! (Espectacular) feat.",
           "source": "https://www.youtube.com/watch?v=VpmvofqVpiI",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2638,22 +2800,42 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 El Futuro de la IA ¿Burbuja o Realidad? ¿GPT-5 próximamente? | Feat.",
+          "source": "https://www.youtube.com/watch?v=HmeHRKRQE6c",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "HmeHRKRQE6c"
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 NUEVO MODELO OPENAI - ¡Strawberry ya está aquí! - Primeras impresiones o1 y o1-mini",
+          "source": "https://www.youtube.com/watch?v=casgCc2pQIM",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "casgCc2pQIM"
     },
     {
@@ -2668,12 +2850,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 ANALIZANDO MIS PREDICCIONES DE IA 2024 | ¿Cuántos he acertado?",
+          "source": "https://www.youtube.com/watch?v=XMxSmkblzkA",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "XMxSmkblzkA"
     },
     {
@@ -2698,12 +2890,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 EVENTO GOOGLE I/O: Novedades Gemini, Veo 3, ¡MÁS FUERTES QUE NUNCA!",
+          "source": "https://www.youtube.com/watch?v=UmZqyn885Sg",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "UmZqyn885Sg"
     },
     {
@@ -2715,8 +2917,8 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "DIRECTO",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 GPT-5 YA ESTÁ AQUÍ - ¡Presentación OpenAI y análisis en DIRECTO!",
           "source": "https://www.youtube.com/watch?v=JxIVgWQSv_c",
           "type": "title"
         }
@@ -2735,10 +2937,10 @@
       "evidence": [
         {
           "label": "directo",
-          "observed_at": "2026-09-02T00:00:00Z",
-          "quote": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 Análisis IA 2025 ¿Camino a la AGI o ESTANCAMIENTO? | Feat.",
           "source": "https://www.youtube.com/watch?v=LL_yju7CxdI",
-          "type": "description"
+          "type": "title"
         }
       ],
       "labels": [
@@ -2758,12 +2960,22 @@
     },
     {
       "ambiguity": {
-        "reason": "No hay señal literal suficiente para asignar una etiqueta editorial.",
-        "resolution": "human_review",
-        "status": "ambiguous"
+        "reason": "",
+        "resolution": "unclassified",
+        "status": "none"
       },
-      "evidence": [],
-      "labels": [],
+      "evidence": [
+        {
+          "label": "directo",
+          "observed_at": "2026-09-03T10:36:27Z",
+          "quote": "🔴 EXPECTATIVAS vs.",
+          "source": "https://www.youtube.com/watch?v=P5HbSqZcClo",
+          "type": "title"
+        }
+      ],
+      "labels": [
+        "directo"
+      ],
       "video_id": "P5HbSqZcClo"
     },
     {

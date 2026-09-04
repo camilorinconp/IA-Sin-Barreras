@@ -1,75 +1,32 @@
 # Handover de sesión
 
-## DELTA — 2026-09-02
+## DELTA — 2026-09-03 a 2026-09-04
 
-### Completado esta sesión
+### Completado
 
-- Se configuró `YOUTUBE_API_KEY` en el `.env` local del motor y se protegió el transporte: la clave ya
-  no viaja en la URL ni aparece en tracebacks. El responsable aceptó no rotar la clave inicialmente
-  expuesta. Motor versionado en `youtube-analyzer@7a18849`; suite 116/116.
-- Claude auditó el piloto en `AUD-029` y reauditoría `AUD-030`; el gate quedó `APROBADO`.
-- Se capturaron los inventarios oficiales de los diez referentes y se generaron diez muestras candidatas:
-  seis núcleos de 30 piezas y cuatro satélites de 10, con preguntas de contraste no vacías.
-- El selector excluye emisiones activas/programadas y piezas sin duración positiva. Dot CSV conserva en
-  inventario un directo no emitido que ya no contamina la muestra.
+- Fase 0 conserva inventarios y muestras reproducibles de diez referentes: seis núcleos y cuatro satélites.
+- Se capturaron comentarios públicos de los seis núcleos: Dot CSV 160, midudev 160, Eloísa Wolf 149, Kurzgesagt 160, The Futur 142 y StatQuest 146. Los crudos permanecen ignorados por Git.
+- Se documentaron capacidades oficiales de YouTube, una comparativa inicial de posicionamiento y señales de audiencia de los seis núcleos.
+- AUD-033 retiró el estrato editorial tras R4; la clasificación quedó archivada y la muestra activa de Dot CSV se regeneró sin cupos editoriales. AUD-035 corrigió timestamps no verificables y mantiene la evidencia parcial en `EN_AUDITORIA`.
+- Camilo aprobó muestreo curado: 10 piezas por núcleo y 3 por satélite (72 en total), conservando inventarios completos. `muestra-curada.json` fue validado contra los diez `sample.json`.
+- Dossiers curados: Dot CSV (9/10 con análisis disponible) y StatQuest (10/10 con metadatos públicos). Ambos separan evidencia de empaque de evidencia de contenido.
 
-### Estado actual
+### Límites vigentes
 
-- Los diez inventarios y muestras candidatas están en `docs/fase-0/referentes/<reference-id>/`.
-- Las muestras cumplen nivel, tamaño, unicidad y elegibilidad, pero aún no incorporan clasificación
-  editorial. No se han ejecutado comentarios ni análisis profundo.
-- No se hizo push ni se modificó la web.
-- Camilo aprobó el veredicto del LLM Council: clasificación determinista sobre inventario completo,
-  evidencia literal, `conversion` transversal, `largo` descriptivo y piloto Dot CSV auditado antes de
-  escalar. Contrato: `docs/fase-0/05-contrato-clasificacion-editorial.md`.
+- Único foco: construir profesionalmente el canal YouTube. No avanzar casos, SinergIA Local ni implementación empresarial.
+- No usar clasificación editorial automática: `ESTRATO_RETIRADO`.
+- Subtítulos de parte de Dot CSV fallaron por `IpBlocked`; no reintentar ciegamente. La enmienda permite sustitución o evidencia alternativa trazable.
+- No aprobar Fase 1, rediseñar web, publicar, hacer push ni activar monetización todavía.
 
-## SIGUIENTE ACCIÓN INMEDIATA — 2026-09-02
+## ESTADO AL CERRAR
 
-- El piloto Dot CSV fue ejecutado y `AUD-031` lo dejó **BLOQUEADO**: 8/42 falsos positivos semánticos
-  (19,0 %) superan el límite contractual de 10 %. Corregir H28–H33 en el motor aislado, regenerar sólo
-  Dot CSV y solicitar auditoría ciega sobre submuestra distinta. No clasificar ni regenerar los otros
-  nueve canales hasta aprobar ese gate.
-
-## DELTA — 2026-09-01
-
-### Completado esta sesión
-
-- La fundación fue integrada por fast-forward en `main`; `b863363` identifica el commit fundacional
-  integrado, no el HEAD mutable. Se retiraron el worktree y la rama `feature/fundacion-operativa`
-  después de comprobar que no contenían cambios sin versionar.
-- Desde `/Users/user/proyectos/IA-Sin-Barreras` pasaron `tests/test_foundation.sh`,
-  `scripts/check_foundation.sh`, `npm run build` (1.736 módulos) y el Cierre Guard (`P0:0`, `P1:0`).
-- Se decidió **no hacer push todavía**. El checkout local está por delante de `origin/main` y el push a
-  `main` activaría el workflow de GitHub Pages. La Fase 0 queda habilitada para trabajo local.
-- Se adoptó la regla global de entornos aislados: Node con dependencias locales (`npm ci`) y cualquier
-  herramienta Python de Fase 0 dentro de `.venv`, sin instalaciones globales.
-
-### Intentado y no funcionó
-
-- El primer build canónico falló con `vite: command not found`: la ruta principal no tenía
-  `node_modules`. Se confirmó que `package.json` y `package-lock.json` no cambiaron, se ejecutó `npm ci`
-  y el build posterior quedó verde. npm reportó 17 vulnerabilidades preexistentes; no se aplicaron
-  upgrades automáticos.
-
-### Estado del sistema al cerrar
-
-- `main` local contiene `b863363` y los commits de cierre posteriores; el árbol está limpio y no hubo
-  push. La web se conserva sin rediseño.
-- Desktop/Remote están `CONFIRMADO_POR_RESPONSABLE`; Cloud sigue opcional `BLOQUEADO` y no impide Fase 0.
-- `youtube-analyzer` conserva sus cambios preexistentes y no fue modificado en este cierre.
+- Proyecto del canal: ~40%.
+- Fase 0: ~55%; selección, inventarios, comentarios y muestra curada completos; análisis curado y comparativas en curso.
+- Artefactos clave: `docs/fase-0/09-enmienda-muestreo-curado.md`, `docs/fase-0/muestra-curada.json`, `docs/fase-0/youtube-capacidades-2026.md`, `docs/fase-0/comparativas/posicionamiento.md`.
 
 ## SIGUIENTE ACCIÓN INMEDIATA
 
-### Qué hacer
-
-- Iniciar el plan `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md` por su Task 1: verificar
-  disponibilidad de herramientas y crear el catálogo de fuentes, sin descargar corpus masivos todavía.
-
-### Qué estado vas a encontrar
-
-- Fundación completa local, plan de investigación aprobado, web congelada y publicación remota pendiente.
-
-### Criterio de éxito
-
-- Fase 0 inicia con fuentes y método trazables, sin rediseñar la web, sin publicar `main` y sin crear
-  infraestructura SaaS multi-tenant prematura.
+1. Dossiers curados de Kurzgesagt, midudev, Eloísa Wolf y The Futur; después los cuatro satélites.
+2. Comparativas de formatos/series, títulos/miniaturas, comunidad/distribución y modelo operativo.
+3. Decisiones `ADOPTAR`, `ADAPTAR`, `DELIMITAR`, `DESCARTAR` y auditoría de Claude al completar comparativas.
+4. Aprobación de Camilo de Fase 0 antes de identidad visual, configuración profesional o producción del canal.
