@@ -1,16 +1,23 @@
 # Estado real — IA Sin Barreras
 
+## Fecha de corte
+2026-09-02
+
 | Frente | Estado | Evidencia | Siguiente paso |
 |---|---|---|---|
-| Fundación operativa | `FUNDACION_COMPLETA_LOCAL` | Tasks 1–6 integradas por fast-forward; `b863363` es el commit fundacional integrado y `main` contiene además cierres documentales posteriores; pruebas, checker, build y cierre verdes desde la ruta canónica | Mantener la fundación estable mientras se ejecuta Fase 0 |
-| Investigación de referentes | `LISTA_PARA_INICIAR` | Plan de Fase 0 disponible; sin longlist ni matriz aún | Ejecutar el plan de Fase 0 sin rediseñar la web |
-| Web existente | Conservada | Aplicación Vite/React sin cambios de diseño; runbook local en `docs/operaciones/web-local.md` | Ejecutar Fase 0 sin rediseñar |
-| Codex Desktop | `CONFIRMADO_POR_RESPONSABLE` | Confirmación humana recibida el 2026-09-01; no equivale a merge, push ni publicación | Usar sólo como precondición ya satisfecha del gate de integración/publicación |
-| Remote móvil | `CONFIRMADO_POR_RESPONSABLE` | Confirmación humana recibida el 2026-09-01; no equivale a merge, push ni publicación | Usar sólo como precondición ya satisfecha del gate de integración/publicación |
-| Codex Cloud (opcional) | `BLOQUEADO` | `origin` verificado; GitHub sólo expone `main`/`HEAD` en `898caa1`, no la rama de trabajo local | Conectar el repositorio GitHub desde Codex Cloud después de publicar la rama o commit elegido |
-| Integración/publicación | `INTEGRADA_LOCAL_SIN_PUBLICAR` | `feature/fundacion-operativa` fue integrada por fast-forward y eliminada; `main` contiene `b863363` y los commits de cierre posteriores; decisión explícita: no hacer push todavía porque `main` dispara GitHub Pages | Antes de publicar, inspeccionar `origin/main..main`, revisar el efecto de Pages y aprobar el lote explícitamente |
+| Fundación operativa | `FUNDACION_COMPLETA_LOCAL` | `b863363` fast-forward integrado en `main`; pruebas, checker y build ejecutados desde ruta canónica | Mantener y operar desde esta base estable |
+| Alcance Fase 0 | `APROBADO` (definición) | Aprobación expresa: 5 ES + 5 EN, con estructura 6 núcleos + 4 satélites, y Eloísa Wolf como núcleo especializado | No iniciar clasificación todavía; preparar inventario de insumos base |
+| Investigación de referentes | `LISTA_PARA_PREPARACION` | Plan vigente en `docs/superpowers/plans/2026-08-31-fase-0-investigacion.md`; no existe longlist, matriz ni muestra completa en repo | Ejecutar preparación documental operativa y luego fase de inventario |
+| Web existente | Conservada | Vite/React sin rediseño; runbook en `docs/operaciones/web-local.md` | Mantener sin cambios de UI durante preparación inicial |
+| Entorno de ejecución | `CONFORME` | Reglas activas: `npm ci`, `.venv` para Python y secretos en `.env` únicamente local | Continuar así hasta pasar a recolección de evidencias |
+| Codex Desktop / Remote | `CONFIRMADO_POR_RESPONSABLE` | Confirmación de gate en esta sesión de trabajo; no autoriza merge/push | Usar como precondición previa de integración/publicación |
+| Codex Cloud | `BLOQUEADO` | No conectado en esta sesión | Conectar desde GitHub solo si se publica la rama/commit elegido |
+| Integración/publicación | `INTEGRADA_LOCAL_SIN_PUBLICAR` | `main` local por delante de remoto; no se ha hecho push para no activar desplegado no autorizado de Pages | Revisar estado remoto y decidir publicación solo con aprobación explícita |
 
-## Bloqueos
+## Bloqueos vigentes
 
-- Cloud no está verificado por observación humana y sigue opcional. No bloquea la Fase 0 local.
-- La publicación remota sigue pendiente por decisión; no bloquea la investigación documental de Fase 0.
+- Modo de ahorro operativo vigente hasta el 2026-09-09 inclusive; expira automáticamente después de esa fecha.
+
+- No se ejecutó clasificación ni análisis final de referentes; está explícitamente en pausa por tu instrucción.
+- Cloud permanece opcional y fuera del flujo actual.
+- La publicación remota sigue pendiente por decisión de gate.
